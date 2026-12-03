@@ -1,0 +1,225 @@
+#!/usr/bin/env python3
+"""Build the Tajwid Master Handbook.
+
+  python3 scripts/build.py              # all books
+  python3 scripts/build.py student      # one book (student | teacher | quickref | prototype)
+
+Steps: figures -> Jinja templates -> HTML (build/) -> Chromium PDF (dist/)
+-> PNG page previews (build/png/<book>/) -> validation report (build/).
+"""
+from __future__ import annotations
+
+import html
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+from jinja2 import Environment, FileSystemLoader, StrictUndefined
+from markupsafe import Markup
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import quran  # noqa: E402
+
+BOOKS = {
+    "student": ("Tajwid-Master-Handbook-Student-Edition", "Tajwīd Master Handbook · Student Edition"),
+    "teacher": ("Tajwid-Master-Handbook-Teacher-Edition", "Tajwīd Master Handbook · Teacher Edition"),
+    "quickref": ("Tajwid-Quick-Reference-Guide", "Tajwīd Quick Reference Guide"),
+    "prototype": ("prototype", "Prototype"),
+}
+
+LABELS = {
+    "izhar": "Iẓhār", "idgham_g": "Idghām + ghunnah", "idgham_ng": "Idghām, no ghunnah", "iqlab": "Iqlāb",
+    "ikhfa": "Ikhfāʾ", "izhar_mutlaq": "Clear nūn (one word)", "tanwin_wasl": "Tanwīn + kasrah",
+    "izhar_shafawi": "Iẓhār shafawī", "ikhfa_shafawi": "Ikhfāʾ shafawī", "idgham_shafawi": "Idghām shafawī",
+    "ghunnah": "Ghunnah", "qalqalah_sughra": "Qalqalah", "qalqalah_kubra": "Qalqalah (stop)",
+    "madd_tabii": "Madd 2", "madd_muttasil": "Muttaṣil 4/5", "madd_munfasil": "Munfaṣil 4/5",
+    "madd_lazim": "Lāzim 6", "madd_arid": "ʿĀriḍ 2/4/6", "madd_lin": "Līn 2/4/6", "madd_badal": "Badal 2",
+    "madd_iwad": "ʿIwaḍ 2", "madd_silah_sughra": "Ṣilah 2", "madd_silah_kubra": "Ṣilah 4/5",
+    "lam_shamsiyyah": "Sun letter", "lam_qamariyyah": "Moon letter",
+    "allah_heavy": "Heavy lām", "allah_light": "Light lām",
+    "ra_heavy": "Heavy rāʾ", "ra_light": "Light rāʾ", "heavy": "Heavy", "light": "Light",
+    "stop": "Stop", "silent": "Silent", "note": "", "sakt": "Sakt", "hamzat_wasl": "Hamzat al-waṣl",
+    "mithlayn": "Mithlayn", "mutajanisayn": "Mutajānisayn", "mutaqaribayn": "Mutaqāribayn",
+}
+CSS_OF = {
+    "izhar": "izhar", "izhar_mutlaq": "izhar", "tanwin_wasl": "izhar", "izhar_shafawi": "izhar", "lam_qamariyyah": "izhar",
+    "idgham_g": "idgham_g", "idgham_shafawi": "idgham_g", "idgham_ng": "idgham_ng", "lam_shamsiyyah": "idgham_ng",
+    "mithlayn": "idgham_ng", "mutajanisayn": "idgham_ng", "mutaqaribayn": "idgham_ng",
+    "iqlab": "iqlab", "ikhfa": "ikhfa", "ikhfa_shafawi": "ikhfa", "ghunnah": "ghunnah",
+    "qalqalah_sughra": "qalqalah", "qalqalah_kubra": "qalqalah",
+    "allah_heavy": "heavy", "ra_heavy": "heavy", "heavy": "heavy", "allah_light": "light", "ra_light": "light",
+    "light": "light", "stop": "stop", "sakt": "stop", "silent": "silent", "note": "note", "hamzat_wasl": "note",
+}
+# codes the mechanical analyser can confirm
+CHECKABLE = {
+    "izhar", "idgham_g", "idgham_ng", "iqlab", "ikhfa", "izhar_mutlaq", "tanwin_wasl", "izhar_shafawi", "ikhfa_shafawi",
+    "idgham_shafawi", "ghunnah", "qalqalah_sughra", "qalqalah_kubra", "madd_muttasil", "madd_munfasil", "madd_lazim",
+    "madd_arid", "madd_lin", "madd_badal", "madd_iwad", "madd_silah_sughra", "madd_silah_kubra", "lam_shamsiyyah",
+    "lam_qamariyyah", "allah_heavy", "allah_light",
+}
+
+LOG: list[dict] = []
+CURRENT = {"book": None}
+
+
+def parse_marks(spec: str | None):
+    out: dict[int, list[tuple[str, str]]] = {}
+    if not spec:
+        return out
+    for part in spec.split(";"):
+        part = part.strip()
+        if not part:
+            continue
+        idx, rest = part.split(":", 1)
+        if "=" in rest:
+            code, lab = rest.split("=", 1)
+        else:
+            code, lab = rest, None
+        code = code.strip()
+        if code not in LABELS and not code.startswith("madd"):
+            raise ValueError(f"unknown mark code {code!r}")
+        lab = LABELS.get(code, code) if lab is None else lab.strip()
+        out.setdefault(int(idx), []).append((code, lab))
+    return out
+
+
+def qv(ref: str, marks: str | None = None, size: str = "lg", inst: str | None = None, cap: bool = True,
+       center: bool = False, name: bool = True, numbers: bool = False, cls: str = "", stop: bool | None = None,
+       ayah_no: bool = False):
+    """Qur'anic verse/excerpt block. Text comes only from the verified source."""
+    s, a, w1, w2 = quran.parse_ref(ref)
+    words = quran.excerpt_words(ref)
+    start = w1 or 1
+    mk = parse_marks(marks)
+    for i in mk:
+        if not (start <= i < start + len(words)):
+            raise IndexError(f"mark on word {i} outside excerpt {ref}")
+    pieces = []
+    n = 0
+    for k, w in enumerate(words):
+        idx = start + k
+        txt = html.escape(w.display(with_marks=False))
+        marks_txt = (" " + " ".join(w.marks)) if w.marks else ""
+        if idx in mk:
+            code, lab = mk[idx][0]
+            labs = " · ".join(l for _, l in mk[idx] if l)
+            n += 1
+            num = f'<span class="wn">{n}</span>' if numbers else ""
+            pieces.append(f'<span class="w m-{CSS_OF.get(code, "madd" if code.startswith("madd") else "note")}">'
+                          f'<span class="wt">{txt}</span>{num}<span class="wl">{html.escape(labs)}</span></span>{marks_txt}')
+        else:
+            pieces.append(txt + marks_txt)
+    if ayah_no:
+        pieces.append(f'<span class="ayah-no">۝{to_ar_digits(a)}</span>')
+    full = quran.is_full_verse(ref)
+    LOG.append({"book": CURRENT["book"], "ref": ref, "marks": {str(k): [c for c, _ in v] for k, v in mk.items()},
+                "text": quran.excerpt(ref), "full": full})
+    ref_label = f"{s}:{a}" + ("" if full else f" (part)")
+    surah = SURAH_EN.get(s, quran.surah_name(s))
+    capt = ""
+    if cap:
+        capt = (f'<div class="cap"><b>Qur\'an {ref_label}</b>' + (f"<span>{surah}</span>" if name else "")
+                + (f'<span class="inst">· {inst}</span>' if inst else "") + "</div>")
+    classes = f"qv s-{size}" + (" marked" if mk else "") + (" center" if center else "") + (f" {cls}" if cls else "")
+    return Markup(f'<div class="{classes}" data-ref="{ref}"><div class="qtext" dir="rtl" lang="ar">'
+                  + " ".join(pieces) + f"</div>{capt}</div>")
+
+
+def qinline(ref: str):
+    LOG.append({"book": CURRENT["book"], "ref": ref, "marks": {}, "text": quran.excerpt(ref), "full": quran.is_full_verse(ref)})
+    return Markup(f'<span class="qinline" lang="ar" data-ref="{ref}">{html.escape(quran.excerpt(ref, with_marks=False))}</span>')
+
+
+def qtext(ref: str):
+    """Raw verified text (for figures)."""
+    return quran.excerpt(ref, with_marks=False)
+
+
+AR_DIGITS = "٠١٢٣٤٥٦٧٨٩"
+
+
+def to_ar_digits(n: int) -> str:
+    return "".join(AR_DIGITS[int(d)] for d in str(n))
+
+
+SURAH_EN = {1: "Al-Fātiḥah", 2: "Al-Baqarah", 3: "Āl ʿImrān", 4: "Al-Nisāʾ", 5: "Al-Māʾidah", 6: "Al-Anʿām",
+            7: "Al-Aʿrāf", 9: "Al-Tawbah", 10: "Yūnus", 11: "Hūd", 12: "Yūsuf", 16: "Al-Naḥl", 17: "Al-Isrāʾ",
+            18: "Al-Kahf", 19: "Maryam", 20: "Ṭā Hā", 23: "Al-Muʾminūn", 25: "Al-Furqān", 26: "Al-Shuʿarāʾ",
+            27: "Al-Naml", 30: "Al-Rūm", 33: "Al-Aḥzāb", 36: "Yā Sīn", 38: "Ṣād", 39: "Al-Zumar", 41: "Fuṣṣilat",
+            49: "Al-Ḥujurāt", 50: "Qāf", 52: "Al-Ṭūr", 55: "Al-Raḥmān", 56: "Al-Wāqiʿah", 67: "Al-Mulk",
+            68: "Al-Qalam", 69: "Al-Ḥāqqah", 70: "Al-Maʿārij", 73: "Al-Muzzammil", 74: "Al-Muddaththir",
+            75: "Al-Qiyāmah", 76: "Al-Insān", 77: "Al-Mursalāt", 78: "Al-Nabaʾ", 79: "Al-Nāziʿāt", 80: "ʿAbasa",
+            81: "Al-Takwīr", 82: "Al-Infiṭār", 83: "Al-Muṭaffifīn", 84: "Al-Inshiqāq", 85: "Al-Burūj",
+            86: "Al-Ṭāriq", 87: "Al-Aʿlā", 88: "Al-Ghāshiyah", 89: "Al-Fajr", 90: "Al-Balad", 91: "Al-Shams",
+            92: "Al-Layl", 93: "Al-Ḍuḥā", 94: "Al-Sharḥ", 95: "Al-Tīn", 96: "Al-ʿAlaq", 97: "Al-Qadr",
+            98: "Al-Bayyinah", 99: "Al-Zalzalah", 100: "Al-ʿĀdiyāt", 101: "Al-Qāriʿah", 102: "Al-Takāthur",
+            103: "Al-ʿAṣr", 104: "Al-Humazah", 105: "Al-Fīl", 106: "Quraysh", 107: "Al-Māʿūn", 108: "Al-Kawthar",
+            109: "Al-Kāfirūn", 110: "Al-Naṣr", 111: "Al-Masad", 112: "Al-Ikhlāṣ", 113: "Al-Falaq", 114: "Al-Nās"}
+
+
+def fig(name: str, caption: str | None = None, width: str | None = None, cls: str = ""):
+    p = ROOT / "assets" / "svg" / f"{name}.svg"
+    svg = p.read_text(encoding="utf-8")
+    svg = re.sub(r"<\?xml[^>]*>", "", svg)
+    style = f' style="width:{width};margin-left:auto;margin-right:auto"' if width else ""
+    cap = f"<figcaption>{caption}</figcaption>" if caption else ""
+    return Markup(f'<figure class="fig {cls}"{style} data-fig="{name}">{svg}{cap}</figure>')
+
+
+def mark_word(text: str, code: str, label: str | None = None):
+    """Mark a constructed (non-Qur'anic) word."""
+    lab = LABELS.get(code, code) if label is None else label
+    return Markup(f'<span class="w m-{CSS_OF.get(code, "madd" if code.startswith("madd") else "note")}">'
+                  f'<span class="wt">{html.escape(text)}</span><span class="wl">{html.escape(lab)}</span></span>')
+
+
+def dots(n: int, of: int | None = None):
+    full = "".join("<i></i>" for _ in range(n))
+    empty = "".join('<i class="o"></i>' for _ in range((of or n) - n))
+    return Markup(f'<span class="dots" aria-label="{n} counts">{full}{empty}</span>')
+
+
+def chip(code: str, label: str | None = None):
+    return Markup(f'<span class="chip m-{CSS_OF.get(code, "madd")}"><i></i>{html.escape(label or LABELS.get(code, code))}</span>')
+
+
+def build_env():
+    env = Environment(loader=FileSystemLoader([str(ROOT / "templates"), str(ROOT / "content")]),
+                      undefined=StrictUndefined, autoescape=False, trim_blocks=True, lstrip_blocks=True)
+    env.globals.update(qv=qv, qinline=qinline, qtext=qtext, fig=fig, mark_word=mark_word, dots=dots, chip=chip,
+                       ar_digits=to_ar_digits, LABELS=LABELS)
+    return env
+
+
+def render_book(key: str):
+    CURRENT["book"] = key
+    env = build_env()
+    env.globals["book_short"] = {"student": "Tajwīd Master Handbook", "teacher": "Tajwīd Master Handbook · Teacher Edition",
+                                 "quickref": "Tajwīd Quick Reference", "prototype": "Tajwīd Master Handbook"}[key]
+    tpl = env.get_template(f"{key}.j2")
+    out = tpl.render(book_key=key, book_title=BOOKS[key][1])
+    (ROOT / "build").mkdir(exist_ok=True)
+    path = ROOT / "build" / f"{key}.html"
+    path.write_text(out, encoding="utf-8")
+    return path
+
+
+def main():
+    keys = sys.argv[1:] or ["student", "teacher", "quickref"]
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "figures.py")], check=True)
+    for k in keys:
+        LOG.clear()
+        h = render_book(k)
+        (ROOT / "build" / f"{k}.qlog.json").write_text(json.dumps(LOG, ensure_ascii=False, indent=1), encoding="utf-8")
+        pdf = ROOT / "dist" / f"{BOOKS[k][0]}.pdf"
+        (ROOT / "dist").mkdir(exist_ok=True)
+        subprocess.run(["node", str(ROOT / "scripts" / "render.js"), str(h), str(pdf), BOOKS[k][1],
+                        str(ROOT / "build" / f"{k}.layout.json")], check=True)
+        print(f"built {pdf.relative_to(ROOT)}")
+
+
+if __name__ == "__main__":
+    main()

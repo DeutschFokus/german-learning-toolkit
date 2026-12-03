@@ -1,0 +1,61 @@
+/* ===================================================================
+   DESIGN TOKENS — Tajwīd Master Handbook
+   Change colours and type here; every book, page and figure uses them.
+   =================================================================== */
+@font-face { font-family: "Amiri Quran"; src: url("../fonts/AmiriQuran-Regular.ttf"); }
+@font-face { font-family: "Amiri"; src: url("../fonts/Amiri-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Amiri"; src: url("../fonts/Amiri-Bold.ttf"); font-weight: 700; }
+@font-face { font-family: "Source Serif"; src: url("../fonts/SourceSerif4.ttf"); font-weight: 200 900; font-style: normal; }
+@font-face { font-family: "Source Serif"; src: url("../fonts/SourceSerif4-Italic.ttf"); font-weight: 200 900; font-style: italic; }
+@font-face { font-family: "Inter"; src: url("../fonts/Inter.ttf"); font-weight: 100 900; }
+
+:root {
+  /* core palette */
+  --petrol: #0E3B45;
+  --petrol-2: #175260;
+  --petrol-3: #2C6B78;
+  --emerald: #1C5A4B;
+  --ivory: #F6F1E6;
+  --ivory-2: #FBF8F2;
+  --gold: #A6823F;
+  --gold-2: #C9AE76;
+  --gold-soft: #EADFC6;
+  --ink: #22272C;
+  --muted: #5C656E;
+  --line: #D9D2C3;
+  --line-2: #ECE6D9;
+  --white: #FFFFFF;
+
+  /* semantic: tajwīd rule colours (always paired with a text label + line style) */
+  --c-izhar: #2F67B1;       /* solid        */
+  --c-idgham-g: #2C8A55;    /* double       */
+  --c-idgham-ng: #737A83;   /* thin solid   */
+  --c-iqlab: #0E8790;       /* dashed       */
+  --c-ikhfa: #8A4BAF;       /* dotted       */
+  --c-ghunnah: #C2185B;     /* thick        */
+  --c-qalqalah: #D4761F;    /* wavy (dash-dot) */
+  --c-madd: #B0313F;        /* solid + count */
+  --c-heavy: #6B4226;
+  --c-light: #3E86B8;
+  --c-stop: #0E3B45;
+  --c-silent: #9AA0A6;
+
+  /* callout tints */
+  --t-rule: #EEF3F4;
+  --t-mistake: #FBEDEB;
+  --t-tip: #EEF5EF;
+  --t-teacher: #F6F1E6;
+  --t-flag: #FFF6DD;
+  --t-convention: #EEF0F7;
+
+  /* type */
+  --f-serif: "Source Serif", "Amiri", serif;
+  --f-sans: "Inter", sans-serif;
+  --f-ar: "Amiri", serif;
+  --f-quran: "Amiri Quran", "Amiri", serif;
+
+  --fs-body: 9.6pt;
+  --lh-body: 1.48;
+  --fs-small: 8.3pt;
+  --fs-label: 6.9pt;
+}
