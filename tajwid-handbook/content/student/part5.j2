@@ -1,0 +1,238 @@
+{% import "macros.j2" as m %}
+{% set P = "Part V · Tafkhīm & Tarqīq" %}
+{{ m.opener("V", "Heavy and Light Letters", "التَّفْخِيمُ وَالتَّرْقِيقُ",
+   "Some letters are always heavy, most are always light — and three change with their surroundings. Learn which, and why.",
+   [("5.1","Heavy, light and changing letters"),("5.2","The rāʾ"),("5.3","The lām of Allah"),("5.4","Review V")], "part-5") }}
+
+{# ------------------------------------------------------------ 5.1 #}
+{% call m.page("Heavy and light letters", P, id="tafkhim") %}
+{{ m.lesson("Lesson 5.1", "Heavy, light and changing letters", "التَّفْخِيمُ وَالتَّرْقِيقُ", "al-tafkhīm wa-l-tarqīq", "heaviness and lightness",
+   "sort every letter into always heavy, always light, or changing, and produce heaviness without distorting the vowel.", "Core") }}
+<div class="cols-2">
+<div>
+<p class="lead"><b>Tafkhīm</b> (heaviness) fills the mouth with a deep, full sound: the back of the tongue rises toward the soft palate. <b>Tarqīq</b> (lightness) keeps the tongue low and the sound thin and clear.</p>
+<table class="tbl-compact">
+<tr><th>Group</th><th>Letters</th></tr>
+<tr><td><b>Always heavy</b><br><span class="small muted">the raised letters (istiʿlāʾ)</span></td><td class="letters">خ ص ض غ ط ق ظ</td></tr>
+<tr><td><b>Changing</b></td><td>rāʾ <span class="ar">ر</span> · the lām of <span class="ar">ٱللَّه</span> · alif after a letter</td></tr>
+<tr><td><b>Always light</b></td><td>all the others</td></tr>
+</table>
+<p class="small">The seven always-heavy letters are gathered in <span class="ar">خُصَّ ضَغْطٍ قِظْ</span> (Lesson 3.1).</p>
+{% call m.box("info", "Alif has no weight of its own") %}
+<p class="small mb0">A madd alif simply follows the letter before it: heavy after a heavy letter (<span class="ar">قَا طَا</span>), light after a light one (<span class="ar">كَا تَا</span>). Do not darken the alif after a light letter.</p>
+{% endcall %}
+</div>
+<div>
+{{ fig("tafkhim-ladder", "<b>Degrees of heaviness</b> — one common teaching scheme. The heavy letters are strongest with fatḥah followed by alif, weakest with kasrah.") }}
+{% call m.box("convention", "How many degrees?") %}
+<p class="small mb0">Scholars describe the degrees of heaviness in three, four or five steps. They agree on the order: fatḥah strongest, kasrah weakest. This book uses five because it is easy to hear; your teacher may use fewer.</p>
+{% endcall %}
+</div>
+</div>
+<div class="cols-2">
+<div>
+{% call m.box("mistake", "Common mistakes") %}
+<ul class="dash small">
+<li><b>Rounding the lips</b> to make a letter heavy — <i>ṣo</i> instead of <i>ṣa</i>. Heaviness comes from the tongue, not the lips.</li>
+<li><b>Darkening a light letter</b> next to a heavy one: the <span class="ar">س</span> in <span class="ar">نَسْتَعِينُ</span>, the <span class="ar">ت</span> in <span class="ar">ٱلْمُسْتَقِيمَ</span>.</li>
+<li><b>Turning the kasrah into “e”</b> after a heavy letter: keep it a clear <i>i</i>.</li>
+</ul>
+{% endcall %}
+</div>
+<div>
+{% call m.box("tip", "Correction strategy") %}
+<p class="small">Say <i>sa — ṣa</i>, <i>ta — ṭa</i>, <i>da — ḍa</i>. Keep the lips exactly the same in each pair; only the back of the tongue moves. Watch your lips in a mirror.</p>
+{% endcall %}
+{{ m.drill(["سَا صَا", "تَا طَا", "دَا ضَا", "كَا قَا", "ذَا ظَا"], "Constructed drill", "light vs. heavy, same lips", sm=True) }}
+</div>
+</div>
+{{ m.takeaway("Seven letters are always heavy; rāʾ, the lām of Allah and alif change; all the rest are light. Heaviness lives in the tongue, never in the lips.") }}
+{% endcall %}
+
+{# ------------------------------------------------------------ 5.2 #}
+{% call m.page("The rāʾ", P, id="ra") %}
+{{ m.lesson("Lesson 5.2", "The rāʾ", "أَحْكَامُ الرَّاءِ", "aḥkām al-rāʾ", "rules of rāʾ",
+   "decide whether each rāʾ is heavy or light — with a vowel, sākin, and at a stop.", "Core") }}
+<div class="cols-2">
+<div>
+<p class="lead">Rāʾ is heavy or light depending on its own vowel — or, when it has none, on the vowel before it. Ask the questions of the tree in order.</p>
+</div>
+<div>
+<table class="tbl-compact">
+<tr><th>Situation</th><th>Rāʾ is</th></tr>
+<tr><td>with fatḥah or ḍammah</td><td><b>heavy</b></td></tr>
+<tr><td>with kasrah</td><td><b>light</b></td></tr>
+<tr><td>sākin after fatḥah or ḍammah</td><td><b>heavy</b></td></tr>
+<tr><td>sākin after an <i>original</i> kasrah in the same word, no heavy letter following</td><td><b>light</b></td></tr>
+<tr><td>sākin after the kasrah of a hamzat al-waṣl, or before a heavy letter</td><td><b>heavy</b></td></tr>
+<tr><td>stopped on, after yāʾ sākinah</td><td><b>light</b></td></tr>
+</table>
+</div>
+</div>
+<div class="cols-2">
+<div>
+{% call m.box("info", "Stopping changes the question") %}
+<p class="small mb0">When you stop on a rāʾ its vowel disappears. Then look backwards: skip one sākin letter if there is one, and judge by the vowel you reach.</p>
+{% endcall %}
+</div>
+<div>
+{% call m.box("tip", "Correction strategy") %}
+<p class="small mb0">A heavy rāʾ: tongue tip taps once, back of the tongue raised — <i>ra</i> as in <span class="ar">رَبِّ</span>. A light rāʾ: same tap, tongue flat and low — as in <span class="ar">رِحْلَةَ</span>. Alternate the two slowly, keeping the lips still.</p>
+{% endcall %}
+</div>
+</div>
+{{ fig("tree-ra", "<b>The rāʾ</b> — ask the questions from the top; the first answer that fits decides.", width="170mm") }}
+{% endcall %}
+
+{% call m.page("The rāʾ", P) %}
+<div class="h3 mt0">See it in the Qur'an</div>
+<div class="legend">{{ chip("ra_heavy") }}{{ chip("ra_light") }}</div>
+<div class="cols-3">
+<div>{{ qv("113:1/w3", "3:ra_heavy=Fatḥah", size="sm") }}</div>
+<div>{{ qv("97:4/w3", "3:ra_heavy=Ḍammah", size="sm") }}</div>
+<div>{{ qv("106:2/w2", "2:ra_light=Kasrah", size="sm") }}</div>
+<div>{{ qv("94:1/w2", "2:ra_heavy=After fatḥah", size="sm") }}</div>
+<div>{{ qv("89:10/w1", "1:ra_light=After kasrah", size="sm") }}</div>
+<div>{{ qv("89:28/w1", "1:ra_heavy=Waṣl kasrah", size="sm") }}</div>
+</div>
+<div class="h3">More cases</div>
+<div class="cols-3">
+<div>{{ qv("78:21/w4", "4:ra_heavy=Heavy letter next", size="sm") }}</div>
+<div>{{ qv("67:1/w9", "9:ra_light=Stop after yāʾ", size="sm") }}</div>
+<div>{{ qv("89:5/w6", "6:ra_light=Stop: kasrah", size="sm") }}</div>
+</div>
+<p class="small">At the stop on <span class="ar">حِجْرٍ</span> the jīm is sākin, so you skip it and reach the kasrah of ḥāʾ: light. At the stop on <span class="ar">وَٱلْفَجْرِ</span> (89:1) you skip the jīm and reach a fatḥah: heavy.</p>
+{% call m.box("convention", "Words read both ways") %}
+<p class="small">In a few words both a heavy and a light rāʾ are reported for Ḥafṣ — for example <span class="ar">فِرْقٍ</span> (26:63), where a heavy qāf follows but with a kasrah, and stopping on <span class="ar">مِصْرَ</span> and <span class="ar">ٱلْقِطْرِ</span>. These are matters for your teacher; Lesson 7.6 lists them.</p>
+{% endcall %}
+{% endcall %}
+
+{% call m.page("The rāʾ", P) %}
+<div class="cols-2">
+<div>
+{% call m.box("mistake", "Common mistakes") %}
+<ul class="dash small">
+<li><b>Rolling the rāʾ</b> (takrīr) — one tap only, especially with shaddah.</li>
+<li>A heavy rāʾ that pulls a light vowel with it: <span class="ar">رِحْلَةَ</span> read <i>roḥla</i>.</li>
+<li>Judging a sākin rāʾ by the vowel <i>after</i> it instead of before.</li>
+</ul>
+{% endcall %}
+</div>
+<div>
+{% call m.ex("5.2 A", 2, "Heavy or light?") %}
+<p class="small">Decide for every rāʾ, reading continuously and stopping at the end.</p>
+<div class="ex-items one">
+{% call m.it("1", "رَبِّكَ heavy (fatḥah); خَلَقَ — no rāʾ") %}{{ qv("96:1/w2-3", size="sm", cls="mini") }}{% endcall %}
+{% call m.it("2", "وَٱلْوَتْرِ at the stop: skip tāʾ sākinah → fatḥah → heavy") %}{{ qv("89:3", size="sm", cls="mini") }}{% endcall %}
+{% call m.it("3", "رَبَّكَ heavy (fatḥah); ٱلْمِرْصَادِ — kasrah before, but heavy ṣād follows → heavy") %}{{ qv("89:14", size="sm", cls="mini") }}{% endcall %}
+{% call m.it("4", "رَاضِيَةً heavy (fatḥah); مَّرْضِيَّةً heavy (sākin after fatḥah)") %}{{ qv("89:28/w4-5", size="sm", cls="mini") }}{% endcall %}
+</div>
+{% endcall %}
+</div>
+</div>
+{% call m.ex("5.2 B", 3, "Explain the stop") %}
+<p class="small">Each verse ends on a rāʾ. Say whether it is heavy or light at the stop, and why.</p>
+<div class="ex-items">
+{% call m.it("1", "ٱلْفَجْرِ: skip jīm sākinah → fatḥah → heavy") %}{{ qv("89:1", size="sm", cls="mini") }}{% endcall %}
+{% call m.it("2", "حِجْرٍ: skip jīm sākinah → kasrah → light") %}{{ qv("89:5/w5-6", size="sm", cls="mini") }}{% endcall %}
+{% call m.it("3", "قَدِيرٌ: yāʾ sākinah before it → light") %}{{ qv("67:1/w7-9", size="sm", cls="mini") }}{% endcall %}
+{% call m.it("4", "ٱلْكَوْثَرَ: fatḥah on thāʾ before it → heavy") %}{{ qv("108:1", size="sm", cls="mini") }}{% endcall %}
+</div>
+{% endcall %}
+{{ m.takeaway("Rāʾ: fatḥah or ḍammah → heavy; kasrah → light; sākin → look back to the vowel before it, and check for a following heavy letter.") }}
+{% endcall %}
+
+{# ------------------------------------------------------------ 5.3 #}
+{% call m.page("The lām of Allah", P, id="lam-allah") %}
+{{ m.lesson("Lesson 5.3", "The lām of Allah", "لَامُ لَفْظِ الجَلَالَةِ", "lām lafẓ al-jalālah", "the lām of the divine name",
+   "pronounce the lām of the name Allah heavy after fatḥah or ḍammah and at a fresh start, and light after kasrah.", "Core") }}
+<div class="cols-2">
+<div>
+<p class="lead">The lām is the only light letter that becomes heavy — and only in the name <span class="ar">ٱللَّه</span> (also in <span class="ar">ٱللَّهُمَّ</span>). What decides is the vowel <b>heard</b> just before it.</p>
+<table class="tbl-compact">
+<tr><th>Before the lām</th><th>Lām is</th></tr>
+<tr><td>fatḥah, ḍammah, or a fresh start</td><td><b>heavy</b></td></tr>
+<tr><td>kasrah — also a kasrah added to join a sukūn or tanwīn</td><td><b>light</b></td></tr>
+</table>
+{% call m.box("info", "Kasrah added to join") %}
+<p class="small mb0">When a word ending in sukūn or tanwīn is joined to <span class="ar">ٱللَّه</span>, a kasrah is added to avoid two sākin letters. That kasrah makes the lām light: reading 112:1 into 112:2 gives <i>aḥaduni-llāhu</i>, with a light lām.</p>
+{% endcall %}
+</div>
+<div>
+{% call m.box("tip", "Correction strategy") %}
+<p class="small mb0">For the heavy lām, raise the back of the tongue as for ṣād while the tip touches the gum ridge: a full, deep <i>llāh</i>. For the light lām, keep the tongue flat as in <i>bismi</i>. Practise <i>huwa-llāhu</i> and <i>bismi-llāhi</i> one after the other.</p>
+{% endcall %}
+</div>
+</div>
+{{ fig("tree-lam", "<b>The lām of Allah</b> — decided by the vowel heard just before it.", width="150mm") }}
+<div class="legend">{{ chip("allah_heavy") }}{{ chip("allah_light") }}</div>
+<div class="cols-3">
+<div>{{ qv("112:1/w2-3", "3:allah_heavy=After fatḥah", size="sm") }}</div>
+<div>{{ qv("112:2/w1", "1:allah_heavy=Fresh start", size="sm") }}</div>
+<div>{{ qv("110:2/w5-6", "6:allah_light=After kasrah", size="sm") }}</div>
+</div>
+{% endcall %}
+
+{% call m.page("The lām of Allah", P) %}
+<div class="cols-2">
+<div>
+{% call m.box("mistake", "Common mistakes") %}
+<ul class="dash small">
+<li>Heavy lām after <span class="ar">بِسْمِ</span> — it must be light.</li>
+<li>Making <b>other</b> lāms heavy: <span class="ar">ٱلْعَٰلَمِينَ</span>, <span class="ar">قُلْ</span>.</li>
+<li>Darkening the kasrah before a light lām into “e”.</li>
+</ul>
+{% endcall %}
+</div>
+<div>
+{% call m.ex("5.3 A", 2, "Heavy or light?") %}
+<div class="ex-items one">
+{% call m.it("1", "Light — kasrah of بِسْمِ") %}{{ qv("1:1/w1-2", size="sm", cls="mini") }}{% endcall %}
+{% call m.it("2", "Light — kasrah of لِ") %}{{ qv("1:2/w2", size="sm", cls="mini") }}{% endcall %}
+{% call m.it("3", "Light — kasrah added to join قُلِ") %}{{ qv("3:26/w1-2", size="sm", cls="mini") }}{% endcall %}
+{% call m.it("4", "Heavy — fatḥah of إِنَّ") %}{{ qv("9:118/w27-28", size="sm", cls="mini") }}{% endcall %}
+</div>
+{% endcall %}
+</div>
+</div>
+{% call m.ex("5.3 B", 4, "Join and decide") %}
+<p class="small">Read the end of 112:1 straight into 112:2 without stopping. Write what you say and whether the lām is heavy or light. Then stop after <span class="ar">أَحَدٌ</span>, start again at 112:2, and compare.</p>
+<div class="cols-2"><div>{{ qv("112:1", size="sm") }}</div><div>{{ qv("112:2", size="sm") }}</div></div>
+{{ m.ans("Joined: aḥaduni-llāhu-ṣ-ṣamad — the tanwīn takes a kasrah to meet the sākin lām, so the lām is light. Starting fresh at 112:2: allāhu — heavy.", 2) }}
+{% endcall %}
+{{ m.takeaway("The lām of Allah: heavy after a and u and at a start; light after i — including a joining kasrah.") }}
+{% endcall %}
+
+{# ------------------------------------------------------------ 5.4 #}
+{% call m.page("Review V", P, id="review-5") %}
+<div class="lesson-head"><div class="kicker"><span>Review · Part V</span></div><h2>Review V: Heavy and light</h2></div>
+<div class="cols-2">
+<div>
+{% call m.ex("R5.1", 1, "Sort the letters") %}
+<p class="small">Always heavy, always light, or changing?</p>
+<p class="letters center" style="font-size:18pt">ق ر س ط ل ك غ ظ ت ا</p>
+{{ m.ans("Always heavy: ق ط غ ظ · Changing: ر ل (in Allah) ا · Always light: س ك ت", 2) }}
+{% endcall %}
+{% call m.ex("R5.2", 2, "True or false?") %}
+<table class="tbl-compact">
+<tr><td>1</td><td>Heaviness is made by rounding the lips.</td><td style="width:30mm">{{ m.ans("False — tongue") }}</td></tr>
+<tr><td>2</td><td>A rāʾ with kasrah is always light.</td><td>{{ m.ans("True") }}</td></tr>
+<tr><td>3</td><td>The lām of Allah is heavy after ḍammah.</td><td>{{ m.ans("True") }}</td></tr>
+<tr><td>4</td><td>A madd alif after خ is light.</td><td>{{ m.ans("False — it follows خ: heavy") }}</td></tr>
+</table>
+{% endcall %}
+</div>
+<div>
+{% call m.ex("R5.3", 4, "Analyse a verse") %}
+<p class="small">Find every rāʾ and every lām of Allah. Say heavy or light and why (stop at the end).</p>
+{{ qv("110:3", size="sm") }}
+{{ m.ans("فَسَبِّحْ بِحَمْدِ رَبِّكَ — rāʾ with fatḥah: heavy. وَٱسْتَغْفِرْهُ — rāʾ sākinah after the original kasrah of fāʾ, no heavy letter after it: light. تَوَّابًۢا — no rāʾ. Your teacher checks the ghayn (always heavy) and the light sīn and tāʾ.", 4) }}
+{% endcall %}
+{% call m.ex("R5.4", 5, "Recite to your teacher") %}
+<p class="small">Recite Sūrat al-Naṣr (110) and Sūrat al-Ikhlāṣ (112). Your teacher checks every rāʾ, every lām of Allah, and that light letters next to heavy ones stay light.</p>
+<div class="score-line">Teacher's comment <span class="l"></span></div>
+<div class="score-line">Date <span class="l" style="max-width:30mm"></span> Signature <span class="l"></span></div>
+{% endcall %}
+</div>
+</div>
+{% endcall %}
