@@ -655,6 +655,7 @@ def fig_trees():
     tree("tree-mim", "Decision tree for mīm sākinah", M,
          [("s", "q1", ""), ("q1", "a1", "yes"), ("q1", "q2", "no"), ("q2", "a2", "yes"), ("q2", "a3", "no"), ("a3", "n", "")], 560, 172)
     # ---- ra
+    W = lambda r: quran.excerpt(r, with_marks=False)  # every Arabic word below comes from the verified text
     RA = {
         "s": (200, 0, 200, 24, ["Find the rāʾ"], "s"),
         "q1": (200, 40, 200, 26, ["Does rāʾ carry a vowel?", "(in the reading you are doing)"], "q"),
@@ -662,13 +663,13 @@ def fig_trees():
         "a1": (0, 136, 85, 34, ["HEAVY", "رَ  رُ"], "heavy"),
         "a2": (95, 136, 85, 34, ["LIGHT", "رِ"], "light"),
         "q2": (220, 92, 200, 26, ["Rāʾ is sākinah (or stopped on).", "Look at the letter before it."], "q"),
-        "q4": (220, 140, 200, 34, ["Is that letter a yāʾ sākinah?", "خَيْرٌ · قَدِيرٌ (at a stop)"], "q"),
+        "q4": (220, 140, 200, 34, ["Is that letter a yāʾ sākinah?", W("2:54/w17") + " · " + W("2:20/w25") + " (at a stop)"], "q"),
         "a3": (440, 144, 160, 26, ["LIGHT", "after yāʾ sākinah"], "light"),
         "q5": (220, 196, 200, 34, ["Nearest vowel before the rāʾ", "(skip one sākin letter): kasrah?"], "q"),
         "a4": (0, 196, 180, 34, ["HEAVY", "after fatḥah or ḍammah"], "heavy"),
         "q6": (220, 252, 200, 46, ["Original kasrah, in the same", "word, and no heavy letter", "after the rāʾ in that word?"], "q"),
-        "a5": (440, 256, 160, 38, ["LIGHT", "فِرْعَوْنَ · مِرْيَةٍ"], "light"),
-        "a6": (0, 252, 180, 46, ["HEAVY", "ٱرْجِعِى · قِرْطَاسٍ", "kasrah of hamzat al-waṣl, or a", "heavy letter follows"], "heavy"),
+        "a5": (440, 256, 160, 38, ["LIGHT", W("2:49/w5") + " · " + W("11:17/w29")], "light"),
+        "a6": (0, 252, 180, 46, ["HEAVY", W("89:28/w1") + " · " + W("6:7/w6"), "kasrah of hamzat al-waṣl, or a", "heavy letter follows"], "heavy"),
     }
     REdges = [("s", "q1", ""), ("q1", "q1a", "yes"), ("q1a", "a1", "yes"), ("q1a", "a2", "kasrah"), ("q1", "q2", "no"),
               ("q2", "q4", ""), ("q4", "a3", "yes"), ("q4", "q5", "no"),
@@ -676,7 +677,7 @@ def fig_trees():
     tree("tree-ra", "Decision tree for heavy and light rāʾ", RA, REdges, 600, 300)
     # ---- lam of Allah
     L = {
-        "s": (140, 0, 220, 24, ["The name ٱللَّه / ٱللَّهُمَّ"], "s"),
+        "s": (140, 0, 220, 24, ["The name " + W("2:15/w1") + " / " + W("3:26/w2")], "s"),
         "q1": (140, 40, 220, 26, ["What vowel is heard just", "before the lām?"], "q"),
         "a1": (0, 96, 170, 40, ["HEAVY LĀM (tafkhīm)", "at a fresh start, or after", "fatḥah or ḍammah"], "heavy"),
         "a2": (330, 96, 170, 40, ["LIGHT LĀM (tarqīq)", "after kasrah, including a kasrah", "added to tanwīn or a sukūn"], "light"),
@@ -686,13 +687,13 @@ def fig_trees():
     H = {
         "s": (170, 0, 220, 26, ["Starting on a hamzat al-waṣl  ٱ"], "s"),
         "q1": (170, 40, 220, 26, ["Is it the article  ٱلْ ?"], "q"),
-        "a1": (430, 40, 150, 26, ["Begin with a", "اَلْ…"], "izhar"),
+        "a1": (430, 40, 150, 26, ["Begin with a", "al-…"], "izhar"),
         "q2": (170, 86, 220, 26, ["Is it a verb?"], "q"),
         "q3": (170, 130, 220, 38, ["Look at the 3rd letter, counting ٱ.", "Does it have an original ḍammah?"], "q"),
-        "a2": (430, 130, 150, 38, ["Begin with u", "ٱدْعُ ← اُدْعُ"], "ikhfa"),
+        "a2": (430, 130, 150, 38, ["Begin with u", W("16:125/w1") + "  →  udʿu"], "ikhfa"),
         "a3": (170, 186, 220, 30, ["Begin with i", "3rd letter has fatḥah or kasrah"], "madd"),
-        "a4": (0, 80, 150, 44, ["NOUN: begin with i", "ٱسْمٌ · ٱبْنٌ · ٱمْرَأَةٌ", "ٱثْنَانِ · ٱمْرُؤٌ"], "madd"),
-        "x": (420, 182, 160, 40, ["Five verbs begin with i:", "ٱمْشُوا۟ · ٱبْنُوا۟ · ٱقْضُوا۟", "ٱئْتُوا۟ · ٱمْضُوا۟"], "q"),
+        "a4": (0, 80, 150, 44, ["NOUN: begin with i", W("6:118/w4") + " · " + W("4:157/w6") + " · " + W("4:12/w56"), W("5:106/w12") + " · " + W("4:176/w8")], "madd"),
+        "x": (420, 182, 160, 40, ["ḍammah not original: begin with i", W("38:6/w5") + " · " + W("18:21/w19"), W("10:71/w30") + " · " + W("20:64/w4")], "q"),
     }
     tree("tree-wasl", "Which vowel begins a hamzat al-waṣl", H,
          [("s", "q1", ""), ("q1", "a1", "yes"), ("q1", "q2", "no"), ("q2", "a4", "no"), ("q2", "q3", "yes"),
@@ -716,10 +717,10 @@ def fig_trees():
     S = {
         "s": (190, 0, 220, 24, ["Stopping on the last letter of a word"], "s"),
         "q1": (190, 40, 220, 24, ["How does the word end?"], "q"),
-        "a1": (0, 86, 140, 44, ["TĀʾ MARBŪṬAH  ة", "becomes a quiet hāʾ", "رَحْمَةٌ ← رَحْمَهْ"], "ikhfa"),
-        "a2": (150, 86, 140, 44, ["FATḤATĀN (not on ة)", "becomes ā, 2 counts (ʿiwaḍ)", "أَزْوَٰجًا ← أَزْوَاجَا"], "madd"),
-        "a3": (300, 86, 140, 44, ["OTHER VOWEL OR TANWĪN", "becomes sukūn", "أَحَدٌ ← أَحَدْ"], "izhar"),
-        "a4": (450, 86, 150, 44, ["PRONOUN HĀʾ WITH ṢILAH", "the ṣilah is dropped", "لَهُۥ ← لَهْ"], "iqlab"),
+        "a1": (0, 86, 140, 44, ["TĀʾ MARBŪṬAH  ة", "becomes a quiet hāʾ", W("101:1/w1") + "  →  al-qāriʿah"], "ikhfa"),
+        "a2": (150, 86, 140, 44, ["FATḤATĀN (not on ة)", "becomes ā, 2 counts (ʿiwaḍ)", W("13:38/w8") + "  →  azwājā"], "madd"),
+        "a3": (300, 86, 140, 44, ["OTHER VOWEL OR TANWĪN", "becomes sukūn", W("112:1/w4") + "  →  aḥad"], "izhar"),
+        "a4": (450, 86, 150, 44, ["PRONOUN HĀʾ WITH ṢILAH", "the ṣilah is dropped", W("2:107/w5") + "  →  lah"], "iqlab"),
         "n": (110, 148, 380, 30, ["Then check: madd before the last letter? → ʿāriḍ 2/4/6.", "Qalqalah letter? → clear release. Rāʾ? → apply the rāʾ tree."], "q"),
     }
     tree("tree-stop", "What happens to a word ending at a stop", S,
@@ -750,7 +751,7 @@ def fig_nun_spectrum():
         body.append(f'<rect x="150" y="{y + 6}" width="170" height="8" rx="4" fill="#EEF0F2"/>')
         if full:
             body.append(f'<rect x="150" y="{y + 6}" width="170" height="8" rx="4" fill="{col}"/>')
-        body.append(text(150, y + 24, contact, 6.8, MUTED))
+        body.append(mixed(150, y + 24, contact, 6.8, MUTED, "start", 400))
         # ghunnah dots
         ng = 0 if gh in ("none",) else (2 if "2" in gh else 1)
         for k in range(2):

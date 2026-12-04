@@ -148,6 +148,7 @@ td { padding: 1.7mm 1.8mm; border-bottom: .4pt solid var(--line); vertical-align
 tr.sub td { background: var(--ivory-2); }
 td.ar, th.ar { text-align: right; }
 td .ar, td.ar { font-size: 15pt; line-height: 1.5; }
+.qinline { font-family: var(--f-quran); direction: rtl; unicode-bidi: isolate; font-size: 1.25em; line-height: 1.3; }
 td .qinline { font-family: var(--f-quran); font-size: 15pt; line-height: 1.7; direction: rtl; unicode-bidi: isolate; }
 .tbl-compact td { padding: 1.1mm 1.6mm; }
 .letters { font-family: var(--f-ar); font-size: 16pt; direction: rtl; unicode-bidi: isolate; letter-spacing: .12em; line-height: 1.5; }

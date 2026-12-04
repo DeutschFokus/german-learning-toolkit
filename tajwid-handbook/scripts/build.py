@@ -87,6 +87,18 @@ def parse_marks(spec: str | None):
     return out
 
 
+_AR_RUN = re.compile(r"[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]+(?:[ \u00A0]+[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]+)*")
+
+
+def arwrap(s) -> Markup:
+    """Wrap bare Arabic runs of a plain-text string in <span class="ar"> so they are set in Amiri."""
+    if s is None:
+        return Markup("")
+    if "<" in str(s):
+        return Markup(s)
+    return Markup(_AR_RUN.sub(lambda m: f'<span class="ar">{m.group(0)}</span>', str(s)))
+
+
 def qv(ref: str, marks: str | None = None, size: str = "lg", inst: str | None = None, cap: bool = True,
        center: bool = False, name: bool = True, numbers: bool = False, cls: str = "", stop: bool | None = None,
        ayah_no: bool = False):
@@ -123,7 +135,7 @@ def qv(ref: str, marks: str | None = None, size: str = "lg", inst: str | None = 
     capt = ""
     if cap:
         capt = (f'<div class="cap"><b>Qur\'an {ref_label}</b>' + (f"<span>{surah}</span>" if name else "")
-                + (f'<span class="inst">· {inst}</span>' if inst else "") + "</div>")
+                + (f'<span class="inst">· {arwrap(inst)}</span>' if inst else "") + "</div>")
     classes = f"qv s-{size}" + (" marked" if mk else "") + (" center" if center else "") + (f" {cls}" if cls else "")
     return Markup(f'<div class="{classes}" data-ref="{ref}"><div class="qtext" dir="rtl" lang="ar">'
                   + " ".join(pieces) + f"</div>{capt}</div>")
@@ -230,6 +242,7 @@ def sifat_rows():
 def build_env():
     env = Environment(loader=FileSystemLoader([str(ROOT / "templates"), str(ROOT / "content")]),
                       undefined=StrictUndefined, autoescape=False, trim_blocks=True, lstrip_blocks=True)
+    env.filters['arwrap'] = arwrap
     env.globals.update(sifat_rows=sifat_rows, qref=qref, qv=qv, qflow=qflow, qinline=qinline, qtext=qtext, fig=fig, mark_word=mark_word, dots=dots, chip=chip,
                        ar_digits=to_ar_digits, LABELS=LABELS)
     return env
