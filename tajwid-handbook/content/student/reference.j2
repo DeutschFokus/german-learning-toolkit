@@ -1,0 +1,112 @@
+{% import "macros.j2" as m %}
+{% set P = "Reference" %}
+{% set GLOSSARY = [
+ ("Badal", "بَدَل", "Madd where a hamzah comes before the long vowel: 2 counts.", "6.2"),
+ ("Basmalah", "البَسْمَلَة", "Saying “bismi-llāhi-r-raḥmāni-r-raḥīm”.", "1.5"),
+ ("Ghunnah", "غُنَّة", "Nasal sound from the nose, held 2 counts where it is full.", "4.7"),
+ ("Ḥafṣ ʿan ʿĀṣim", "حَفْص عَن عَاصِم", "The reading of ʿĀṣim as transmitted by his student Ḥafṣ.", "1.1"),
+ ("Ḥalq", "حَلْق", "The throat: three points of articulation.", "2.2"),
+ ("Hamzat al-qaṭʿ", "هَمْزَة القَطْع", "A hamzah that is always pronounced.", "7.4"),
+ ("Hamzat al-waṣl", "هَمْزَة الوَصْل", "A hamzah said only at the start of reading, silent when joined.", "7.4"),
+ ("Ḥarakah", "حَرَكَة", "A short vowel: fatḥah (a), kasrah (i) or ḍammah (u).", "1.2"),
+ ("Ibtidāʾ", "اِبْتِدَاء", "Starting or restarting recitation.", "7.1"),
+ ("Idghām", "إِدْغَام", "Merging one letter into the next.", "4.3"),
+ ("Ijāzah", "إِجَازَة", "A teacher's licence, with a chain of transmission.", "8.6"),
+ ("Ikhfāʾ", "إِخْفَاء", "Hiding the nūn or mīm, with ghunnah.", "4.5"),
+ ("Iqlāb", "إِقْلَاب", "Nūn sākinah or tanwīn turning into a hidden mīm before bāʾ.", "4.4"),
+ ("Istiʿlāʾ", "اِسْتِعْلَاء", "Raising the back of the tongue: the heavy letters.", "3.1"),
+ ("Iẓhār", "إِظْهَار", "Pronouncing the nūn or mīm clearly.", "4.2"),
+ ("Jawf", "جَوْف", "The open space of mouth and throat: source of the long vowels.", "2.2"),
+ ("Khayshūm", "خَيْشُوم", "The nasal passage: the place of ghunnah.", "2.5"),
+ ("Laḥn jalī / khafī", "لَحْن جَلِيّ / خَفِيّ", "A clear error / a hidden error.", "1.1"),
+ ("Lām qamariyyah", "لَام قَمَرِيَّة", "The lām of al- that is pronounced (moon letters).", "4.8"),
+ ("Lām shamsiyyah", "لَام شَمْسِيَّة", "The lām of al- that merges (sun letters).", "4.8"),
+ ("Madd", "مَدّ", "Lengthening a long vowel.", "6.1"),
+ ("Madd ʿāriḍ", "مَدّ عَارِض", "Madd before a sukūn caused by stopping: 2, 4 or 6.", "6.3"),
+ ("Madd lāzim", "مَدّ لَازِم", "Madd before a permanent sukūn: always 6.", "6.3"),
+ ("Madd munfaṣil", "مَدّ مُنْفَصِل", "Long vowel at a word's end, hamzah in the next word.", "6.2"),
+ ("Madd muttaṣil", "مَدّ مُتَّصِل", "Long vowel and hamzah in the same word.", "6.2"),
+ ("Madd ṭabīʿī", "مَدّ طَبِيعِيّ", "The natural length of a long vowel: 2 counts.", "6.1"),
+ ("Makhraj", "مَخْرَج", "The point where a letter is articulated (pl. makhārij).", "2.1"),
+ ("Muṣḥaf", "مُصْحَف", "A written copy of the Qur'an.", "1.4"),
+ ("Qalqalah", "قَلْقَلَة", "The echoing release of ق ط ب ج د when sākin.", "3.3"),
+ ("Riwāyah", "رِوَايَة", "A transmitted version of a reading, e.g. Ḥafṣ.", "1.1"),
+ ("Sakt", "سَكْت", "A short pause without breath.", "7.5"),
+ ("Shaddah", "شَدَّة", "The sign of a doubled letter.", "1.2"),
+ ("Ṣifah", "صِفَة", "A quality of a letter (pl. ṣifāt).", "3.1"),
+ ("Ṣilah", "صِلَة", "Lengthening the pronoun hāʾ between two voweled letters.", "6.4"),
+ ("Sukūn", "سُكُون", "The sign of a letter without a vowel.", "1.2"),
+ ("Tafkhīm / tarqīq", "تَفْخِيم / تَرْقِيق", "Making a letter heavy / light.", "5.1"),
+ ("Tajwīd", "تَجْوِيد", "Reciting every letter with its right and its due.", "1.1"),
+ ("Tanwīn", "تَنْوِين", "A sounded nūn after a final vowel: -un, -an, -in.", "1.3"),
+ ("Ṭarīq", "طَرِيق", "A line of transmission within a riwāyah: here al-Shāṭibiyyah.", "1.1"),
+ ("Waqf", "وَقْف", "Stopping with a breath at a word's end.", "7.1"),
+ ("Waṣl", "وَصْل", "Joining: continuing without a stop.", "7.1")
+] %}
+
+{% call m.page("Glossary", P, id="glossary") %}
+<div class="kicker">Reference</div>
+<h2>Glossary of terms</h2>
+<p class="small muted mb1">The number after each entry is the lesson where the term is taught. Arabic terms are given as dictionary forms, not Qur'anic text.</p>
+<div class="gloss">
+{% for t, ar, d, l in GLOSSARY %}<div class="g"><div class="gt"><b>{{ t }}</b> <span class="ar">{{ ar }}</span></div><div class="gd">{{ d }} <span class="gl">{{ l }}</span></div></div>
+{% endfor %}
+</div>
+{% endcall %}
+
+{% call m.page("Transliteration and sources", P, id="translit") %}
+<div class="kicker">Reference</div>
+<h2>Transliteration key</h2>
+<div class="cols-21">
+<div>
+<table class="tbl-compact translit">
+<tr>{% for ar, tr in [("ء","ʾ"),("ب","b"),("ت","t"),("ث","th"),("ج","j"),("ح","ḥ"),("خ","kh")] %}<td class="ar">{{ ar }}</td><td>{{ tr }}</td>{% endfor %}</tr>
+<tr>{% for ar, tr in [("د","d"),("ذ","dh"),("ر","r"),("ز","z"),("س","s"),("ش","sh"),("ص","ṣ")] %}<td class="ar">{{ ar }}</td><td>{{ tr }}</td>{% endfor %}</tr>
+<tr>{% for ar, tr in [("ض","ḍ"),("ط","ṭ"),("ظ","ẓ"),("ع","ʿ"),("غ","gh"),("ف","f"),("ق","q")] %}<td class="ar">{{ ar }}</td><td>{{ tr }}</td>{% endfor %}</tr>
+<tr>{% for ar, tr in [("ك","k"),("ل","l"),("م","m"),("ن","n"),("ه","h"),("و","w / ū"),("ي","y / ī")] %}<td class="ar">{{ ar }}</td><td>{{ tr }}</td>{% endfor %}</tr>
+</table>
+</div>
+<div>
+<p class="small mb1"><b>Vowels:</b> a, i, u short; ā, ī, ū long. <b>Dots under a letter</b> (ṣ ḍ ṭ ẓ ḥ) mark a different Arabic sound, never an English one. <b>ʿ</b> is ʿayn, <b>ʾ</b> is hamzah.</p>
+<p class="small mb0">Transliteration only points to the sound. It cannot teach it: learn each sound from your teacher.</p>
+</div>
+</div>
+
+<h2 class="mt3 mb2" id="sources">Sources and review notes</h2>
+<div class="cols-2">
+<div>
+<div class="h4 mt0">The Qur'anic text</div>
+<p class="small">Tanzil Quran Text, Uthmani, version 1.1 — Tanzil Project, tanzil.net, Creative Commons Attribution 3.0. Reproduced verbatim. Every excerpt is checked by the build against a second, independently stored copy of the Tanzil text, and letter by letter (consonant skeleton) against the King Fahd Complex Ḥafṣ text.</p>
+<div class="h4">The rules</div>
+<p class="small">The rules taught follow the reading of Ḥafṣ ʿan ʿĀṣim by the ṭarīq of al-Shāṭibiyyah, as set out in the standard works of the field:</p>
+<ul class="small refs">
+<li>al-Shāṭibī, <i>Ḥirz al-amānī wa-wajh al-tahānī</i> (al-Shāṭibiyyah).</li>
+<li>Ibn al-Jazarī, <i>al-Muqaddimah</i> (al-Jazariyyah) and <i>al-Nashr fī al-qirāʾāt al-ʿashr</i>.</li>
+<li>Sulaymān al-Jamzūrī, <i>Tuḥfat al-aṭfāl</i>.</li>
+<li>The signs and conventions of the Madinah Muṣḥaf (King Fahd Complex), riwāyah of Ḥafṣ.</li>
+</ul>
+</div>
+<div>
+<div class="h4 mt0">How to read the labels</div>
+<p class="small">Where the book chooses one of several valid practices it says so (<span class="badge">Convention</span>). Where teachers differ, or only the ear can decide, it says <span class="badge tch">Teacher</span>. Follow your teacher wherever they differ from this book.</p>
+<div class="h4">Points for human review</div>
+<p class="small">A small number of points in this edition are flagged for confirmation by a qualified teacher before classroom use — for example the degrees of tafkhīm, the lip closure in iqlāb, and the special words of Lesson 7.6. They are listed in full, with reasons, in the Teacher Edition and the Quality Assurance Report.</p>
+<div class="h4">Typefaces</div>
+<p class="small mb0">Amiri Quran and Amiri (Khaled Hosny), Source Serif 4 and Inter — SIL Open Font License 1.1.</p>
+</div>
+</div>
+
+<h2 class="mt3 mb1" id="mistakes">Common mistakes at a glance</h2>
+<table class="tbl-compact">
+<tr><th>What is often heard</th><th>What to do instead</th><th style="width:14mm">Lesson</th></tr>
+<tr><td>A vowel after a qalqalah letter at a stop: <i>aḥadu</i>, <i>ṣamada</i></td><td>Release the letter with a short echo and no vowel.</td><td>3.3</td></tr>
+<tr><td><span class="ar">ض</span> said like <span class="ar">د</span>, <span class="ar">ظ</span> or <span class="ar">ز</span></td><td>Side of the tongue against the upper molars; let the sound extend.</td><td>2.3</td></tr>
+<tr><td><span class="ar">ح</span> said like <span class="ar">ه</span>; <span class="ar">ع</span> weakened to a hamzah</td><td>Both from the middle of the throat: ḥāʾ with friction, ʿayn with voice.</td><td>2.2</td></tr>
+<tr><td>Ghunnah on <span class="ar">نّ</span> and <span class="ar">مّ</span> cut short</td><td>Hold the nasal sound for 2 full counts.</td><td>4.7</td></tr>
+<tr><td>Madd lengths changing from verse to verse</td><td>Choose one length for each type and keep it for the whole reading.</td><td>6.2, 6.3</td></tr>
+<tr><td>Heavy letters made by rounding the lips (<i>ṣo</i> for <i>ṣa</i>)</td><td>Raise the back of the tongue; keep the lips neutral.</td><td>5.1</td></tr>
+<tr><td>The lām pronounced in a sun-letter word</td><td>Merge the lām into the doubled sun letter.</td><td>4.8</td></tr>
+<tr><td>Hamzat al-waṣl pronounced in the middle of reading</td><td>Silent when joined; say it only when you start on the word.</td><td>7.4</td></tr>
+</table>
+<p class="small muted mt1 mb0">Each mistake is described with its cause, correction and a retry drill in the Teacher Edition.</p>
+{% endcall %}

@@ -1,0 +1,69 @@
+{% import "macros.j2" as m %}
+{% set TOC = [
+ ("I", "Foundations", "أُسُسُ التِّلَاوَةِ", "part-1", [("1.1","What is tajwīd?","what-is-tajwid"),("1.2","Short vowels, sukūn and shaddah","vowels-timing"),("1.3","Tanwīn and the long vowels","tanwin-long"),("1.4","Reading the signs of the Muṣḥaf","mushaf-signs"),("1.5","Beginning a recitation","opening"),("1.6","Review I","review-1")]),
+ ("II", "Points of Articulation", "مَخَارِجُ الحُرُوفِ", "part-2", [("2.1","The map: five regions, seventeen points","makharij-overview"),("2.2","The jawf and the throat","jawf-halq"),("2.3","Back and middle of the tongue","lisan-back"),("2.4","The tip of the tongue","lisan-tip"),("2.5","Lips and nasal passage","lips-nose"),("2.6","Letters often confused","pairs-1"),("2.7","Review II","review-2")]),
+ ("III", "Qualities of the Letters", "صِفَاتُ الحُرُوفِ", "part-3", [("3.1","Opposite qualities","sifat-intro"),("3.2","Qualities without opposites","sifat-2"),("3.3","Qalqalah: the echoing letters","qalqalah"),("3.4","The qualities table","sifat-table"),("3.5","Review III","review-3")]),
+ ("IV", "Nūn, Mīm and Ghunnah", "أَحْكَامُ النُّونِ وَالمِيمِ", "part-4", [("4.1","Nūn sākinah and tanwīn","nun-overview"),("4.2","Iẓhār: the clear nūn","izhar"),("4.3","Idghām: merging","idgham"),("4.4","Iqlāb: nūn becomes mīm","iqlab"),("4.5","Ikhfāʾ: the hidden nūn","ikhfa"),("4.6","Mīm sākinah","mim"),("4.7","Ghunnah and the doubled nūn and mīm","ghunnah"),("4.8","The lām of al- and of verbs","lam"),("4.9","When two letters meet","two-letters"),("4.10","Review IV","review-4")]),
+ ("V", "Heavy and Light Letters", "التَّفْخِيمُ وَالتَّرْقِيقُ", "part-5", [("5.1","Heavy, light and changing letters","tafkhim"),("5.2","The rāʾ","ra"),("5.3","The lām of Allah","lam-allah"),("5.4","Review V","review-5")]),
+ ("VI", "Lengthening", "المَدُّ", "part-6", [("6.1","Madd and counting","madd-intro"),("6.2","Madd before and after hamzah","madd-hamz"),("6.3","Madd before sukūn","madd-sukun"),("6.4","ʿIwaḍ and ṣilah","madd-other"),("6.5","The opening letters","muqattaat"),("6.6","All the madds at a glance","madd-overview"),("6.7","Review VI","review-6")]),
+ ("VII", "Stopping, Starting and Special Cases", "الوَقْفُ وَالِابْتِدَاءُ", "part-7", [("7.1","Stopping and starting","waqf"),("7.2","How a word ends at a stop","waqf-endings"),("7.3","The pause signs","waqf-signs"),("7.4","Hamzat al-waṣl and hamzat al-qaṭʿ","hamzah"),("7.5","Sakt: the breathless pause","sakt"),("7.6","Special words in Ḥafṣ","special-words"),("7.7","Review VII","review-7")]),
+ ("VIII", "Practical Application", "التَّطْبِيقُ العَمَلِيُّ", "part-8", [("8.1","Sūrat al-Fātiḥah","fatihah"),("8.2","Sūrat al-Ikhlāṣ","ikhlas"),("8.3","Sūrat al-Falaq","falaq"),("8.4","Sūrat al-Nās","nas"),("8.5","Sūrat al-Kawthar and Sūrat al-ʿAṣr","kawthar-asr"),("8.6","Progress record","checklist"),("8.7","Final assessment","final-assessment")]),
+] %}
+
+{% call m.page("Contents", "Front matter", id="contents") %}
+<div class="kicker">Contents</div>
+<h2 class="mb2">What this book covers</h2>
+<div class="toc-cols">
+{% for num, title, ar, pid, items in TOC %}
+<div class="toc-part">
+<a class="tp" href="#{{ pid }}"><span><span class="tpn">{{ num }}</span>{{ title }}</span><span class="pn" data-target="{{ pid }}"></span></a>
+{% for n, t, id in items %}<a class="toc-row" href="#{{ id }}"><span><span class="tn">{{ n }}</span>{{ t }}</span><span class="pn" data-target="{{ id }}"></span></a>
+{% endfor %}
+</div>
+{% endfor %}
+<div class="toc-part">
+<a class="tp" href="#glossary"><span><span class="tpn">·</span>Reference</span><span class="pn" data-target="glossary"></span></a>
+<a class="toc-row" href="#glossary"><span><span class="tn"></span>Glossary of terms</span><span class="pn" data-target="glossary"></span></a>
+<a class="toc-row" href="#translit"><span><span class="tn"></span>Transliteration key</span><span class="pn" data-target="translit"></span></a>
+<a class="toc-row" href="#sources"><span><span class="tn"></span>Sources and review notes</span><span class="pn" data-target="sources"></span></a>
+</div>
+</div>
+{% endcall %}
+
+{% call m.page("How to use this book", "Front matter", id="how-to-use") %}
+<div class="kicker">How to use this book</div>
+<h2>Eight parts, one path</h2>
+<p class="lead mb2">Each part builds on the one before. Work through them in order with your teacher; come back to the reference pages and the Quick Reference Guide whenever you need a reminder.</p>
+{{ fig("course-map", width="100%") }}
+<div class="cols-2 mt2">
+<div>
+<div class="h4 mt0">Inside a lesson</div>
+<table class="tbl-compact anatomy">
+<tr><td><b>Title</b></td><td>The Arabic term, its transliteration and its meaning.</td></tr>
+<tr><td><b>Objective</b></td><td>What you will be able to <i>do</i> by the end.</td></tr>
+<tr><td><b>Explanation</b></td><td>The idea in plain words, then the rule and its conditions.</td></tr>
+<tr><td><b>Diagram</b></td><td>A map, tree, timeline or comparison where it helps.</td></tr>
+<tr><td><b>Examples</b></td><td>Real verses, each with its reference, taken from the verified text.</td></tr>
+<tr><td><b>Pronunciation</b></td><td>What the tongue, lips, throat and nose do.</td></tr>
+<tr><td><b>Common mistakes</b></td><td>What learners often say, and how to correct it.</td></tr>
+<tr><td><b>Practice</b></td><td>Guided, then independent exercises; a quick check; home practice.</td></tr>
+<tr><td><b>Takeaway</b></td><td>The lesson in one or two sentences.</td></tr>
+</table>
+<p class="small muted">Lessons adapt this pattern to the topic: a short rule gets one page, a large one gets a spread.</p>
+</div>
+<div>
+<div class="h4 mt0">Five levels of exercise</div>
+<table class="tbl-compact">
+<tr><td style="width:30mm"><span class="lvl-badge l1">Level 1</span></td><td><b>Recognition</b> — name the rule.</td></tr>
+<tr><td><span class="lvl-badge l2">Level 2</span></td><td><b>Understanding</b> — say why it applies.</td></tr>
+<tr><td><span class="lvl-badge l3">Level 3</span></td><td><b>Guided application</b> — read it with support.</td></tr>
+<tr><td><span class="lvl-badge l4">Level 4</span></td><td><b>Independent application</b> — read new examples alone.</td></tr>
+<tr><td><span class="lvl-badge l5">Level 5</span></td><td><b>Mastery</b> — apply many rules in connected recitation.</td></tr>
+</table>
+<div class="h4">Reading the markings</div>
+<p class="small mb1">Markings sit <i>under</i> a word and never change its letters. Each has a colour <b>and</b> a line style, and is named in a label or a numbered note — you never need colour alone.</p>
+<div class="legend">{{ chip("izhar", "Clear (iẓhār)") }}{{ chip("idgham_g", "Merged with ghunnah") }}{{ chip("idgham_ng", "Merged / silent lām") }}{{ chip("iqlab") }}{{ chip("ikhfa", "Hidden (ikhfāʾ)") }}{{ chip("ghunnah") }}{{ chip("qalqalah_sughra") }}{{ chip("madd_tabii", "Madd") }}{{ chip("heavy") }}{{ chip("light") }}{{ chip("stop") }}</div>
+<p class="small mb0">Exercises never ask you to write on a verse: answers go on the lines provided. In the masterclasses, read the <b>unmarked version</b> last, without the help of the colours.</p>
+</div>
+</div>
+{% endcall %}

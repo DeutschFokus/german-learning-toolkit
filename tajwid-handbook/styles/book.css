@@ -315,3 +315,32 @@ td.letters, .letters { white-space: nowrap; }
 /* waqf signs shown on a tatweel carrier */
 .ar.wsign { font-size: 18pt; line-height: 1.7; display: inline-block; padding-top: 1.5mm; color: var(--petrol); white-space: nowrap; }
 .ar.wsign.sm { font-size: 14pt; line-height: 1; }
+/* compact verse study row: verse on the right, notes on the left */
+.vrow.side { grid-template-columns: minmax(0, 1fr) 84mm; gap: 0 5mm; align-items: center; padding: 1mm 0 1.2mm; }
+.vrow.side .qv { grid-column: 2; grid-row: 1; margin: 0; }
+.vrow.side .qv.marked .qtext { padding: 0 1mm 1.6mm; line-height: 2.45; }
+.vrow.side .notes { grid-column: 1; grid-row: 1; grid-template-columns: 1fr; gap: .4mm; font-size: 8.3pt; line-height: 1.36; }
+.vrow.side .notes p { margin-bottom: .4mm; }
+.vrow.side .notes > div { display: grid; grid-template-columns: 17mm minmax(0, 1fr); align-items: baseline; }
+.vrow.side .notes .lab { margin: 0; }
+.qflow .qtext { text-align: justify; text-align-last: right; }
+.fa-items td { vertical-align: middle; padding-top: 1mm; padding-bottom: 1mm; }
+.fa-items .qv .qtext { line-height: 1.75; }
+.fa-items .qv .cap { margin-top: .8mm; }
+/* contents */
+.toc-cols { column-count: 2; column-gap: 9mm; }
+.toc-part a.tp { text-decoration: none; }
+.tpn { display: inline-block; min-width: 9mm; color: var(--gold); font-weight: 400; }
+.tn { display: inline-block; min-width: 8.5mm; color: var(--petrol-3); font-weight: 600; }
+.toc-row > span:first-child { min-width: 0; }
+.anatomy td:first-child { width: 27mm; white-space: nowrap; }
+/* glossary & reference */
+.gloss { column-count: 2; column-gap: 8mm; }
+.gloss .g { break-inside: avoid; padding: .6mm 0 .7mm; border-bottom: .35pt solid var(--line-2); font-size: 8.1pt; line-height: 1.27; }
+.gloss .gt { display: flex; justify-content: space-between; align-items: baseline; gap: 2mm; }
+.gloss .gt .ar { font-size: 12.5pt; color: var(--emerald); line-height: 1.3; }
+.gloss .gd { color: var(--ink); }
+.gloss .gl { font: 700 6.6pt/1 var(--f-sans); color: var(--petrol-3); margin-left: 1mm; }
+table.translit td { padding: 1mm 1.2mm; font-size: 8.4pt; vertical-align: middle; }
+table.translit td.ar { font-size: 15pt; text-align: center; color: var(--emerald); }
+ul.refs { padding-left: 4mm; margin: 0 0 2mm; } ul.refs li { margin-bottom: .8mm; }

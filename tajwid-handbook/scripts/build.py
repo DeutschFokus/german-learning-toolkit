@@ -129,6 +129,21 @@ def qv(ref: str, marks: str | None = None, size: str = "lg", inst: str | None = 
                   + " ".join(pieces) + f"</div>{capt}</div>")
 
 
+def qflow(s: int, a1: int, a2: int, size: str = "sm", title: str | None = None):
+    """Consecutive whole verses as one flowing, unmarked reading block, each closed by its verse number."""
+    pieces = []
+    for a in range(a1, a2 + 1):
+        ref = f"{s}:{a}"
+        words = quran.excerpt_words(ref)
+        pieces.append(" ".join(html.escape(w.display(with_marks=False)) + ((" " + " ".join(w.marks)) if w.marks else "")
+                               for w in words) + f' <span class="ayah-no">\u06dd{to_ar_digits(a)}</span>')
+        LOG.append({"book": CURRENT["book"], "ref": ref, "marks": {}, "text": quran.excerpt(ref), "full": True})
+    surah = SURAH_EN.get(s, quran.surah_name(s))
+    cap = f'<div class="cap"><b>Qur\'an {s}:{a1}\u2013{a2}</b><span>{surah}</span></div>'
+    return Markup(f'<div class="qv qflow s-{size}" data-ref="{s}:{a1}-{a2}"><div class="qtext" dir="rtl" lang="ar">'
+                  + " ".join(pieces) + f"</div>{cap}</div>")
+
+
 def qinline(ref: str, signs: bool = False):
     LOG.append({"book": CURRENT["book"], "ref": ref, "marks": {}, "text": quran.excerpt(ref), "full": quran.is_full_verse(ref)})
     return Markup(f'<span class="qinline" lang="ar" data-ref="{ref}">{html.escape(quran.excerpt(ref, with_marks=signs))}</span>')
@@ -215,7 +230,7 @@ def sifat_rows():
 def build_env():
     env = Environment(loader=FileSystemLoader([str(ROOT / "templates"), str(ROOT / "content")]),
                       undefined=StrictUndefined, autoescape=False, trim_blocks=True, lstrip_blocks=True)
-    env.globals.update(sifat_rows=sifat_rows, qref=qref, qv=qv, qinline=qinline, qtext=qtext, fig=fig, mark_word=mark_word, dots=dots, chip=chip,
+    env.globals.update(sifat_rows=sifat_rows, qref=qref, qv=qv, qflow=qflow, qinline=qinline, qtext=qtext, fig=fig, mark_word=mark_word, dots=dots, chip=chip,
                        ar_digits=to_ar_digits, LABELS=LABELS)
     return env
 
