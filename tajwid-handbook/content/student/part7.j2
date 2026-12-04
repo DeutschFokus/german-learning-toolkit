@@ -1,0 +1,316 @@
+{% import "macros.j2" as m %}
+{% set P = "Part VII · Waqf, Ibtidāʾ & Special Cases" %}
+{{ m.opener("VII", "Stopping, Starting and Special Cases", "الوَقْفُ وَالِابْتِدَاءُ",
+   "Where you stop and where you start again shapes the meaning. This part covers stopping, the pause signs, the hamzah you only say at a start, and the handful of words the reading of Ḥafṣ treats in its own way.",
+   [("7.1","Stopping and starting"),("7.2","How a word ends at a stop"),("7.3","The pause signs"),("7.4","Hamzat al-waṣl and hamzat al-qaṭʿ"),("7.5","Sakt: the breathless pause"),("7.6","Special words in Ḥafṣ"),("7.7","Review VII")], "part-7") }}
+
+{# ------------------------------------------------------------ 7.1 #}
+{% call m.page("Stopping and starting", P, id="waqf") %}
+{{ m.lesson("Lesson 7.1", "Stopping and starting", "الوَقْفُ وَالِابْتِدَاءُ", "al-waqf wa-l-ibtidāʾ", "stopping and beginning",
+   "choose where to stop by the meaning, and start again from a place that makes sense.", "Core") }}
+<div class="cols-2">
+<div>
+<p class="lead"><b>Waqf</b> is cutting the sound at the end of a word and taking a breath, intending to continue. A <b>pause</b> without breath is sakt (Lesson 7.5); stopping the recitation altogether is <i>qaṭʿ</i>.</p>
+<div class="h4">Why you stop</div>
+<table class="tbl-compact">
+<tr><th>Kind</th><th>Meaning</th></tr>
+<tr><td><b>Chosen</b> (ikhtiyārī)</td><td>you decide to stop — judged by the meaning</td></tr>
+<tr><td><b>Forced</b> (iḍṭirārī)</td><td>breath runs out, a cough, a mistake — allowed anywhere; start again from a good place</td></tr>
+<tr><td><b>Test</b> (ikhtibārī)</td><td>a teacher asks you to stop on a word to check how you would stop</td></tr>
+<tr><td><b>Waiting</b> (intiẓārī)</td><td>used when collecting several readings; not needed for Ḥafṣ alone</td></tr>
+</table>
+</div>
+<div>
+<div class="h4 mt0">How good is the stop?</div>
+<table class="tbl-compact">
+<tr><th>Stop</th><th>The words before and after are…</th><th>Start again</th></tr>
+<tr><td><b>Complete</b> (tāmm)</td><td>unconnected in wording and meaning — usually a verse or story end</td><td>with the next word</td></tr>
+<tr><td><b>Sufficient</b> (kāfī)</td><td>connected in meaning only</td><td>with the next word</td></tr>
+<tr><td><b>Good</b> (ḥasan)</td><td>connected in wording — the meaning is complete but the sentence goes on</td><td>go back a little, unless at a verse end</td></tr>
+<tr><td><b>Poor</b> (qabīḥ)</td><td>so connected that stopping breaks or distorts the meaning</td><td>avoid; if forced, go back</td></tr>
+</table>
+{% call m.box("info", "Stopping at verse ends") %}
+<p class="small mb0">Stopping at the end of each verse is reported as the practice of the Prophet ﷺ in a ḥadīth of Umm Salamah (Abū Dāwūd, al-Tirmidhī), and most teachers encourage it even where the meaning continues. The rules above matter most <b>inside</b> long verses.</p>
+{% endcall %}
+</div>
+</div>
+<div class="cols-2">
+<div>
+{% call m.box("mistake", "Common mistakes") %}
+<ul class="dash small">
+<li>Stopping in the middle of a phrase because of breath, then continuing from the next word — go back and start from a sensible place.</li>
+<li>Stopping on a word that changes the meaning, then starting on one that says the opposite.</li>
+<li>Taking a breath without stopping (in the middle of a sound).</li>
+</ul>
+{% endcall %}
+</div>
+<div>
+{% call m.box("tip", "Correction strategy") %}
+<p class="small mb0">Before reciting a long verse, read it silently and choose your stops using the signs (Lesson 7.3). Mark your plan on a <b>separate copy or sheet</b>, never on the Muṣḥaf. Practise the breath: a deep breath at each planned stop, none in between.</p>
+{% endcall %}
+</div>
+</div>
+{{ m.takeaway("Stop where the meaning allows; start again where the meaning makes sense. When breath forces you to stop elsewhere, go back.") }}
+{% endcall %}
+
+{# ------------------------------------------------------------ 7.2 #}
+{% call m.page("How a word ends at a stop", P, id="waqf-endings") %}
+{{ m.lesson("Lesson 7.2", "How a word ends at a stop", "كَيْفِيَّةُ الوَقْفِ", "kayfiyyat al-waqf", "the manner of stopping",
+   "change the last letter of a word correctly when you stop: sukūn, alif for tanwīn fatḥ, hāʾ for tāʾ marbūṭah.", "Core") }}
+<div class="cols-2">
+<div>
+<p class="lead">You never stop on a vowel. The last vowel is dropped, and some endings change shape. Then apply the rules that the new sukūn brings: ʿāriḍ, qalqalah, rāʾ.</p>
+<table class="tbl-compact">
+<tr><th>Word ends in</th><th>At the stop</th></tr>
+<tr><td>a vowel (a, i, u)</td><td>sukūn</td></tr>
+<tr><td>tanwīn ḍamm or kasr</td><td>sukūn — the tanwīn is dropped</td></tr>
+<tr><td>tanwīn fatḥ <span class="ar">ـًا</span></td><td>alif, 2 counts (ʿiwaḍ)</td></tr>
+<tr><td>tāʾ marbūṭah <span class="ar">ـة</span></td><td>hāʾ sākinah</td></tr>
+<tr><td>pronoun hāʾ with ṣilah</td><td>hāʾ sākinah, no ṣilah</td></tr>
+<tr><td>a madd letter</td><td>unchanged</td></tr>
+</table>
+</div>
+<div>
+{{ qv("78:6/w3-4", "4:madd_iwad=-an → ā", size="sm") }}
+{{ qv("104:4/w4", "4:stop=hāʾ sākinah", size="sm") }}
+{{ qv("112:4/w4-5", "5:stop=sukūn", size="sm") }}
+{% call m.box("convention", "Rawm and ishmām") %}
+<p class="small mb0">Instead of a plain sukūn, the reading of Ḥafṣ by the way of al-Shāṭibiyyah also allows <i>rawm</i> (a faint part of a ḍammah or kasrah) and <i>ishmām</i> (rounding the lips silently after a ḍammah). They are never used on fatḥah or tāʾ marbūṭah. They must be heard from a teacher; this book drills the plain sukūn.</p>
+{% endcall %}
+</div>
+</div>
+{{ fig("tree-stop", "<b>Stopping on the last letter.</b>", width="138mm") }}
+<div class="cols-2">
+<div>
+{% call m.ex("7.2 A", 2, "Say it at the stop") %}
+<p class="small">Write how each word sounds when you stop on it.</p>
+<div class="ex-items one">
+{% call m.it("1", "ٱلْحُطَمَهْ") %}{{ qv("104:4/w4", size="sm", cls="mini") }}{% endcall %}
+{% call m.it("2", "أَفْوَاجَا — tanwīn fatḥ → alif") %}{{ qv("110:2/w7", size="sm", cls="mini") }}{% endcall %}
+</div>
+{% endcall %}
+</div>
+<div>
+{% call m.box("mistake", "Common mistakes") %}
+<ul class="dash small">
+<li>Stopping with a vowel: <i>al-falaqi</i>.</li>
+<li>Stopping on tāʾ marbūṭah with tāʾ: <i>ḥāmiyat</i>.</li>
+<li>Keeping the tanwīn at the stop: <i>afwājan</i>.</li>
+</ul>
+{% endcall %}
+</div>
+</div>
+{% endcall %}
+
+{# ------------------------------------------------------------ 7.3 #}
+{% call m.page("The pause signs", P, id="waqf-signs") %}
+{{ m.lesson("Lesson 7.3", "The pause signs of the Muṣḥaf", "عَلَامَاتُ الوَقْفِ", "ʿalāmāt al-waqf", "signs of stopping",
+   "read the six pause signs of the Madīnah Muṣḥaf and the sakt sign, and use them to plan your stops.", "Core") }}
+<p class="lead">The signs above the text are the work of scholars who studied the meaning. They are a <b>guide</b> printed in this Muṣḥaf, not part of the revealed text — other printings use other systems.</p>
+<table class="tbl-compact signs">
+<tr><th style="width:22mm">Sign</th><th style="width:36mm">Name</th><th>What it advises</th><th style="width:44mm">Example</th></tr>
+<tr><td><span class="ar wsign">ـۘـ</span></td><td><b>Lāzim</b> · required</td><td>Stop here: joining could give a wrong meaning.</td><td>{{ qinline("36:76/w2-4", signs=True) }}</td></tr>
+<tr><td><span class="ar wsign">ـۚـ</span></td><td><b>Jāʾiz</b> · permitted</td><td>Stopping and joining are equally good.</td><td>{{ qinline("68:45/w1-3", signs=True) }}</td></tr>
+<tr><td><span class="ar wsign">ـۖـ</span></td><td><b>Ṣalā</b> · join preferred</td><td>You may stop, but joining is better.</td><td>{{ qinline("104:4/w1-2", signs=True) }}</td></tr>
+<tr><td><span class="ar wsign">ـۗـ</span></td><td><b>Qalā</b> · stop preferred</td><td>You may join, but stopping is better.</td><td>{{ qinline("16:17/w4-6", signs=True) }}</td></tr>
+<tr><td><span class="ar wsign">ـۙـ</span></td><td><b>Lā</b> · do not stop</td><td>Do not stop here. If you must, go back. At a verse end it is still permitted to stop.</td><td>{{ qinline("15:60/w2-4", signs=True) }}</td></tr>
+<tr><td><span class="ar wsign">ـۛـ  ـۛـ</span></td><td><b>Muʿānaqah</b> · embracing</td><td>Two sets of dots: stop at <b>one</b> of them, not both.</td><td>{{ qinline("2:2/w3-6", signs=True) }}</td></tr>
+<tr><td><span class="ar wsign">ـۜـ</span></td><td><b>Sakt</b></td><td>A short pause without breath (Lesson 7.5).</td><td>{{ qinline("75:27/w2-3", signs=True) }}</td></tr>
+</table>
+<div class="cols-2 mt2">
+<div>
+{% call m.box("info", "Signs and verse ends") %}
+<p class="small mb0">The verse-end circle with its number is a place to stop in its own right. A sign printed just before the verse number tells you something about joining the two verses.</p>
+{% endcall %}
+</div>
+<div>
+{% call m.ex("7.3 A", 1, "Read the sign") %}
+<p class="small">Name the sign and say what it advises.</p>
+<div class="ex-items one">
+{% call m.it("1", "ۘ lāzim after عَنْهُمْ — stop") %}{{ qv("54:6/w1-3", size="sm", cls="mini") }}{% endcall %}
+{% call m.it("2", "ۙ lā after سُبْحَٰنَهُۥ — do not stop") %}{{ qv("16:57/w4-6", size="sm", cls="mini") }}{% endcall %}
+</div>
+{% endcall %}
+</div>
+</div>
+{{ m.takeaway("Mīm: stop · qalā: stop is better · jīm: either · ṣalā: joining is better · lā: do not stop · three dots: stop at one of the two · sīn: pause without breath.") }}
+{% endcall %}
+
+{# ------------------------------------------------------------ 7.4 #}
+{% call m.page("Hamzat al-waṣl", P, id="hamzah") %}
+{{ m.lesson("Lesson 7.4", "Hamzat al-waṣl and hamzat al-qaṭʿ", "هَمْزَةُ الوَصْلِ وَهَمْزَةُ القَطْعِ", "hamzat al-waṣl wa-hamzat al-qaṭʿ", "connecting and cutting hamzah",
+   "pronounce hamzat al-qaṭʿ everywhere, drop hamzat al-waṣl when joining, and choose its vowel correctly when starting on it.", "Core") }}
+<div class="cols-2">
+<div>
+<p class="lead">There are two kinds of hamzah. <b>Hamzat al-qaṭʿ</b> (<span class="ar">أ إ ء</span>) is always pronounced. <b>Hamzat al-waṣl</b> (<span class="ar">ٱ</span>, alif with a small ṣād-head) is pronounced <b>only when you start</b> on it; when joining from the word before, it is silent.</p>
+{{ qv("1:2/w1", "1:hamzat_wasl=Start: al-", size="sm") }}
+<div class="h4">When joining</div>
+<p class="small">The waṣl hamzah disappears, and the letter before it meets the next sākin letter. To avoid two sākin letters:</p>
+<ul class="dash small">
+<li>a <b>madd letter</b> before it is dropped in sound: {{ qinline("64:1/w7-8") }} is <i>fi-l-arḍ</i>;</li>
+<li>a <b>sākin letter</b> or <b>tanwīn</b> takes a kasrah: {{ qinline("3:26/w1-2") }}, {{ qinline("11:42/w8-9") }} (<i>nūḥuni-bnah</i>);</li>
+<li>the mīm of plural takes a ḍammah, and <span class="ar">مِنْ</span> takes a fatḥah.</li>
+</ul>
+</div>
+<div>
+{{ fig("tree-wasl", "<b>Starting on hamzat al-waṣl.</b> The forms in this figure are dictionary forms, not quotations.") }}
+<table class="tbl-compact mt2">
+<tr><th>Starting on…</th><th>Example</th><th>Begin with</th></tr>
+<tr><td>the article al-</td><td>{{ qinline("1:2/w1") }}</td><td><i>a</i></td></tr>
+<tr><td>verb, 3rd letter ḍammah</td><td>{{ qinline("16:125/w1") }}</td><td><i>u</i> — udʿu</td></tr>
+<tr><td>verb, 3rd letter fatḥah/kasrah</td><td>{{ qinline("79:17/w1") }}</td><td><i>i</i> — idhhab</td></tr>
+<tr><td>noun</td><td>{{ qinline("87:1/w2") }}</td><td><i>i</i> — isma</td></tr>
+</table>
+</div>
+</div>
+{{ fig("tree-wasl", "<b>Starting on hamzat al-waṣl.</b> The Arabic forms in this figure are dictionary forms, not quotations.", width="160mm") }}
+{% endcall %}
+
+{% call m.page("Hamzat al-waṣl", P) %}
+<div class="cols-2">
+<div>
+{% call m.box("exception", "Starting on ٱلِٱسْمُ") %}
+<p class="small mb0">In {{ qinline("49:11/w29-30") }} (49:11), if you start on the second word, two ways are reported for Ḥafṣ: <i>al-ism</i> and <i>lism</i>. Joining from <span class="ar">بِئْسَ</span> there is only <i>bi'sa-lismu</i>. Your teacher will tell you which start to use.</p>
+{% endcall %}
+{% call m.box("mistake", "Common mistakes") %}
+<ul class="dash small">
+<li>Pronouncing the waṣl hamzah in the middle of reading: <i>fī al-arḍ</i>.</li>
+<li>Keeping the madd before it: <i>fī-l-arḍ</i> with a long ī.</li>
+<li>Starting a verb with the wrong vowel: <i>adʿu</i>, <i>udhhab</i>.</li>
+<li>Dropping a hamzat al-qaṭʿ when joining: <i>wa-ntum</i> for <span class="ar">وَأَنتُمْ</span>.</li>
+</ul>
+{% endcall %}
+</div>
+<div>
+{% call m.ex("7.4 A", 3, "Start here") %}
+<p class="small">Say how you would begin if you started on each word.</p>
+<div class="ex-items one">
+{% call m.it("1", "iqraʾ — 3rd letter (rāʾ) has fatḥah") %}{{ qv("96:1/w1", size="sm", cls="mini") }}{% endcall %}
+{% call m.it("2", "unẓurū — 3rd letter (ẓāʾ) has ḍammah") %}{{ qv("6:11/w6", size="sm", cls="mini") }}{% endcall %}
+{% call m.it("3", "ibʿath — 3rd letter (ʿayn) has fatḥah") %}{{ qv("2:246/w15", size="sm", cls="mini") }}{% endcall %}
+{% call m.it("4", "al-arḍ — the article") %}{{ qv("64:1/w8", size="sm", cls="mini") }}{% endcall %}
+</div>
+{% endcall %}
+</div>
+</div>
+{% call m.ex("7.4 B", 4, "Join and explain") %}
+<p class="small">Read each excerpt joined. Write what happens to the letter before the hamzat al-waṣl.</p>
+<div class="ex-items">
+{% call m.it("1", "Tanwīn takes a kasrah: nūḥuni-bnahu") %}{{ qv("11:42/w8-9", size="sm", cls="mini") }}{% endcall %}
+{% call m.it("2", "The yāʾ of فِى is not pronounced: fi-l-arḍ") %}{{ qv("64:1/w7-8", size="sm", cls="mini") }}{% endcall %}
+</div>
+{% endcall %}
+{{ m.takeaway("Hamzat al-qaṭʿ: always said. Hamzat al-waṣl: only at a start — a with al-, u if the verb's third letter has ḍammah, otherwise i.") }}
+{% endcall %}
+
+{# ------------------------------------------------------------ 7.5 #}
+{% call m.page("Sakt", P, id="sakt") %}
+{{ m.lesson("Lesson 7.5", "Sakt: the breathless pause", "السَّكْتُ", "al-sakt", "the silent pause",
+   "make the four required pauses of Ḥafṣ by the way of al-Shāṭibiyyah: a short silence without taking a breath.", "Core") }}
+<div class="cols-2">
+<div>
+<p class="lead"><b>Sakt</b> is a short silence of about two counts <b>without breathing</b>, then you continue. In the reading of Ḥafṣ by the way of al-Shāṭibiyyah it is required in four places, marked with a small sīn <span class="ar wsign sm">ـۜـ</span> above the word.</p>
+{% call m.box("info", "Why pause?") %}
+<p class="small mb0">Each sakt keeps two phrases from running together in a way that could suggest a wrong meaning or a different word. At the first place it also keeps <span class="ar">عِوَجَا</span> from sounding joined to <span class="ar">قَيِّمًا</span>.</p>
+{% endcall %}
+{% call m.box("convention", "Two places with a choice") %}
+<p class="small mb0">At {{ qinline("69:28/w4") }} joined to the next verse, sakt and idghām are both reported. Between Sūrat al-Anfāl and Sūrat al-Tawbah a reader may stop, pause (sakt) or join. Your teacher decides which you use.</p>
+{% endcall %}
+</div>
+<div>
+<div class="legend">{{ chip("sakt") }}</div>
+{{ qv("18:1/w9-11", "11:sakt=Sakt", size="sm", inst="then 18:2 قَيِّمًا") }}
+{{ qv("36:52/w5-7", "6:sakt=Sakt", size="sm") }}
+{{ qv("75:27/w2-3", "2:sakt=Sakt", size="sm", inst="no idghām of nūn into rāʾ") }}
+{{ qv("83:14/w2-3", "2:sakt=Sakt", size="sm", inst="no idghām of lām into rāʾ") }}
+</div>
+</div>
+<div class="cols-2">
+<div>
+{% call m.box("mistake", "Common mistakes") %}
+<ul class="dash small">
+<li>Taking a breath during the sakt — that is a stop, not a sakt.</li>
+<li>Merging anyway: <i>marrāq</i>, <i>barrāna</i>.</li>
+<li>A pause so long it sounds like a stop.</li>
+</ul>
+{% endcall %}
+</div>
+<div>
+{% call m.box("tip", "Correction strategy") %}
+<p class="small mb0">Hold your breath in the chest, cut the sound, count two silently, continue. Practise <i>man — rāq</i> until the pause is short and the nūn is clear.</p>
+{% endcall %}
+</div>
+</div>
+{{ m.takeaway("Sakt: a two-count silence with no breath, required in four places — 18:1, 36:52, 75:27, 83:14.") }}
+{% endcall %}
+
+{# ------------------------------------------------------------ 7.6 #}
+{% call m.page("Special words in Ḥafṣ", P, id="special-words") %}
+{{ m.lesson("Lesson 7.6", "Special words in Ḥafṣ", "كَلِمَاتٌ خَاصَّةٌ فِي رِوَايَةِ حَفْصٍ", "kalimāt khāṣṣah", "special words",
+   "recognise the words that the reading of Ḥafṣ by the way of al-Shāṭibiyyah reads in a particular way, and learn each one from a teacher.", "Extension") }}
+<p class="lead">A small number of words are read differently from what their spelling or the general rules suggest. The Madīnah Muṣḥaf marks most of them with a special sign. <b>Every item here must be heard from a qualified teacher</b>; the descriptions only help you recognise them.</p>
+<table class="tbl-compact">
+<tr><th style="width:42mm">Word</th><th style="width:18mm">Where</th><th>What happens</th></tr>
+<tr><td>{{ qinline("11:41/w6") }}</td><td>11:41</td><td><b>Imālah:</b> the fatḥah on rāʾ and the alif lean toward “e” — the only imālah in Ḥafṣ.</td></tr>
+<tr><td>{{ qinline("12:11/w6") }}</td><td>12:11</td><td><b>Ishmām</b> (lips rounded during the merged nūn) or <b>rawm</b> (partial ḍammah); both are reported.</td></tr>
+<tr><td>{{ qinline("41:44/w9") }}</td><td>41:44</td><td><b>Tashīl:</b> the second hamzah is eased between hamzah and alif.</td></tr>
+<tr><td>{{ qinline("30:54/w5") }}</td><td>30:54 ×3</td><td>Read with fatḥah (<i>ḍaʿf</i>) or ḍammah (<i>ḍuʿf</i>) on the ḍād; both are reported for Ḥafṣ.</td></tr>
+<tr><td>{{ qinline("2:245/w14") }} · {{ qinline("7:69/w22") }}</td><td>2:245 · 7:69</td><td>Read with <b>sīn</b> (small sīn above the ṣād).</td></tr>
+<tr><td>{{ qinline("52:37/w7") }}</td><td>52:37</td><td>Ṣād or sīn — both reported (small sīn below). In 88:22 <span class="ar">بِمُصَيْطِرٍ</span> is read with ṣād only.</td></tr>
+<tr><td>{{ qinline("76:4/w4") }}</td><td>76:4</td><td>Joined: no alif. At a stop: with or without the alif — both reported.</td></tr>
+<tr><td>{{ qinline("18:38/w1") }}</td><td>18:38</td><td>The last alif is silent when joining and pronounced at a stop (like <span class="ar">أَنَا۠</span>).</td></tr>
+<tr><td>{{ qinline("10:51/w7") }}</td><td>10:51, 91</td><td>Madd al-farq / lāzim (Lesson 6.3): six counts, or tashīl.</td></tr>
+<tr><td>{{ qinline("96:15/w5") }}</td><td>96:15</td><td>Joined: <i>la-nasfaʿan</i>; at a stop: <i>la-nasfaʿā</i> (like tanwīn fatḥ).</td></tr>
+<tr><td>{{ qinline("26:63/w11") }}</td><td>26:63</td><td>Rāʾ heavy or light — both reported (Lesson 5.2).</td></tr>
+</table>
+<div class="cols-2 mt2">
+<div>
+{% call m.box("info", "Also in this book") %}
+<p class="small mb0">Iẓhār in <span class="ar">يسٓ</span> and <span class="ar">نٓ</span> (4.3); the four sakts (7.5); the incomplete merge in <span class="ar">بَسَطتَ</span> and the choice in <span class="ar">نَخْلُقكُّم</span> (4.9); <span class="ar">ٱلِٱسْمُ</span> (7.4).</p>
+{% endcall %}
+</div>
+<div>
+{% call m.box("teacher", "Learn these by listening") %}
+<p class="small mb0">Ask your teacher to recite each word for you, then repeat it until they accept it. Tick each one on the checklist on page <span class="pn" data-target="checklist"></span>.</p>
+{% endcall %}
+</div>
+</div>
+{% endcall %}
+
+{# ------------------------------------------------------------ 7.7 #}
+{% call m.page("Review VII", P, id="review-7") %}
+<div class="lesson-head"><div class="kicker"><span>Review · Part VII</span></div><h2>Review VII: Stopping, starting, special cases</h2></div>
+<div class="cols-2">
+<div>
+{% call m.ex("R7.1", 1, "Match the sign") %}
+<table class="tbl-compact">
+<tr><td><span class="ar wsign">ـۘـ</span></td><td>{{ m.ans("stop (lāzim)") }}</td></tr>
+<tr><td><span class="ar wsign">ـۙـ</span></td><td>{{ m.ans("do not stop") }}</td></tr>
+<tr><td><span class="ar wsign">ـۖـ</span></td><td>{{ m.ans("joining better") }}</td></tr>
+<tr><td><span class="ar wsign">ـۗـ</span></td><td>{{ m.ans("stopping better") }}</td></tr>
+<tr><td><span class="ar wsign">ـۚـ</span></td><td>{{ m.ans("either") }}</td></tr>
+</table>
+{% endcall %}
+{% call m.ex("R7.2", 2, "True or false?") %}
+<table class="tbl-compact">
+<tr><td>1</td><td>During a sakt you take a quick breath.</td><td style="width:30mm">{{ m.ans("False") }}</td></tr>
+<tr><td>2</td><td>Hamzat al-waṣl is pronounced when joining.</td><td>{{ m.ans("False — only at a start") }}</td></tr>
+<tr><td>3</td><td>At a stop, tāʾ marbūṭah becomes hāʾ.</td><td>{{ m.ans("True") }}</td></tr>
+<tr><td>4</td><td>The pause signs are part of the revealed text.</td><td>{{ m.ans("False — scholarly guides") }}</td></tr>
+</table>
+{% endcall %}
+</div>
+<div>
+{% call m.ex("R7.3", 4, "Plan the stops") %}
+<p class="small">Read this verse. Where may you stop inside it, and what does each sign advise? Where would you start again if your breath ran out after <span class="ar">ٱلْكِتَٰبُ</span>?</p>
+{{ qv("2:2", size="sm") }}
+{{ m.ans("Muʿānaqah: stop after رَيْبَ or after فِيهِ, not both. If breath runs out after ٱلْكِتَٰبُ (no sign), start again from ذَٰلِكَ.", 3) }}
+{% endcall %}
+{% call m.ex("R7.4", 5, "Recite to your teacher") %}
+<p class="small">Recite the four sakt places and three special words your teacher chooses from Lesson 7.6, then Sūrat al-Humazah (104), stopping at each verse end.</p>
+<div class="score-line">Teacher's comment <span class="l"></span></div>
+<div class="score-line">Date <span class="l" style="max-width:30mm"></span> Signature <span class="l"></span></div>
+{% endcall %}
+</div>
+</div>
+{% endcall %}

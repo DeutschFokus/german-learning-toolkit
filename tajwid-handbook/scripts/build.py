@@ -129,9 +129,9 @@ def qv(ref: str, marks: str | None = None, size: str = "lg", inst: str | None = 
                   + " ".join(pieces) + f"</div>{capt}</div>")
 
 
-def qinline(ref: str):
+def qinline(ref: str, signs: bool = False):
     LOG.append({"book": CURRENT["book"], "ref": ref, "marks": {}, "text": quran.excerpt(ref), "full": quran.is_full_verse(ref)})
-    return Markup(f'<span class="qinline" lang="ar" data-ref="{ref}">{html.escape(quran.excerpt(ref, with_marks=False))}</span>')
+    return Markup(f'<span class="qinline" lang="ar" data-ref="{ref}">{html.escape(quran.excerpt(ref, with_marks=signs))}</span>')
 
 
 def qtext(ref: str):

@@ -312,3 +312,6 @@ td.letters, .letters { white-space: nowrap; }
 .sifa .letters { color: var(--emerald); }
 .sifat-table td { padding: .75mm 1.6mm; font-size: 8.2pt; }
 .sifat-table td.letters { font-size: 14pt; line-height: 1.2; text-align: center; width: 12mm; }
+/* waqf signs shown on a tatweel carrier */
+.ar.wsign { font-size: 18pt; line-height: 1.7; display: inline-block; padding-top: 1.5mm; color: var(--petrol); white-space: nowrap; }
+.ar.wsign.sm { font-size: 14pt; line-height: 1; }
