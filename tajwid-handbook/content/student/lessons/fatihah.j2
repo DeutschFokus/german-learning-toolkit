@@ -1,0 +1,106 @@
+{% import "macros.j2" as m %}
+{# ------- verse study row ------- #}
+{% macro vrow(ref, marks, size="md") -%}
+<div class="vrow">{{ qv(ref, marks, size=size, numbers=True) }}<div class="notes">{{ caller() }}</div></div>
+{%- endmacro %}
+
+{% call m.page("Masterclass: Sūrat al-Fātiḥah", "Part VIII · Practical Application", id="fatihah") %}
+{{ m.lesson("Masterclass 8.1", "Sūrat al-Fātiḥah", "سُورَةُ الفَاتِحَةِ", "sūrat al-fātiḥah", "the opening",
+   "recite al-Fātiḥah verse by verse with every rule from Parts I–VII applied, and know which few points deserve the most care.", "Application") }}
+<div class="cols-21">
+<div>
+<p class="lead">You recite al-Fātiḥah in every unit of prayer, so it deserves your most careful practice. The goal is not anxiety but <i>clarity</i>: a small number of points carry most of the weight, and once they are secure the rest follows naturally.</p>
+<p class="small">In the reading of Ḥafṣ, the basmalah is the first verse of al-Fātiḥah. The numbered circles in each verse match the numbered notes below it. Begin with the verse alone; then read the notes; then recite again.</p>
+</div>
+{% call m.box("tip", "Where to focus first") %}
+<ul class="dash small">
+<li>The vowels on <span class="ar">أَنْعَمْتَ</span> and the shaddah on <span class="ar">إِيَّاكَ</span> — changing them changes the meaning.</li>
+<li>The heavy letters <span class="ar">ص ط ض ق</span> and the clear <span class="ar">ح ع</span>.</li>
+<li>The six-count madd in <span class="ar">ٱلضَّآلِّينَ</span>.</li>
+</ul>
+{% endcall %}
+</div>
+<div class="legend">{{ chip("izhar") }}{{ chip("idgham_ng", "Sun letter (lām silent)") }}{{ chip("madd", "Madd") }}{{ chip("light", "Light") }}{{ chip("heavy", "Heavy") }}</div>
+
+{% call vrow("1:1", "2:allah_light=Light lām; 3:lam_shamsiyyah; 4:madd_arid=ʿĀriḍ 2/4/6") %}
+<div><span class="lab">Notes</span>
+<p><b class="ln">1</b> <span class="ar">ٱللَّهِ</span>: the lām of the divine name is <b>light</b>, because a kasrah comes before it.</p>
+<p><b class="ln">2</b> <span class="ar">ٱلرَّحْمَٰنِ</span>: the lām is silent (sun letter); <span class="ar">ر</span> is heavy; keep <span class="ar">ح</span> sākinah clear from the throat — not a soft “h”.</p></div>
+<div><span class="lab">At the stop</span>
+<p><b class="ln">3</b> <span class="ar">ٱلرَّحِيمِ</span>: stopping makes the final mīm sākinah, so the yāʾ before it becomes <b>madd ʿāriḍ</b>: 2, 4 or 6 counts. Choose one length and use it for every verse ending of the same type.</p></div>
+{% endcall %}
+
+{% call vrow("1:2", "1:lam_qamariyyah=Moon lām; 2:allah_light=Light lām; 4:madd_arid=ʿĀriḍ 2/4/6") %}
+<div><span class="lab">Notes</span>
+<p><b class="ln">1</b> <span class="ar">ٱلْحَمْدُ</span>: pronounce the lām (moon letter), then a crisp <span class="ar">ح</span>, then a mīm sākinah that is <b>clear</b> before dāl — lips close once, without nasal hum.</p>
+<p><b class="ln">2</b> <span class="ar">لِلَّهِ</span>: light lām after kasrah.</p></div>
+<div><span class="lab">Also</span>
+<p><span class="ar">رَبِّ</span>: heavy rāʾ; give the doubled bāʾ its full pressure. <b class="ln">3</b> <span class="ar">ٱلْعَٰلَمِينَ</span>: a true <span class="ar">ع</span> from the mid-throat, with two counts on its small alif.</p></div>
+{% endcall %}
+
+{% call vrow("1:3", "1:lam_shamsiyyah; 2:madd_arid=ʿĀriḍ 2/4/6") %}
+<div><span class="lab">Notes</span><p>Same points as in verse 1: silent lām, heavy rāʾ, clear ḥāʾ, and an ʿāriḍ length that matches the length you chose before.</p></div>
+<div><span class="lab">Consistency</span><p>Keep the same ʿāriḍ length at <span class="ar">ٱلرَّحِيمِ</span>, <span class="ar">ٱلْعَٰلَمِينَ</span> and <span class="ar">ٱلدِّينِ</span>. Changing length from verse to verse is a common weakness.</p></div>
+{% endcall %}
+
+{% endcall %}
+
+{% call m.page("Masterclass: Sūrat al-Fātiḥah", "Part VIII · Practical Application") %}
+{% call vrow("1:4", "1:madd_tabii=Madd 2; 3:madd_arid=ʿĀriḍ 2/4/6") %}
+<div><span class="lab">Notes</span>
+<p><b class="ln">1</b> <span class="ar">مَٰلِكِ</span>: Ḥafṣ reads with a long first vowel — <i>māliki</i>, two counts on the small alif.</p>
+<p><span class="ar">يَوْمِ</span>: the wāw is a <b>līn</b> letter. In continuous reading it is <i>not</i> lengthened.</p></div>
+<div><span class="lab">At the stop</span>
+<p><b class="ln">2</b> <span class="ar">ٱلدِّينِ</span>: sun letter (lām silent, dāl doubled), then ʿāriḍ on the yāʾ.</p></div>
+{% endcall %}
+{% call vrow("1:5", "1:note=Shaddah; 2:note=Clear ʿayn; 4:madd_arid=ʿĀriḍ 2/4/6") %}
+<div><span class="lab">Notes</span>
+<p><b class="ln">1</b> <span class="ar">إِيَّاكَ</span>: the doubled yāʾ must be clearly doubled — the meaning depends on it. Hold the yāʾ briefly before releasing the fatḥah.</p>
+<p><b class="ln">2</b> <span class="ar">نَعْبُدُ</span>: <span class="ar">ع</span> sākinah from the throat, no vowel added; bāʾ without a bounce.</p></div>
+<div><span class="lab">Also</span>
+<p><b class="ln">3</b> <span class="ar">نَسْتَعِينُ</span>: <span class="ar">س</span> stays light — do not let it drift toward ṣād. Then ʿāriḍ at the stop.</p></div>
+{% endcall %}
+
+{% call vrow("1:6", "1:hamzat_wasl=Start with i-; 2:heavy=Heavy ṣ r ṭ; 3:lam_qamariyyah=Moon lām") %}
+<div><span class="lab">Notes</span>
+<p><b class="ln">1</b> <span class="ar">ٱهْدِنَا</span>: starting here, the hamzat al-waṣl is read with <b>kasrah</b> (<i>ihdinā</i>), because the third letter has a kasrah. Keep <span class="ar">ه</span> sākinah audible.</p>
+<p><b class="ln">2</b> <span class="ar">ٱلصِّرَٰطَ</span>: ṣād, rāʾ and ṭāʾ are all heavy. The kasrah on ṣād stays a true “i”, slightly darkened, never “e”.</p></div>
+<div><span class="lab">Also</span>
+<p><b class="ln">3</b> <span class="ar">ٱلْمُسْتَقِيمَ</span>: moon lām; a light <span class="ar">س</span> followed by a heavy <span class="ar">ق</span> — keep the two qualities separate.</p></div>
+{% endcall %}
+
+{% call m.ex("8.1 A", 2, "Check your understanding") %}
+<div class="cols-2 small">
+<div><p><b class="ln">1</b> Which words in verses 1–7 end with a madd ʿāriḍ when you stop?</p>{{ m.ans('<span class="ar">ٱلرَّحِيمِ، ٱلْعَٰلَمِينَ، ٱلرَّحِيمِ، ٱلدِّينِ، نَسْتَعِينُ، ٱلْمُسْتَقِيمَ، ٱلضَّآلِّينَ</span> — every verse ending.', 2) }}
+<p class="mt2"><b class="ln">2</b> Why is the lām of the divine name light in verses 1 and 2?</p>{{ m.ans('A kasrah comes directly before it (<span class="ar">بِسْمِ ٱللَّهِ</span>, <span class="ar">لِلَّهِ</span>).') }}</div>
+<div><p><b class="ln">3</b> Which madd in al-Fātiḥah is always six counts, and why?</p>{{ m.ans('The alif in <span class="ar">ٱلضَّآلِّينَ</span>: a madd letter followed by a shaddah in the same word — madd lāzim kalimī muthaqqal.', 2) }}
+<p class="mt2"><b class="ln">4</b> How do you begin verse 6 if you start reading there?</p>{{ m.ans('<i>Ihdinā</i> — hamzat al-waṣl with kasrah, because the third letter (<span class="ar">د</span>) has a kasrah.') }}</div>
+</div>
+{% endcall %}
+{% endcall %}
+
+{% call m.page("Masterclass: Sūrat al-Fātiḥah", "Part VIII · Practical Application") %}
+{% call vrow("1:7", "3:izhar=Iẓhār; 4:izhar_shafawi=Clear mīm; 6:heavy=Ḍād; 9:madd_lazim=Lāzim 6", size="md") %}
+<div><span class="lab">Notes</span>
+<p><span class="ar">ٱلَّذِينَ</span>: <span class="ar">ذ</span> with the tongue tip between the teeth — not “z”.</p>
+<p><b class="ln">1</b> <span class="ar">أَنْعَمْتَ</span>: nūn sākinah before <span class="ar">ع</span> is <b>clear</b> (iẓhār). The final tāʾ has a <b>fatḥah</b>: “you favoured”. Changing it to a ḍammah (“I favoured”) changes the meaning — a clear error (<i>laḥn jalī</i>).</p>
+<p><b class="ln">2</b> <span class="ar">عَلَيْهِمْ</span>: mīm sākinah before ghayn — clear, no ghunnah.</p></div>
+<div><span class="lab">Also</span>
+<p><b class="ln">3</b> <span class="ar">ٱلْمَغْضُوبِ</span>: <span class="ar">غ</span> sākinah from the upper throat; <span class="ar">ض</span> heavy, with the side of the tongue pressing the upper molars — distinct from <span class="ar">ظ</span> and <span class="ar">د</span>.</p>
+<p><b class="ln">4</b> <span class="ar">ٱلضَّآلِّينَ</span>: the alif is followed by a doubled lām in the same word, so it is <b>madd lāzim</b> — always <b>6 counts</b>. At the stop the final yāʾ adds a madd ʿāriḍ.</p></div>
+{% endcall %}
+
+<div class="panel reading mt2">
+<div class="h4 mt0">Reading version · no markings</div>
+<p class="small muted mb0">Recite the whole sūrah from here once you have studied the notes.</p>
+{% for a in range(1, 8) %}{{ qv("1:%d" % a, size="sm", cap=False, center=True, ayah_no=True) }}{% endfor %}
+</div>
+<div class="cols-2 mt2">
+{% call m.box("convention", "Āmīn") %}
+<p class="small">Saying “āmīn” after al-Fātiḥah is a sunnah, but it is not part of the sūrah. Pause briefly after <span class="ar">ٱلضَّآلِّينَ</span> so the two are not joined.</p>
+{% endcall %}
+{% call m.box("teacher", "Recite to your teacher") %}
+<p class="small">Ask your teacher to listen specifically for: the ḥāʾ in verses 1–3, the ḍād in verse 7, and your ʿāriḍ consistency. Tick them off on the checklist on page <span class="pn" data-target="checklist"></span>.</p>
+{% endcall %}
+</div>
+{% endcall %}

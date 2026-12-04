@@ -1,0 +1,65 @@
+{% import "macros.j2" as m %}
+{# ============================ COVER ============================ #}
+<section class="page cover no-chrome" id="cover" data-title="Cover">
+  <div class="page-body">
+    <svg class="cv-pattern" viewBox="0 0 210 297" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      {{ m.pattern("cover", ".22") }}
+      <defs><radialGradient id="cv-glow" cx=".5" cy=".42" r=".62"><stop offset="0" stop-color="#0E3B45" stop-opacity=".97"/><stop offset=".55" stop-color="#0E3B45" stop-opacity=".86"/><stop offset="1" stop-color="#0E3B45" stop-opacity=".25"/></radialGradient></defs>
+      <rect width="210" height="297" fill="url(#pt-cover)"/>
+      <rect width="210" height="297" fill="url(#cv-glow)"/>
+      <rect x="10" y="10" width="190" height="277" fill="none" stroke="#C9AE76" stroke-opacity=".55" stroke-width=".45"/>
+      <rect x="12.5" y="12.5" width="185" height="272" fill="none" stroke="#C9AE76" stroke-opacity=".25" stroke-width=".3"/>
+      <g transform="translate(105 176)" fill="none" stroke="#C9AE76" stroke-width=".5" stroke-opacity=".8">
+        <path d="M0 -6 L1.8 -1.8 L6 0 L1.8 1.8 L0 6 L-1.8 1.8 L-6 0 L-1.8 -1.8 Z"/>
+        <path d="M-60 0 H-12 M12 0 H60"/>
+      </g>
+    </svg>
+    <div class="cv-top"><span>Ḥafṣ ʿan ʿĀṣim</span><span>Ṭarīq al-Shāṭibiyyah</span></div>
+    <div class="cv-ar" lang="ar">عِلْمُ التَّجْوِيدِ</div>
+    <div class="cv-title">
+      <h1>Tajwīd Master Handbook</h1>
+      <div class="sub">A complete, illustrated course in the rules of Qur'anic recitation —<br>from the first sound to confident, accurate reading</div>
+    </div>
+    <div class="cv-ed"><span>{% if T %}Teacher Edition{% else %}Student Edition{% endif %}</span></div>
+    <div class="cv-foot">
+      <div><b>Eight parts · {{ "with full answer keys, lesson plans and assessments" if T else "lessons, diagrams, guided practice and sūrah masterclasses" }}</b><br>For individual study alongside a qualified teacher, and for classroom use</div>
+      <div style="text-align:right">A4 · Edition 1.0<br>Qur'anic text: Tanzil Project</div>
+    </div>
+  </div>
+</section>
+
+{# ============================ EDITION / NOTICES ============================ #}
+{% call m.page("About this edition", "Front matter", id="edition") %}
+<div class="kicker">About this edition</div>
+<h2>Before you begin</h2>
+<div class="cols-2 mt4">
+<div>
+<p class="lead">This handbook teaches the recitation of Ḥafṣ ʿan ʿĀṣim by the ṭarīq of al-Shāṭibiyyah — the reading printed in most copies of the Qur'an used across the world today.</p>
+<p>It is written for adult and teenage learners who can already read Arabic letters with their vowel signs, and for teachers who want a structured, illustrated course. Every rule is explained in plain English, then shown in real verses, then practised.</p>
+{% call m.box("key", "A book cannot replace a teacher") %}
+<p>Tajwīd is learned by listening and reciting to a qualified teacher who corrects you in person. This handbook explains, illustrates and organises; it does not replace that correction. Wherever the book says <i>“check with your teacher”</i>, it means it.</p>
+{% endcall %}
+<div class="h4">How rulings are labelled</div>
+<table class="tbl-compact">
+<tr><td style="width:24mm"><span class="badge req">Required</span></td><td>What a reader of Ḥafṣ via al-Shāṭibiyyah must do. Leaving it is a recitation error.</td></tr>
+<tr><td><span class="badge opt">Permitted</span></td><td>Two or more ways are accepted. The book names them and, where it teaches one, says so.</td></tr>
+<tr><td><span class="badge">Convention</span></td><td>A teaching choice of this book (for example, a default length) — not the only valid practice.</td></tr>
+<tr><td><span class="badge adv">Advanced</span></td><td>A rare word or exception. Read it once; master it later.</td></tr>
+<tr><td><span class="badge tch">Teacher</span></td><td>A point where teachers and schools differ, or where only a teacher's ear can decide.</td></tr>
+</table>
+</div>
+<div>
+<div class="h4 mt0">The Qur'anic text</div>
+<p class="small">Every Qur'anic word in this book is taken programmatically from the <b>Tanzil Quran Text (Uthmani, Version 1.1)</b>, Copyright © 2007–2026 Tanzil Project, licensed under Creative Commons Attribution 3.0 — <b>tanzil.net</b>. The text is reproduced verbatim and has not been changed. Each excerpt was checked against two further independent digital editions before printing. Rule markings are drawn <i>under</i> words; the letters and signs themselves are never altered, coloured or split.</p>
+<p class="small">Tanzil terms of use: “Permission is granted to copy and distribute verbatim copies of this text, but CHANGING IT IS NOT ALLOWED. This Quran text can be used in any website or application, provided that its source (Tanzil Project) is clearly indicated, and a link is made to tanzil.net to enable users to keep track of changes.” Please check updates at tanzil.net/updates.</p>
+<div class="h4">Constructed drills</div>
+<p class="small">Some exercises use syllables or letter combinations made up for practice. They are always printed in a different typeface, on a plain background, and labelled <b>“Constructed drill · not Qur'anic text”</b>.</p>
+<div class="h4">Typefaces</div>
+<p class="small">Qur'anic text: Amiri Quran. Arabic terms: Amiri. English: Source Serif 4 and Inter. All are licensed under the SIL Open Font License 1.1 and embedded in this file.</p>
+<div class="h4">Respect for the Muṣḥaf</div>
+<p class="small">Pages contain verses of the Qur'an. Please handle printed copies with respect. Exercises never ask you to write on or over Qur'anic text — answers go in the lines provided.</p>
+<div class="h4">Sources</div>
+<p class="small">Rules follow the standard works of the Ḥafṣ tradition — <i>al-Muqaddimah al-Jazariyyah</i> and <i>al-Nashr</i> of Ibn al-Jazarī, <i>Tuḥfat al-Aṭfāl</i> of al-Jamzūrī — and the conventions of the Madinah Muṣḥaf. See <a class="xref" href="#sources">Sources &amp; review notes</a>.</p>
+</div>
+</div>
+{% endcall %}

@@ -205,6 +205,8 @@ def analyse_words(words: list[str], verse_end: bool = True, start_of_reading=Tru
                 break
         word_final_noon = lastc.letter == "ن" and not lastc.vowel and not lastc.has(SHADDA)
         if nxt is not None:
+            if lastc.letter in QALQALAH and lastc.has(SUKUN):
+                ev.append((n, "qalqalah_sughra"))
             fi, fc = first_pronounced(nxt)
             nl = fc.letter if fc else ""
             if fc is not None and fc.base == "ٱ":

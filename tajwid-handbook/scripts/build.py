@@ -107,9 +107,9 @@ def qv(ref: str, marks: str | None = None, size: str = "lg", inst: str | None = 
             code, lab = mk[idx][0]
             labs = " · ".join(l for _, l in mk[idx] if l)
             n += 1
-            num = f'<span class="wn">{n}</span>' if numbers else ""
+            num = f'<b class="ln">{n}</b>' if numbers else ""
             pieces.append(f'<span class="w m-{CSS_OF.get(code, "madd" if code.startswith("madd") else "note")}">'
-                          f'<span class="wt">{txt}</span>{num}<span class="wl">{html.escape(labs)}</span></span>{marks_txt}')
+                          f'<span class="wt">{txt}</span><span class="wl">{num if numbers else html.escape(labs)}</span></span>{marks_txt}')
         else:
             pieces.append(txt + marks_txt)
     if ayah_no:
@@ -169,6 +169,12 @@ def fig(name: str, caption: str | None = None, width: str | None = None, cls: st
     return Markup(f'<figure class="fig {cls}"{style} data-fig="{name}">{svg}{cap}</figure>')
 
 
+def qref(ref: str):
+    """Short caption-less reference label for exercise items."""
+    s, a, *_ = quran.parse_ref(ref)
+    return Markup(f'<span class="qref">{s}:{a}</span>')
+
+
 def mark_word(text: str, code: str, label: str | None = None):
     """Mark a constructed (non-Qur'anic) word."""
     lab = LABELS.get(code, code) if label is None else label
@@ -189,7 +195,7 @@ def chip(code: str, label: str | None = None):
 def build_env():
     env = Environment(loader=FileSystemLoader([str(ROOT / "templates"), str(ROOT / "content")]),
                       undefined=StrictUndefined, autoescape=False, trim_blocks=True, lstrip_blocks=True)
-    env.globals.update(qv=qv, qinline=qinline, qtext=qtext, fig=fig, mark_word=mark_word, dots=dots, chip=chip,
+    env.globals.update(qref=qref, qv=qv, qinline=qinline, qtext=qtext, fig=fig, mark_word=mark_word, dots=dots, chip=chip,
                        ar_digits=to_ar_digits, LABELS=LABELS)
     return env
 
@@ -199,6 +205,7 @@ def render_book(key: str):
     env = build_env()
     env.globals["book_short"] = {"student": "Tajwīd Master Handbook", "teacher": "Tajwīd Master Handbook · Teacher Edition",
                                  "quickref": "Tajwīd Quick Reference", "prototype": "Tajwīd Master Handbook"}[key]
+    env.globals["T"] = key == "teacher"
     tpl = env.get_template(f"{key}.j2")
     out = tpl.render(book_key=key, book_title=BOOKS[key][1])
     (ROOT / "build").mkdir(exist_ok=True)

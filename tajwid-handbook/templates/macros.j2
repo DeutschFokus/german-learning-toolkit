@@ -10,6 +10,18 @@
 </section>
 {%- endmacro %}
 
+{% macro pattern(id, op=".20") -%}
+<defs>
+  <pattern id="pt-{{ id }}" width="26" height="26" patternUnits="userSpaceOnUse">
+    <g fill="none" stroke="#C9AE76" stroke-opacity="{{ op }}" stroke-width=".35">
+      <path d="M13 0 L16.8 9.2 L26 13 L16.8 16.8 L13 26 L9.2 16.8 L0 13 L9.2 9.2 Z"/>
+      <path d="M3.8 3.8 L13 7.6 L22.2 3.8 L18.4 13 L22.2 22.2 L13 18.4 L3.8 22.2 L7.6 13 Z"/>
+      <circle cx="13" cy="13" r="3.2"/>
+    </g>
+  </pattern>
+</defs>
+{%- endmacro %}
+
 {% macro opener(num, part_title, ar, intro, items, id) -%}
 <section class="page opener no-chrome" id="{{ id }}" data-title="{{ part_title }}">
   <div class="page-body">
@@ -96,4 +108,13 @@
 
 {% macro tocrow(id, label, ar="") -%}
 <a class="toc-row" href="#{{ id }}"><span>{{ label }}</span>{% if ar %}<span class="ar">{{ ar }}</span>{% endif %}<span class="pn" data-target="{{ id }}"></span></a>
+{%- endmacro %}
+
+{# ---- exercises: answers appear only in the Teacher Edition ---- #}
+{% macro ans(text, lines=1) -%}
+{% if T %}<div class="answer"><b>Answer ·</b> {{ text }}</div>{% else %}{% for i in range(lines) %}<div class="write"></div>{% endfor %}{% endif %}
+{%- endmacro %}
+
+{% macro it(n, a="", blank=True) -%}
+<div class="ex-item"><span class="n">{{ n }}</span><div>{{ caller() }}{% if T and a %}<div class="answer">{{ a }}</div>{% elif blank and not T %}<div class="blank"></div>{% endif %}</div></div>
 {%- endmacro %}

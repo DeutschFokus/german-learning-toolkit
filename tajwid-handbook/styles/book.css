@@ -39,7 +39,7 @@ p { margin: 0 0 2mm; }
 b, strong { font-weight: 650; }
 em { font-style: italic; }
 .tr { font-style: italic; }                       /* transliteration */
-.ar { font-family: var(--f-ar); font-size: 1.32em; line-height: 1; direction: rtl; unicode-bidi: isolate; font-style: normal; }
+.ar { font-family: var(--f-ar); font-size: 1.22em; line-height: 1.25; direction: rtl; unicode-bidi: isolate; font-style: normal; }
 .ar-lg { font-family: var(--f-ar); font-size: 22pt; line-height: 1.6; direction: rtl; unicode-bidi: isolate; }
 .ltr { direction: ltr; unicode-bidi: isolate; }
 ul, ol { margin: 0 0 2mm; padding-left: 4.6mm; }
@@ -77,7 +77,7 @@ ul.dash li::before { content: "–"; color: var(--gold); position: absolute; mar
 .qv.s-lg .qtext { font-size: 24pt; line-height: 2.05; }
 .qv.s-md .qtext { font-size: 20pt; line-height: 2.0; }
 .qv.s-sm .qtext { font-size: 16.5pt; line-height: 2.0; }
-.qv.marked .qtext { line-height: 2.55; }
+.qv.marked .qtext { line-height: 2.6; padding: 0 4mm 2.2mm; }
 .qv .cap { font: 400 7pt/1.35 var(--f-sans); color: var(--muted); display: flex; gap: 2mm; justify-content: flex-start; margin-top: -.4mm; }
 .qv.center .cap { justify-content: center; }
 .qv .cap b { color: var(--petrol); font-weight: 650; }
@@ -256,3 +256,40 @@ a.xref { color: var(--petrol-2); border-bottom: .4pt solid var(--gold-2); }
 .card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
 .card { border: .6pt solid var(--line); border-top: 1.4pt solid var(--petrol); padding: 2.2mm 2.6mm; break-inside: avoid; background: var(--white); }
 .card .h4 { margin-top: 0; }
+
+/* ---------- exercise helpers ---------- */
+.qref { font: 600 6.4pt/1 var(--f-sans); color: var(--muted); margin-left: 1.5mm; }
+.ex-item .blank { border-bottom: .5pt solid var(--line); height: 6mm; }
+.qv.mini { margin: 0; }
+.qv.mini .qtext { font-size: 17pt; line-height: 1.85; }
+.qv.mini.marked .qtext { line-height: 2.3; }
+.qv.mini .cap { margin-top: -1mm; font-size: 6.4pt; }
+.teacher-only { border: .8pt dashed var(--gold); padding: 2mm 3mm; background: var(--t-teacher); }
+
+/* ---------- cover ---------- */
+.cover { background: var(--petrol); color: var(--ivory); }
+.cover .page-body { left: 0; right: 0; top: 0; bottom: 0; }
+.cover .cv-pattern { position: absolute; inset: 0; }
+.cover .cv-top { position: absolute; left: 22mm; right: 22mm; top: 26mm; font: 600 7.6pt/1 var(--f-sans); letter-spacing: .32em; text-transform: uppercase; color: var(--gold-2); display: flex; justify-content: space-between; }
+.cover .cv-ar { position: absolute; left: 22mm; right: 22mm; top: 70mm; font-family: var(--f-ar); font-size: 64pt; line-height: 1.5; direction: rtl; text-align: center; color: var(--gold-2); }
+.cover .cv-title { position: absolute; left: 22mm; right: 22mm; top: 128mm; text-align: center; }
+.cover .cv-title h1 { color: var(--ivory); font-size: 46pt; font-weight: 500; letter-spacing: -.01em; }
+.cover .cv-title .sub { font: 400 12.5pt/1.45 var(--f-serif); font-style: italic; color: #D7E2E0; margin-top: 5mm; }
+.cover .cv-ed { position: absolute; left: 0; right: 0; top: 188mm; text-align: center; }
+.cover .cv-ed span { display: inline-block; border: .7pt solid var(--gold-2); color: var(--gold-2); font: 700 8pt/1 var(--f-sans); letter-spacing: .28em; text-transform: uppercase; padding: 2.6mm 6mm; }
+.cover .cv-foot { position: absolute; left: 22mm; right: 22mm; bottom: 24mm; display: flex; justify-content: space-between; align-items: flex-end; font: 400 7.6pt/1.5 var(--f-sans); color: #BFD0CD; border-top: .5pt solid rgba(201,174,118,.5); padding-top: 4mm; }
+.cover .cv-foot b { color: var(--ivory); font-weight: 600; }
+
+.w .wl .ln { display: inline-block; width: 2.9mm; height: 2.9mm; line-height: 2.9mm; border-radius: 50%; background: var(--c); color: #fff;
+             font: 700 5.6pt/2.9mm var(--f-sans); text-align: center; margin-right: .8mm; vertical-align: .1mm; }
+.notes .ln, p .ln { display: inline-block; width: 3.3mm; height: 3.3mm; border-radius: 50%; background: var(--petrol); color: #fff;
+             font: 700 6pt/3.3mm var(--f-sans); text-align: center; margin-right: .6mm; vertical-align: .2mm; }
+
+p:has(.ar), li:has(.ar), td:has(> .ar) { line-height: 1.72; }
+.w .wl .ln { margin-right: 0; width: 3.4mm; height: 3.4mm; font-size: 6.2pt; line-height: 3.4mm; }
+.cols-2 > *, .cols-3 > *, .cols-21 > *, .cols-12 > * { min-width: 0; }
+
+.tiles { display: grid; grid-template-columns: repeat(8, 1fr); gap: 1.2mm; direction: rtl; }
+.tiles span { font-family: var(--f-ar); font-size: 17pt; line-height: 1.5; text-align: center; border: .5pt solid var(--line); background: var(--white); border-radius: .8mm; }
+.tiles span.hv, .tile-key { background: #EFE3D6; border-color: var(--c-heavy); border-bottom-width: 1.6pt; }
+.tile-key { display: inline-block; width: 3.4mm; height: 3.4mm; border: .5pt solid var(--c-heavy); border-bottom-width: 1.6pt; vertical-align: -.4mm; border-radius: .5mm; }

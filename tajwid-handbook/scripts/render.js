@@ -58,6 +58,6 @@ const fs = require('fs');
   await browser.close();
   if (layoutOut) fs.writeFileSync(layoutOut, JSON.stringify(report, null, 1));
   console.log(`${path.basename(out)}: ${report.pages} pages; overflow on ${report.overflow.length}; missing refs ${report.missing.length}`);
-  report.overflow.forEach(o => console.log('  OVERFLOW p' + o.page + ' ' + (o.title || o.id) + ' +' + o.over + 'px'));
+  report.overflow.forEach(o => console.log('  OVERFLOW p' + o.page + ' ' + (o.title || o.id) + ' +' + o.over + 'px h, +' + o.wover + 'px w'));
   report.missing.forEach(m => console.log('  MISSING ' + m));
 })();
