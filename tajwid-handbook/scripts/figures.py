@@ -9,7 +9,10 @@ from __future__ import annotations
 import re
 
 import html
+import sys as _sys
 from pathlib import Path
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+import quran  # noqa: E402  Qur'anic words in figures come only from the verified text
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets" / "svg"
@@ -634,7 +637,7 @@ def fig_trees():
         "q4": (205, 190, 190, 26, ["Is it lām or rāʾ?  ل ر"], "q"),
         "a4": (440, 190, 160, 26, ["IDGHĀM WITHOUT GHUNNAH", "merge completely"], "idgham_ng"),
         "a5": (205, 238, 190, 30, ["IKHFĀʾ (15 letters)", "hide nūn, ghunnah 2, prepare next"], "ikhfa"),
-        "x": (0, 132, 175, 50, ["Inside one word?", "دُنْيَا · صِنْوَانٌ · قِنْوَانٌ · بُنْيَانٌ", "→ clear nūn (iẓhār muṭlaq)"], "q"),
+        "x": (0, 132, 175, 50, ["Inside one word?", " · ".join(quran.tokens(*sa)[i - 1].display() for sa, i in [((87, 16), 4), ((13, 4), 10), ((6, 99), 23), ((61, 4), 10)]), "→ clear nūn (iẓhār muṭlaq)"], "q"),
     }
     E = [("s", "q1", ""), ("q1", "a1", "yes"), ("q1", "q2", "no"), ("q2", "a2", "yes"), ("q2", "q3", "no"),
          ("q3", "a3", "yes"), ("q3", "q4", "no"), ("q4", "a4", "yes"), ("q4", "a5", "no"), ("q3", "x", "check")]
@@ -724,11 +727,12 @@ def fig_trees():
 
 
 def fig_nun_spectrum():
-    cols = [("Iẓhār", "izhar", "full", "short, natural", "no", "مِنْ خَوْفٍ"),
-            ("Ikhfāʾ", "ikhfa", "none: tongue moves toward the next letter", "2 counts", "yes", "مِن شَرِّ"),
-            ("Iqlāb", "iqlab", "none: lips close lightly (m)", "2 counts", "yes (to bāʾ)", "مِنۢ بَعْدِ"),
-            ("Idghām + ghunnah", "idgham_g", "none: merged into ي ن م و", "2 counts", "fully", "مَن يَعْمَلْ"),
-            ("Idghām, no ghunnah", "idgham_ng", "none: becomes ل / ر", "none", "fully", "مِن رَّبِّهِمْ")]
+    Q = lambda r: quran.excerpt(r, with_marks=False)
+    cols = [("Iẓhār", "izhar", "full", "short, natural", "no", Q("78:38/w9-10")),
+            ("Ikhfāʾ", "ikhfa", "none: tongue moves toward the next letter", "2 counts", "no — hidden", Q("113:2/w1-2")),
+            ("Iqlāb", "iqlab", "none: lips close lightly (m)", "2 counts", "no — becomes hidden mīm", Q("86:7/w2-3")),
+            ("Idghām + ghunnah", "idgham_g", "none: merged into ي ن م و", "2 counts", "yes", Q("99:7/w1-2")),
+            ("Idghām, no ghunnah", "idgham_ng", "none: becomes ل / ر", "none", "yes, completely", Q("78:36/w2-3"))]
     body = []
     heads = ["", "Tongue contact for n", "Ghunnah held", "Merged with next?"]
     xs = [0, 150, 340, 440]

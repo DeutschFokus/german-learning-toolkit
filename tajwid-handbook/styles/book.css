@@ -166,7 +166,7 @@ figure.fig figcaption b { color: var(--petrol); }
 /* ---------- exercises ---------- */
 .ex { border-top: .6pt solid var(--line); padding-top: 2mm; margin-bottom: 2.6mm; break-inside: avoid; }
 .ex-head { display: flex; gap: 2.4mm; align-items: baseline; margin-bottom: 1.4mm; }
-.ex-num { font: 700 8.4pt/1 var(--f-sans); color: var(--petrol); }
+.ex-num { font: 700 8.4pt/1 var(--f-sans); color: var(--petrol); white-space: nowrap; flex: none; }
 .lvl-badge { font: 700 5.9pt/1 var(--f-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--white);
              background: var(--petrol-3); padding: .9mm 1.5mm; border-radius: .6mm; white-space: nowrap; }
 .lvl-badge.l1 { background: #6E8C93; } .lvl-badge.l2 { background: #3F7782; } .lvl-badge.l3 { background: #1F5F6B; }
