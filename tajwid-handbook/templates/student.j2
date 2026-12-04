@@ -1,0 +1,7 @@
+{% extends "base.j2" %}
+{% import "macros.j2" as m %}
+{% block body %}
+{% include "student/front.j2" %}
+{% for part in parts %}{% include "student/" ~ part ~ ".j2" %}
+{% endfor %}
+{% endblock %}

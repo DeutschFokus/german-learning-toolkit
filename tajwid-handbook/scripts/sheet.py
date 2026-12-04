@@ -8,7 +8,7 @@ a, b = (1, n)
 if len(sys.argv) > 2:
     x, _, y = sys.argv[2].partition("-"); a, b = int(x), int(y or x)
 out = os.path.join("build", "sheets", os.path.splitext(os.path.basename(sys.argv[1]))[0]); os.makedirs(out, exist_ok=True)
-pages = list(range(a, b + 1))
+pages = list(range(a, min(b, n) + 1))
 for k in range(0, len(pages), 4):
     grp = pages[k:k + 4]
     ims = [pdf[i - 1].render(scale=1.05).to_pil() for i in grp]

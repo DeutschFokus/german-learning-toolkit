@@ -61,6 +61,7 @@ CHECKABLE = {
     "lam_qamariyyah", "allah_heavy", "allah_light",
 }
 
+PARTS = ["contents", "part1", "part2", "part3", "part4", "part5", "part6", "part7", "part8", "reference"]
 LOG: list[dict] = []
 CURRENT = {"book": None}
 
@@ -192,10 +193,29 @@ def chip(code: str, label: str | None = None):
     return Markup(f'<span class="chip m-{CSS_OF.get(code, "madd")}"><i></i>{html.escape(label or LABELS.get(code, code))}</span>')
 
 
+def sifat_rows():
+    """Per-letter qualities generated from the classical letter groups in data/rules/sifat.json."""
+    d = json.loads((ROOT / "data" / "rules" / "sifat.json").read_text(encoding="utf-8"))
+    g = lambda k: set((d[k]["letters"] if isinstance(d[k], dict) else d[k]).split())
+    hams, shid, taw, ist, itb, idh = g("hams"), g("shiddah"), g("tawassut"), g("istila"), g("itbaq"), g("idhlaq")
+    other = {"safir": ("Ṣafīr", g("safir")), "qalqalah": ("Qalqalah", g("qalqalah")), "inhiraf": ("Inḥirāf", g("inhiraf")),
+             "takrir": ("Takrīr", g("takrir")), "tafashshi": ("Tafashshī", g("tafashshi")), "istitalah": ("Istiṭālah", g("istitalah"))}
+    rows = []
+    for L in d["letters"].split():
+        extra = [name for name, st in other.values() if L in st]
+        if L in "وي":
+            extra.append("Līn (when sākin after fatḥah)")
+        rows.append({"l": L, "hams": "Hams" if L in hams else "Jahr",
+                     "shiddah": "Shiddah" if L in shid else ("Tawassuṭ" if L in taw else "Rikhwah"),
+                     "isti": "Istiʿlāʾ" if L in ist else "Istifāl", "itbaq": "Iṭbāq" if L in itb else "Infitāḥ",
+                     "idhlaq": "Idhlāq" if L in idh else "Iṣmāt", "other": ", ".join(extra), "heavy": L in ist})
+    return rows
+
+
 def build_env():
     env = Environment(loader=FileSystemLoader([str(ROOT / "templates"), str(ROOT / "content")]),
                       undefined=StrictUndefined, autoescape=False, trim_blocks=True, lstrip_blocks=True)
-    env.globals.update(qref=qref, qv=qv, qinline=qinline, qtext=qtext, fig=fig, mark_word=mark_word, dots=dots, chip=chip,
+    env.globals.update(sifat_rows=sifat_rows, qref=qref, qv=qv, qinline=qinline, qtext=qtext, fig=fig, mark_word=mark_word, dots=dots, chip=chip,
                        ar_digits=to_ar_digits, LABELS=LABELS)
     return env
 
@@ -207,7 +227,8 @@ def render_book(key: str):
                                  "quickref": "Tajwīd Quick Reference", "prototype": "Tajwīd Master Handbook"}[key]
     env.globals["T"] = key == "teacher"
     tpl = env.get_template(f"{key}.j2")
-    out = tpl.render(book_key=key, book_title=BOOKS[key][1])
+    parts = [p for p in PARTS if (ROOT / "content" / "student" / f"{p}.j2").exists()]
+    out = tpl.render(book_key=key, book_title=BOOKS[key][1], parts=parts)
     (ROOT / "build").mkdir(exist_ok=True)
     path = ROOT / "build" / f"{key}.html"
     path.write_text(out, encoding="utf-8")

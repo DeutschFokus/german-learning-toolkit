@@ -1,0 +1,239 @@
+{% import "macros.j2" as m %}
+{% set P = "Part III · Ṣifāt" %}
+{{ m.opener("III", "Qualities of the Letters", "صِفَاتُ الحُرُوفِ",
+   "Two letters can share a home and still sound different. Their qualities — breath or voice, closure or flow, heavy or light — complete each letter's identity.",
+   [("3.1","Opposite qualities"),("3.2","Qualities without opposites"),("3.3","Qalqalah: the echoing letters"),("3.4","The qualities table"),("3.5","Review III")], "part-3") }}
+
+{# ------------------------------------------------------------ 3.1 #}
+{% call m.page("Opposite qualities", P, id="sifat-intro") %}
+{{ m.lesson("Lesson 3.1", "Opposite qualities", "الصِّفَاتُ المُتَضَادَّةُ", "al-ṣifāt al-mutaḍāddah", "qualities in pairs",
+   "describe each letter by five pairs of opposite qualities, and use them to tell apart letters that share a makhraj.", "Core") }}
+<div class="cols-21">
+<div>
+<p class="lead">A <i>ṣifah</i> (quality) is the manner in which a letter is produced: how the breath, voice and tongue behave at its makhraj. The makhraj is <i>where</i>; the ṣifah is <i>how</i>.</p>
+<p>Every letter has exactly one quality from each of the five opposite pairs below. Letters of one makhraj differ by at least one of them: <span class="ar">ط</span> and <span class="ar">ت</span> share a place, but ṭāʾ is heavy and covered while tāʾ is light and breathy.</p>
+</div>
+{% call m.box("convention", "How many qualities?") %}
+<p class="small">Ibn al-Jazarī lists seventeen qualities: five opposite pairs (some count a third, middle term in one pair) and seven without opposites. This book follows that list.</p>
+{% endcall %}
+</div>
+
+<div class="sifa">
+<div class="sh"><span class="n">1</span><b>Hams · whisper</b> <span class="ar">الهَمْس</span> <span class="vs">versus</span> <b>Jahr · voice</b> <span class="ar">الجَهْر</span></div>
+<div class="cols-2">
+<div><p><b>Hams:</b> breath flows on with the letter because the makhraj is weak. Ten letters, gathered in <span class="ar">فَحَثَّهُ شَخْصٌ سَكَتْ</span>.</p><div class="letters">ف ح ث ه ش خ ص س ك ت</div></div>
+<div><p><b>Jahr:</b> the breath is held back and the voice is strong. All the other letters.</p><p class="small"><b>Test:</b> say <span class="ar">أَكْ</span>, <span class="ar">أَتْ</span> — a breath follows. Say <span class="ar">أَبْ</span> — no breath escapes.</p></div>
+</div>
+</div>
+
+<div class="sifa">
+<div class="sh"><span class="n">2</span><b>Shiddah · closure</b> <span class="ar">الشِّدَّة</span> · <b>Tawassuṭ · in between</b> <span class="ar">التَّوَسُّط</span> · <b>Rikhwah · flow</b> <span class="ar">الرَّخَاوَة</span></div>
+<div class="cols-3">
+<div><p><b>Shiddah:</b> the sound is fully blocked at the makhraj. <span class="ar">أَجِدْ قَطٍ بَكَتْ</span></p><div class="letters">ء ج د ق ط ب ك ت</div></div>
+<div><p><b>Tawassuṭ:</b> the sound is partly blocked, partly flows. <span class="ar">لِنْ عُمَرْ</span></p><div class="letters">ل ن ع م ر</div></div>
+<div><p><b>Rikhwah:</b> the sound flows freely. All remaining letters, e.g. <span class="letters">س ش ف</span>.</p></div>
+</div>
+</div>
+
+<div class="sifa">
+<div class="sh"><span class="n">3</span><b>Istiʿlāʾ · raising</b> <span class="ar">الاِسْتِعْلَاء</span> <span class="vs">versus</span> <b>Istifāl · lowering</b> <span class="ar">الاِسْتِفَال</span></div>
+<div class="cols-2">
+<div><p><b>Istiʿlāʾ:</b> the back of the tongue rises toward the palate, so the letter is <b>always heavy</b>. Seven letters: <span class="ar">خُصَّ ضَغْطٍ قِظْ</span>.</p><div class="letters">خ ص ض غ ط ق ظ</div></div>
+<div><p><b>Istifāl:</b> the tongue stays low; the letter is light. All the other letters — with the special cases of rāʾ, the lām of Allah and alif (Part V).</p></div>
+</div>
+</div>
+{% endcall %}
+
+{% call m.page("Opposite qualities", P) %}
+<div class="sifa">
+<div class="sh"><span class="n">4</span><b>Iṭbāq · covering</b> <span class="ar">الإِطْبَاق</span> <span class="vs">versus</span> <b>Infitāḥ · opening</b> <span class="ar">الاِنْفِتَاح</span></div>
+<div class="cols-2">
+<div><p><b>Iṭbāq:</b> the middle of the tongue rises and covers it like a lid against the palate. The four heaviest letters.</p><div class="letters">ص ض ط ظ</div></div>
+<div><p><b>Infitāḥ:</b> a gap stays between tongue and palate. All the other letters — including the raised but uncovered <span class="letters">خ غ ق</span>.</p></div>
+</div>
+</div>
+<div class="sifa">
+<div class="sh"><span class="n">5</span><b>Idhlāq · fluency</b> <span class="ar">الإِذْلَاق</span> <span class="vs">versus</span> <b>Iṣmāt · restraint</b> <span class="ar">الإِصْمَات</span></div>
+<div class="cols-2">
+<div><p><b>Idhlāq:</b> six letters made easily at the lip or tongue edge: <span class="ar">فِرَّ مِنْ لُبّ</span>.</p><div class="letters">ف ر م ن ل ب</div></div>
+<div><p><b>Iṣmāt:</b> all the others. This pair concerns Arabic word structure more than pronunciation; learners rarely need to practise it.</p></div>
+</div>
+</div>
+<div class="cols-2 mt2">
+<div>
+{{ fig("tafkhim-ladder", "<b>Degrees of heaviness.</b> The covered letters are the heaviest, then the other raised letters; then letters that are heavy only in certain positions.") }}
+</div>
+<div>
+{% call m.box("mistake", "Common mistakes") %}
+<ul class="dash small">
+<li>Making a breathy letter voiced: <span class="ar">ت</span> → <span class="ar">د</span>.</li>
+<li>Letting the breath escape with a voiced letter.</li>
+<li>Adding a vowel to a shiddah letter to “finish” it (see qalqalah, Lesson 3.3).</li>
+<li>Lightening a raised letter before <span class="ar">ي</span> or after kasrah: <span class="ar">ق</span> stays heavy in every position.</li>
+</ul>
+{% endcall %}
+{% call m.box("tip", "Correction strategy") %}
+<p class="small">Hold a sheet of paper in front of your lips. Hams letters move it; jahr letters barely do. For heaviness, feel the back of the tongue rise with a raised letter — and stay down for a light one.</p>
+{% endcall %}
+</div>
+</div>
+{% call m.ex("3.1 A", 2, "Which quality separates them?") %}
+<table class="tbl-compact">
+<tr><td style="width:24mm" class="letters">ت · ط</td><td>{{ m.ans("iṭbāq / istiʿlāʾ (ṭāʾ) vs infitāḥ / istifāl; also hams (tāʾ) vs jahr (ṭāʾ)") }}</td></tr>
+<tr><td class="letters">س · ص</td><td>{{ m.ans("iṭbāq and istiʿlāʾ (ṣād)") }}</td></tr>
+<tr><td class="letters">ذ · ث</td><td>{{ m.ans("jahr (dhāl) vs hams (thāʾ)") }}</td></tr>
+<tr><td class="letters">ك · ق</td><td>{{ m.ans("hams (kāf) vs jahr (qāf); istiʿlāʾ (qāf); and a different makhraj") }}</td></tr>
+</table>
+{% endcall %}
+{% endcall %}
+
+{# ------------------------------------------------------------ 3.2 #}
+{% call m.page("Qualities without opposites", P, id="sifat-2") %}
+{{ m.lesson("Lesson 3.2", "Qualities without opposites", "الصِّفَاتُ غَيْرُ المُتَضَادَّةِ", "al-ṣifāt ghayr al-mutaḍāddah", "single qualities",
+   "recognise the seven special qualities and produce each one in its letters.", "Core") }}
+<table>
+<tr><th style="width:23%">Quality</th><th style="width:13%">Letters</th><th>What happens</th><th style="width:29%">Watch out for</th></tr>
+<tr><td><b>Ṣafīr</b> <span class="ar">الصَّفِير</span><br>whistling</td><td class="letters">ص ز س</td><td>A sharp whistle as air passes between the tip of the tongue and the incisors.</td><td>Lisping (tip between the teeth).</td></tr>
+<tr><td><b>Qalqalah</b> <span class="ar">القَلْقَلَة</span><br>echo</td><td class="letters">ق ط ب ج د</td><td>A sākin letter is released with a small bounce so it is heard.</td><td>A swallowed letter, or an added vowel. Lesson 3.3.</td></tr>
+<tr><td><b>Līn</b> <span class="ar">اللِّين</span><br>softness</td><td class="letters">و ي</td><td>Wāw or yāʾ sākinah after a fatḥah glide softly: <i>aw</i>, <i>ay</i>.</td><td>Lengthening them in continuous reading.</td></tr>
+<tr><td><b>Inḥirāf</b> <span class="ar">الاِنْحِرَاف</span><br>deviation</td><td class="letters">ل ر</td><td>The sound leaves its makhraj and leans toward a neighbouring one (lām to the tongue's edge, rāʾ toward the back).</td><td>—</td></tr>
+<tr><td><b>Takrīr</b> <span class="ar">التَّكْرِير</span><br>repetition</td><td class="letters">ر</td><td>The tongue <i>could</i> trill. This quality is learned in order to <b>avoid</b> it: one firm tap only.</td><td>Rolling the rāʾ, especially with shaddah.</td></tr>
+<tr><td><b>Tafashshī</b> <span class="ar">التَّفَشِّي</span><br>spreading</td><td class="letters">ش</td><td>The air spreads across the mouth.</td><td>A thin “s”-like shīn.</td></tr>
+<tr><td><b>Istiṭālah</b> <span class="ar">الاِسْتِطَالَة</span><br>extension</td><td class="letters">ض</td><td>The sound stretches along the side of the tongue from back to front.</td><td>Turning ḍād into dāl or ẓāʾ.</td></tr>
+</table>
+<div class="cols-3">
+<div>{{ qv("114:5/w2", "2:note=ṣafīr", size="md") }}</div>
+<div>{{ qv("106:1", "2:madd_lin=Līn", size="md", inst="līn at a stop") }}</div>
+<div>{{ qv("113:2/w2", "2:note=one tap only", size="md", inst="shaddah on rāʾ") }}</div>
+</div>
+<div class="cols-2">
+{% call m.box("tip", "The rāʾ with shaddah") %}
+<p class="small">Hold the doubled rāʾ as a single firm contact, then release it. Press the tip lightly against the gum so it cannot vibrate. If you hear “rrr”, start again more slowly.</p>
+{% endcall %}
+{% call m.box("convention", "Ghunnah") %}
+<p class="small">Some books list ghunnah as an eighth single quality. This book treats it with nūn and mīm in Part IV.</p>
+{% endcall %}
+</div>
+{{ m.takeaway("Seven special qualities: whistle (ṣ z s), echo (q ṭ b j d), softness (aw, ay), leaning (l r), avoiding a trill (r), spreading (sh), stretching (ḍ).") }}
+{% endcall %}
+
+{# ------------------------------------------------------------ 3.3 #}
+{% call m.page("Qalqalah", P, id="qalqalah") %}
+{{ m.lesson("Lesson 3.3", "Qalqalah: the echoing letters", "القَلْقَلَةُ", "al-qalqalah", "the echo",
+   "release the five qalqalah letters when sākin with a clear bounce, stronger at a stop, without adding a vowel.", "Core") }}
+<div class="cols-2">
+<div>
+<p class="lead">Five letters — <span class="ar">قُطْبُ جَدٍّ</span> — are both <b>closed</b> (shiddah) and <b>voiced</b> (jahr). When they are sākin the sound would vanish, so they are released with a small echo.</p>
+<div class="letters center" style="font-size:24pt">ق ط ب ج د</div>
+<table class="tbl-compact">
+<tr><th>Level</th><th>When</th><th>Strength</th></tr>
+<tr><td><b>Ṣughrā</b> (minor)</td><td>Sākin inside a word or at the end of a word in continuous reading</td><td>light, short</td></tr>
+<tr><td><b>Kubrā</b> (major)</td><td>Sākin because you <b>stop</b> on it</td><td>clearer, fuller</td></tr>
+</table>
+{% call m.box("convention", "Levels of qalqalah") %}
+<p class="small">Many teachers add a third, strongest level when stopping on a <b>doubled</b> qalqalah letter, as in <span class="ar">ٱلْحَقِّ</span>. A voweled qalqalah letter has no qalqalah.</p>
+{% endcall %}
+</div>
+<div>
+{% call m.box("mistake", "Common mistakes") %}
+<ul class="dash small">
+<li>Adding a vowel: <i>al-falaqa</i>, <i>aḥada</i>.</li>
+<li>No release: the letter is swallowed.</li>
+<li>Bouncing a letter that has a vowel.</li>
+<li>Giving qalqalah to <span class="ar">ك</span> or <span class="ar">ت</span>: they are breathy (hams), not qalqalah letters.</li>
+</ul>
+{% endcall %}
+<div class="h4">How it is produced</div>
+<ol class="cond small">
+<li>Make full contact at the letter's makhraj.</li>
+<li>Release the contact quickly, without moving the jaw toward any vowel.</li>
+<li>Let the voiced sound “pop” once, then stop or move straight on.</li>
+</ol>
+{% call m.box("tip", "Correction strategy") %}
+<p class="small">Say <i>ab</i> with a closed mouth at the end — you hear almost nothing. Now open the lips sharply without saying “a”: that small pop is qalqalah. Record yourself; if you hear “aba”, the release is too long.</p>
+{% endcall %}
+</div>
+</div>
+{{ fig("qalqalah-timing", "<b>Timing.</b> The release is a brief bounce of the same letter — never a new vowel.") }}
+{% endcall %}
+
+{% call m.page("Qalqalah", P) %}
+<div class="h3">See it in the Qur'an</div>
+<div class="legend">{{ chip("qalqalah_sughra", "Qalqalah") }}</div>
+<div class="cols-2">
+<div>{{ qv("112:3", "2:qalqalah_sughra=Ṣughrā; 4:qalqalah_kubra=Kubrā", size="md") }}</div>
+<div>{{ qv("113:1", "4:qalqalah_kubra=Kubrā", size="md") }}</div>
+<div>{{ qv("97:1/w4-5", "5:qalqalah_sughra=Ṣughrā (dāl)", size="md") }}</div>
+<div>{{ qv("79:4", "2:qalqalah_sughra=Ṣughrā (bāʾ)", size="md") }}</div>
+</div>
+{% call m.ex("3.3 A", 1, "Find the qalqalah") %}
+<p class="small">Write the qalqalah letter and its level (ṣughrā or kubrā, stopping at the verse end).</p>
+<div class="ex-items">
+{% call m.it("1", "ق in خَلَقَ — kubrā at the stop") %}{{ qv("113:2", size="sm", cls="mini") }}{% endcall %}
+{% call m.it("2", "ب in وَقَبَ — kubrā at the stop") %}{{ qv("113:3/w4-5", size="sm", cls="mini") }}{% endcall %}
+{% call m.it("3", "د in ٱلصَّمَدُ — kubrā at the stop") %}{{ qv("112:2", size="sm", cls="mini") }}{% endcall %}
+{% call m.it("4", "ب in سَبْحًا — ṣughrā (bāʾ sākinah); none at the end") %}{{ qv("79:3", size="sm", cls="mini") }}{% endcall %}
+</div>
+{% endcall %}
+{% call m.ex("3.3 B", 3, "Ṣughrā or kubrā?") %}
+<p class="small">Each verse is read to its end and stopped there. Write every qalqalah letter you find and its level.</p>
+<div class="ex-items">
+{% call m.it("1", "ق in ٱقْرَأْ — ṣughrā; ق in خَلَقَ — kubrā (stop)") %}{{ qv("96:1", size="sm", cls="mini") }}{% endcall %}
+{% call m.it("2", "ج in ٱلْبُرُوجِ — kubrā (stop)") %}{{ qv("85:1", size="sm", cls="mini") }}{% endcall %}
+{% call m.it("3", "ج in ٱلْفَجْرِ — ṣughrā (jīm sākinah inside the word; the stop falls on rāʾ)") %}{{ qv("89:1", size="sm", cls="mini") }}{% endcall %}
+{% call m.it("4", "ب in ٱلْمَبْثُوثِ — ṣughrā (inside the word; the stop falls on thāʾ, not a qalqalah letter)") %}{{ qv("101:4/w4-5", size="sm", cls="mini") }}{% endcall %}
+</div>
+{% endcall %}
+<div class="h4">Practise: bounce, don't add</div>
+<p class="small">Read each pair right to left: first the sākin letter with a short bounce, then the same letter with a fatḥah. The bounce must be shorter than the fatḥah and must not turn into it.</p>
+{{ m.drill(["أَقْ قَ", "أَطْ طَ", "أَبْ بَ", "أَجْ جَ", "أَدْ دَ"], "Constructed drill", "vowel vs. qalqalah", sm=True) }}
+{{ m.takeaway("Qalqalah = a sākin ق ط ب ج د released with one small bounce: lighter inside reading (ṣughrā), fuller at a stop (kubrā), never a new vowel.") }}
+{% endcall %}
+
+{# ------------------------------------------------------------ 3.4 #}
+{% call m.page("The qualities table", P, id="sifat-table") %}
+<div class="kicker">Reference · Part III</div>
+<h2>The qualities of every letter</h2>
+<p class="small muted mt2">Generated from the classical letter groups (mnemonics on pages <span class="pn" data-target="sifat-intro"></span>–<span class="pn" data-target="sifat-2"></span>). Shaded rows are the seven always-heavy letters. The three madd letters are voiced, flowing, low and open.</p>
+<table class="tbl-compact sifat-table">
+<tr><th class="ar">Letter</th><th>Hams / Jahr</th><th>Closure</th><th>Raising</th><th>Covering</th><th>Fluency</th><th>Special</th></tr>
+{% for r in sifat_rows() %}
+<tr{% if r.heavy %} class="sub"{% endif %}><td class="letters">{{ r.l }}</td><td>{{ r.hams }}</td><td>{{ r.shiddah }}</td><td>{% if r.heavy %}<b>{{ r.isti }}</b>{% else %}{{ r.isti }}{% endif %}</td><td>{{ r.itbaq }}</td><td>{{ r.idhlaq }}</td><td>{{ r.other }}</td></tr>
+{% endfor %}
+</table>
+{% endcall %}
+
+{# ------------------------------------------------------------ 3.5 #}
+{% call m.page("Review III", P, id="review-3") %}
+<div class="kicker">Review · Part III</div>
+<h2>Review III: Qualities</h2>
+<div class="cols-2 mt4">
+<div>
+{% call m.ex("R3.1", 1, "Sort the letters") %}
+<p class="small">Sort into <b>heavy</b> (istiʿlāʾ) and <b>light</b> (istifāl): <span class="letters">ق ك ص س ط ت غ ع ظ ذ</span></p>
+{{ m.ans('Heavy: <span class="letters">ق ص ط غ ظ</span> · Light: <span class="letters">ك س ت ع ذ</span>') }}
+{% endcall %}
+{% call m.ex("R3.2", 2, "True or false?") %}
+<table class="tbl-compact">
+<tr><td>1</td><td>Kāf is a qalqalah letter.</td><td style="width:30mm">{{ m.ans("False — kāf is hams") }}</td></tr>
+<tr><td>2</td><td>Qalqalah applies only to sākin letters.</td><td>{{ m.ans("True") }}</td></tr>
+<tr><td>3</td><td>Takrīr means the rāʾ should be rolled.</td><td>{{ m.ans("False — it is avoided") }}</td></tr>
+<tr><td>4</td><td>Ṭāʾ and tāʾ share a makhraj.</td><td>{{ m.ans("True") }}</td></tr>
+<tr><td>5</td><td>Ghayn is a covered (iṭbāq) letter.</td><td>{{ m.ans("False — raised, not covered") }}</td></tr>
+</table>
+{% endcall %}
+</div>
+<div>
+{% call m.ex("R3.3", 4, "Analyse a verse") %}
+<p class="small">Find every qalqalah letter in this verse and say whether it is ṣughrā or kubrā when you stop at the end.</p>
+{{ qv("97:5", size="md") }}
+{{ m.ans('<span class="ar">مَطْلَعِ</span>: ط sākinah — ṣughrā. <span class="ar">ٱلْفَجْرِ</span>: ج sākinah — ṣughrā (the stop falls on the rāʾ).', 2) }}
+{% endcall %}
+{% call m.ex("R3.4", 5, "Recite to your teacher") %}
+<p class="small">Recite al-Falaq (113). Your teacher checks: qalqalah at each verse end, ṣād and qāf heavy, sīn light.</p>
+<div class="score-line">Teacher's comment <span class="l"></span></div>
+<div class="score-line">Date <span class="l" style="max-width:30mm"></span> Signature <span class="l"></span></div>
+{% endcall %}
+</div>
+</div>
+{% endcall %}

@@ -1,0 +1,12 @@
+{
+ "_source": "Ibn al-Jazari, al-Muqaddimah al-Jazariyyah, bab al-sifat; standard groupings taught in the Hafs tradition",
+ "letters": "ء ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي",
+ "hams": {"mnemonic": "فَحَثَّهُ شَخْصٌ سَكَتْ", "letters": "ف ح ث ه ش خ ص س ك ت"},
+ "shiddah": {"mnemonic": "أَجِدْ قَطٍ بَكَتْ", "letters": "ء ج د ق ط ب ك ت"},
+ "tawassut": {"mnemonic": "لِنْ عُمَرْ", "letters": "ل ن ع م ر"},
+ "istila": {"mnemonic": "خُصَّ ضَغْطٍ قِظْ", "letters": "خ ص ض غ ط ق ظ"},
+ "itbaq": {"letters": "ص ض ط ظ"},
+ "idhlaq": {"mnemonic": "فِرَّ مِنْ لُبّ", "letters": "ف ر م ن ل ب"},
+ "safir": "ص ز س", "qalqalah": "ق ط ب ج د", "inhiraf": "ل ر", "takrir": "ر", "tafashshi": "ش", "istitalah": "ض",
+ "lin": "و ي (sakin after fathah)"
+}

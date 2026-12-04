@@ -6,6 +6,7 @@ labels are typeset from Unicode text in the Amiri font; no Arabic is drawn as
 artwork. Geometry lives in this file so it can be corrected and regenerated.
 """
 from __future__ import annotations
+import re
 
 import html
 from pathlib import Path
@@ -76,7 +77,10 @@ def label_caps(x, y, s, size=7.2, fill=PETROL, anchor="start"):
     return text(x, y, s.upper(), size, fill, anchor, 700, SANS, 'letter-spacing="1.1"')
 
 
-def save(name, content):
+def save(name, content, fscale=1.0):
+    """Write an SVG. fscale enlarges all font sizes (figures are designed for a target print width)."""
+    if fscale != 1.0:
+        content = re.sub(r'font-size="([0-9.]+)"', lambda m: f'font-size="{float(m.group(1)) * fscale:.1f}"', content)
     (OUT / f"{name}.svg").write_text(content, encoding="utf-8")
 
 
@@ -216,33 +220,33 @@ def fig_makharij_map():
     # label columns: rows sorted by the height of their point to avoid crossings
     left = [17, 7, 9, 10, 8, 11, 12, 14, 16, 15, 13]
     right = [6, 5, 4, 1, 3, 2]
-    W = 700
+    W = 760
     for i, n in enumerate(left):
         _, x, y, letters, lab = POINTS[n - 1]
-        ly = 26 + i * 29
+        ly = 26 + i * 35
         col = region_col(n)
         body.append(f'<path d="M150,{ly - 4} L{ox + x - 6},{oy + y}" stroke="{col}" stroke-width=".55" fill="none" opacity=".75"/>')
-        body.append(f'<circle cx="7" cy="{ly - 4}" r="6" fill="{col}"/>')
-        body.append(text(7, ly - 1.6, n, 6.6, "#fff", "middle", 700))
-        body.append(artext(18, ly + 2, letters, 15, PETROL, "start"))
-        body.append(text(18, ly + 13, lab, 6.7, MUTED))
+        body.append(f'<circle cx="8" cy="{ly - 4}" r="7.5" fill="{col}"/>')
+        body.append(text(8, ly - 0.6, n, 8.4, "#fff", "middle", 700))
+        body.append(artext(20, ly + 3, letters, 19, PETROL, "start"))
+        body.append(text(20, ly + 19, lab, 9.4, MUTED))
     for i, n in enumerate(right):
         _, x, y, letters, lab = POINTS[n - 1]
-        ly = 40 + i * 50
+        ly = 40 + i * 58
         col = region_col(n)
         body.append(f'<path d="M540,{ly - 4} L{ox + x + 6},{oy + y}" stroke="{col}" stroke-width=".55" fill="none" opacity=".75"/>')
-        body.append(f'<circle cx="548" cy="{ly - 4}" r="6" fill="{col}"/>')
-        body.append(text(548, ly - 1.6, n, 6.6, "#fff", "middle", 700))
-        body.append(artext(560, ly + 2, letters, 15, PETROL, "start"))
-        body.append(text(560, ly + 13, lab, 6.7, MUTED))
+        body.append(f'<circle cx="549" cy="{ly - 4}" r="7.5" fill="{col}"/>')
+        body.append(text(549, ly - 0.6, n, 8.4, "#fff", "middle", 700))
+        body.append(artext(562, ly + 3, letters, 19, PETROL, "start"))
+        body.append(text(562, ly + 19, lab, 9.4, MUTED))
     legend = [("#A6823F", "Al-Jawf · 1 point"), ("#2F67B1", "Al-Ḥalq · 3 points"), ("#1C5A4B", "Al-Lisān · 10 points"),
               ("#C2185B", "Al-Shafatān · 2 points"), ("#0E8790", "Al-Khayshūm · 1 point")]
     for i, (col, lab) in enumerate(legend):
-        x = 150 + i * 108
-        body.append(f'<circle cx="{x}" cy="358" r="5" fill="{col}"/>')
-        body.append(text(x + 9, 361, lab, 7.6, INK, "start", 600))
-    body.append(text(150, 376, "Point 8 (ḍād) lies on the sides of the tongue, which a mid-line section cannot show: see the tongue map.", 7, MUTED))
-    save("makharij-map", svg(W, 384, "".join(body), "The seventeen articulation points on a cross-section of the vocal tract"))
+        x = 20 + i * 136
+        body.append(f'<circle cx="{x}" cy="428" r="6" fill="{col}"/>')
+        body.append(text(x + 10, 431.5, lab, 9.6, INK, "start", 600))
+    body.append(text(20, 450, "Point 8 (ḍād) lies on the sides of the tongue, which a mid-line section cannot show: see the tongue map.", 9.4, MUTED))
+    save("makharij-map", svg(W, 458, "".join(body), "The seventeen articulation points on a cross-section of the vocal tract"))
 
 
 def fig_regions():
@@ -253,19 +257,19 @@ def fig_regions():
     body = [f'<g transform="translate(10,-50)">{tract(tint=tint)}'
             f'<path d="{TONGUES["neutral"]}" fill="none" stroke="#1C5A4B" stroke-width="3"/>'
             f'<path d="{UPPER_LIP}" fill="none" stroke="#C2185B" stroke-width="2.6"/><path d="{LOWER_LIP}" fill="none" stroke="#C2185B" stroke-width="2.6"/></g>']
-    items = [("#0E8790", "الخَيْشُوم", "Al-Khayshūm", "Nasal passage: the ghunnah of nūn and mīm", 1),
-             ("#A6823F", "الجَوْف", "Al-Jawf", "The open space of mouth and throat: the three long vowels", 1),
-             ("#2F67B1", "الحَلْق", "Al-Ḥalq", "The throat: six letters at three depths", 3),
-             ("#1C5A4B", "اللِّسَان", "Al-Lisān", "The tongue: eighteen letters at ten points", 10),
-             ("#C2185B", "الشَّفَتَان", "Al-Shafatān", "The two lips: four letters at two points", 2)]
+    items = [("#0E8790", "الخَيْشُوم", "Al-Khayshūm", "Nasal passage: the ghunnah", 1),
+             ("#A6823F", "الجَوْف", "Al-Jawf", "Open space: the long vowels", 1),
+             ("#2F67B1", "الحَلْق", "Al-Ḥalq", "Throat: six letters", 3),
+             ("#1C5A4B", "اللِّسَان", "Al-Lisān", "Tongue: eighteen letters", 10),
+             ("#C2185B", "الشَّفَتَان", "Al-Shafatān", "Lips: four letters", 2)]
     for i, (col, ar, tr, desc, n) in enumerate(items):
         y = 26 + i * 64
         body.append(f'<rect x="372" y="{y - 14}" width="5" height="46" fill="{col}"/>')
-        body.append(artext(386, y + 6, ar, 19, col, "start"))
-        body.append(text(386, y + 22, tr, 10.5, PETROL, "start", 650, SERIF))
-        body.append(text(386, y + 34, desc, 7.4, MUTED))
-        body.append(text(640, y + 6, f"{n}", 18, col, "end", 300, SERIF))
-        body.append(text(640, y + 18, "point" + ("s" if n > 1 else ""), 6.6, MUTED, "end"))
+        body.append(artext(386, y + 4, ar, 20, col, "start"))
+        body.append(text(386, y + 21, tr, 13, PETROL, "start", 650, SERIF))
+        body.append(text(386, y + 36, desc, 11, MUTED))
+        body.append(text(640, y + 8, f"{n}", 22, col, "end", 300, SERIF))
+        body.append(text(640, y + 22, "point" + ("s" if n > 1 else ""), 9.5, MUTED, "end"))
     save("makharij-regions", svg(650, 340, "".join(body), "The five articulation regions"))
 
 
@@ -275,7 +279,7 @@ def fig_throat():
     body.append(f'<rect x="60" y="20" width="90" height="250" rx="10" fill="{TISSUE}" stroke="{TISSUE_LINE}"/>')
     body.append(f'<rect x="80" y="20" width="50" height="250" fill="#fff"/>')
     body.append(arrow_path("M105,262 L105,30", PETROL3, 1.6, True, "4 3"))
-    body.append(text(105, 14, "towards the mouth", 7, MUTED, "middle"))
+    body.append(text(105, 13, "towards the mouth", 11, MUTED, "middle"))
     levels = [(70, "أدنى الحلق", "Adnā al-ḥalq · nearest the mouth", "غ  خ", "Friction high in the throat, near the uvula. Ghayn voiced, khāʾ voiceless."),
               (145, "وسط الحلق", "Wasaṭ al-ḥalq · middle throat", "ع  ح", "The throat narrows in the middle. ʿAyn voiced and tight; ḥāʾ an airy, voiceless friction."),
               (222, "أقصى الحلق", "Aqṣā al-ḥalq · deepest", "ء  ه", "At the vocal folds. Hamzah a clean closure and release; hāʾ open breath.")]
@@ -283,21 +287,11 @@ def fig_throat():
     for (y, ar, lab, letters, desc), col in zip(levels, cols):
         body.append(f'<rect x="80" y="{y - 22}" width="50" height="44" fill="{col}" fill-opacity=".18"/>')
         body.append(f'<line x1="80" y1="{y}" x2="130" y2="{y}" stroke="{col}" stroke-width="2"/>')
-        body.append(artext(40, y + 8, letters, 22, col, "middle"))
+        body.append(artext(36, y + 9, letters, 26, col, "middle"))
         body.append(f'<line x1="150" y1="{y}" x2="170" y2="{y}" stroke="{col}" stroke-width=".8"/>')
-        body.append(artext(178, y - 6, ar, 14, col, "start"))
-        body.append(text(178, y + 8, lab, 8.4, PETROL, "start", 650))
-        # wrap desc
-        words, line, lines = desc.split(), "", []
-        for w in words:
-            if len(line) + len(w) > 52:
-                lines.append(line); line = w
-            else:
-                line = (line + " " + w).strip()
-        lines.append(line)
-        for k, l in enumerate(lines):
-            body.append(text(178, y + 20 + k * 10, l, 7.4, MUTED))
-    save("throat-levels", svg(440, 280, "".join(body), "The three levels of the throat"))
+        body.append(artext(178, y - 4, ar, 20, col, "start"))
+        body.append(text(178, y + 18, lab.split(" · ")[1].capitalize(), 15, PETROL, "start", 650))
+    save("throat-levels", svg(330, 280, "".join(body), "The three levels of the throat"))
 
 
 def fig_tongue_map():
@@ -321,17 +315,17 @@ def fig_tongue_map():
     body.append(f'<line x1="170" y1="40" x2="170" y2="318" stroke="{TONGUE_LINE}" stroke-width=".6" stroke-dasharray="3 3"/>')
     # labels
     rows = [
-        (300, "ق  ك", "Back (aqṣā): qāf furthest back, kāf slightly forward", "#6B4226"),
-        (205, "ج  ش  ي", "Middle (wasaṭ) against the hard palate", "#1C5A4B"),
-        (165, "ض", "Sides (ḥāffah) against the upper molars: left, right or both", "#C2185B"),
-        (60, "ل", "Front edges, from premolar to premolar, against the gums", "#D4761F"),
-        (22, "ن  ر  ط  د  ت  ص  س  ز  ظ  ذ  ث", "Tip (ṭaraf): eleven letters at four nearby points", "#2F67B1"),
+        (300, "ق  ك", "Back: qāf, then kāf just forward", "#6B4226"),
+        (222, "ج  ش  ي", "Middle, against the hard palate", "#1C5A4B"),
+        (150, "ض", "Side(s), against the upper molars", "#C2185B"),
+        (82, "ل", "Front edges, against the gums", "#D4761F"),
+        (22, "ن  ر  ط  د  ت  ص  س  ز  ظ  ذ  ث", "Tip: eleven letters, four points", "#2F67B1"),
     ]
     for y, letters, lab, col in rows:
         body.append(f'<line x1="244" y1="{y}" x2="272" y2="{y}" stroke="{col}" stroke-width=".8"/>')
-        body.append(artext(280, y + 5, letters, 15, col, "start"))
-        body.append(text(280, y + 18, lab, 7.4, MUTED))
-    body.append(label_caps(150, 352, "tip at top · back of the tongue at bottom", 6.6, MUTED, "start"))
+        body.append(artext(280, y + 6, letters, 19, col, "start"))
+        body.append(text(280, y + 24, lab, 12, MUTED))
+    body.append(label_caps(104, 352, "tip at top · back of the tongue at bottom", 9.5, MUTED, "start"))
     save("tongue-map", svg(560, 360, "".join(body), "Regions of the tongue seen from above"))
 
 
@@ -362,18 +356,15 @@ def fig_teeth():
             body.append(f'<g transform="translate({x:.1f},{y:.1f}) rotate({rot:.1f})">'
                         f'<rect x="{-w / 2 + 1:.1f}" y="-15" width="{w - 2:.1f}" height="30" rx="6" fill="{col}" fill-opacity=".22" stroke="{col}" stroke-width="1.1"/></g>')
             a += side * da
-    body.append(text(cx, cy - 40, "palate", 7.4, MUTED, "middle"))
-    body.append(label_caps(cx, 20, "front of the mouth", 6.6, MUTED, "middle"))
+    body.append(text(cx, cy - 40, "palate", 11, MUTED, "middle"))
+    body.append(label_caps(cx, 20, "front of the mouth", 9.5, MUTED, "middle"))
     for i, (ar, tr, en, col) in enumerate(names):
         y = 80 + i * 40
         body.append(f'<rect x="440" y="{y - 12}" width="10" height="14" rx="2" fill="{col}" fill-opacity=".22" stroke="{col}"/>')
-        body.append(artext(460, y + 1, ar, 14, col, "start"))
-        body.append(text(540, y - 2, tr, 8.6, PETROL, "start", 650))
-        body.append(text(540, y + 9, en, 7.2, MUTED))
-    body.append(text(440, 330, "Sixteen upper teeth in the classical count.", 7.2, MUTED))
-    body.append(text(440, 341, "Ḍād uses the molars (aḍrās); lām runs from", 7.2, MUTED))
-    body.append(text(440, 352, "premolar to premolar; the tip letters use the thanāyā.", 7.2, MUTED))
-    save("teeth-arch", svg(680, 360, "".join(body), "The upper teeth and their classical names"))
+        body.append(artext(460, y + 1, ar, 17, col, "start"))
+        body.append(text(560, y - 3, tr, 11.5, PETROL, "start", 650))
+        body.append(text(560, y + 11, en, 10, MUTED))
+    save("teeth-arch", svg(700, 360, "".join(body), "The upper teeth and their classical names"))
 
 
 # ---------------- letter comparison panels -----------------------------------
@@ -383,23 +374,39 @@ def mini(tongue, marks, note_top, letter, en, col, velum="up", lips="open", extr
     return (f'<svg x="0" y="0" width="{w}" height="{h}" viewBox="{x0} {y0} {w} {h}">{g}</svg>')
 
 
+def _wrap(t, width, fs):
+    """Greedy wrap by estimated glyph width (Inter ~0.53 em)."""
+    maxc = max(8, int(width / (fs * 0.53)))
+    lines, line = [], ""
+    for w in t.split():
+        if line and len(line) + 1 + len(w) > maxc:
+            lines.append(line); line = w
+        else:
+            line = (line + " " + w).strip()
+    lines.append(line)
+    return lines
+
+
 def pair_figure(name, title, left, right, crop=(30, 120, 300, 200)):
     """left/right: dict(tongue, marks, letter, name, desc, col, velum, lips, extra)"""
     x0, y0, w, h = crop
-    W = 2 * w + 40
+    k = 0.78  # display scale of the anatomical panels
+    dw, dh = w * k, h * k
+    W = 2 * dw + 30
     body = []
     for i, p in enumerate((right, left)):  # Arabic order: first letter on the right
-        ox = 0 if i == 1 else w + 40
+        ox = 0 if i == 1 else dw + 30
         g = tract(tongue=p.get("tongue", "neutral"), velum=p.get("velum", "up"), lips=p.get("lips", "open"),
                   marks=p.get("marks", ()), extra=p.get("extra", ""))
-        body.append(f'<g transform="translate({ox},28)"><svg width="{w}" height="{h}" viewBox="{x0} {y0} {w} {h}">{g}</svg>'
-                    f'<rect x="0" y="0" width="{w}" height="{h}" fill="none" stroke="{LINE}"/></g>')
-        body.append(artext(ox + 8, 22, p["letter"], 24, p["col"], "start"))
-        body.append(text(ox + 40, 18, p["name"], 9, PETROL, "start", 700))
-        lines = p["desc"]
-        for k, l in enumerate(lines):
-            body.append(text(ox + 4, 28 + h + 14 + k * 10.5, l, 7.6, INK if k == 0 else MUTED, "start", 600 if k == 0 else 400))
-    H = 28 + h + 14 + 10.5 * max(len(left["desc"]), len(right["desc"])) + 4
+        body.append(f'<g transform="translate({ox},30)"><svg width="{dw}" height="{dh}" viewBox="{x0} {y0} {w} {h}">{g}</svg>'
+                    f'<rect x="0" y="0" width="{dw}" height="{dh}" fill="none" stroke="{LINE}"/></g>')
+        body.append(artext(ox + 4, 24, p["letter"], 26, p["col"], "start"))
+        body.append(text(ox + 44, 20, p["name"], 13, PETROL, "start", 700))
+        lines = _wrap(" ".join(p["desc"]), dw, 10.4)
+        p["_lines"] = lines
+        for j, l in enumerate(lines):
+            body.append(text(ox, 30 + dh + 16 + j * 13.5, l, 10.4, INK if j == 0 else MUTED, "start", 600 if j == 0 else 400))
+    H = 30 + dh + 16 + 13.5 * max(len(left["_lines"]), len(right["_lines"])) + 2
     save(name, svg(W, H, "".join(body), title))
 
 
@@ -443,7 +450,7 @@ def fig_pairs():
             return (f'<path d="M276,{y - 12} C292,{y} 292,{y} 276,{y + 12}" fill="none" stroke="{col}" stroke-width="3.4"/>'
                     f'<path d="M332,{y - 12} C314,{y} 314,{y} 332,{y + 12}" fill="none" stroke="{col}" stroke-width="3.4"/>')
         return (f'<path d="M300,{y + 24} L300,{y - 16}" stroke="{col}" stroke-width="2" stroke-dasharray="3 2" marker-end="url(#ah-{col.strip("#")})" fill="none"/>')
-    crop_t = (180, 150, 170, 220)
+    crop_t = (160, 150, 200, 220)
     defs = marker_defs(R, B)
     pair_figure("pair-ha-haa", "Ḥāʾ and hāʾ",
                 {"marks": [], "extra": defs + throat_mark(334, B, "open"), "letter": "ه", "name": "Hāʾ", "col": B,
@@ -470,13 +477,12 @@ def fig_ghunnah():
     mim = f'<g>{tract(tongue="neutral", velum="down", lips="closed", marks=[(30,207,"#0E8790",None,False)], arrows=[air], extra=defs)}</g>'
     body = [f'<svg x="0" y="20" width="330" height="290" viewBox="10 80 330 290">{nun}</svg>',
             f'<svg x="350" y="20" width="330" height="290" viewBox="10 80 330 290">{mim}</svg>',
-            artext(20, 16, "نّ", 20, PETROL, "start"), text(46, 13, "Nūn: tip closes the mouth at the gums", 8.6, PETROL, "start", 700),
-            artext(370, 16, "مّ", 20, PETROL, "start"), text(396, 13, "Mīm: both lips close the mouth", 8.6, PETROL, "start", 700),
+            artext(4, 15, "نّ", 24, PETROL, "start"), text(34, 13, "Nūn: tip at the gums", 17, PETROL, "start", 700),
+            artext(354, 15, "مّ", 24, PETROL, "start"), text(384, 13, "Mīm: lips closed", 17, PETROL, "start", 700),
             f'<rect x="0" y="20" width="330" height="290" fill="none" stroke="{LINE}"/>',
             f'<rect x="350" y="20" width="330" height="290" fill="none" stroke="{LINE}"/>',
-            text(0, 326, "The soft palate is lowered, so the voice resonates in the nasal passage (khayshūm) while the mouth is closed at", 7.6, INK),
-            text(0, 337, "one point. Pinch the nose gently during a held nūn or mīm: the sound stops. That is how a student checks ghunnah.", 7.6, MUTED)]
-    save("ghunnah", svg(680, 342, "".join(body), "Ghunnah: nasal resonance with an oral closure"))
+            ]
+    save("ghunnah", svg(680, 314, "".join(body), "Ghunnah: nasal resonance with an oral closure"))
 
 
 # =====================================================================
@@ -485,7 +491,7 @@ def fig_ghunnah():
 def fig_qalqalah():
     O = "#D4761F"
     body = [marker_defs(O, MUTED)]
-    def row(y, title, segs, ok):
+    def row(y, title, segs, ok, bad="✗ adds a syllable"):
         body.append(text(0, y - 6, title, 8.4, PETROL if ok else "#A2352B", "start", 700))
         x = 0
         for (wd, lab, kind) in segs:
@@ -493,11 +499,11 @@ def fig_qalqalah():
             body.append(f'<rect x="{x}" y="{y}" width="{wd}" height="26" fill="{fill}" stroke="#fff" stroke-width="1.4"/>')
             body.append(text(x + wd / 2, y + 16.5, lab, 7.4, INK, "middle", 600))
             x += wd
-        body.append(text(x + 8, y + 16.5, "✓ correct" if ok else "✗ adds a syllable", 8, EMERALD if ok else "#A2352B", "start", 700))
-    row(24, "Correct · qalqalah in the middle of a word:  يَقْطَعُونَ  (ya-q-ṭa…)", [(70, "ya", "vowel"), (60, "q closes", "close"), (26, "pop", "burst"), (70, "ṭa…", "next")], True)
-    row(84, "Correct · at a stop:  ٱلْفَلَقْ", [(70, "…la", "vowel"), (60, "q closes", "close"), (40, "pop", "burst")], True)
+        body.append(text(x + 8, y + 16.5, "✓ correct" if ok else bad, 8, EMERALD if ok else "#A2352B", "start", 700))
+    row(24, "Correct · in the middle of a word (e.g. yaq-ṭaʿūn)", [(70, "ya", "vowel"), (60, "q closes", "close"), (26, "pop", "burst"), (70, "ṭa…", "next")], True)
+    row(84, "Correct · at a stop (e.g. …al-falaq)", [(70, "…la", "vowel"), (60, "q closes", "close"), (40, "pop", "burst")], True)
     row(144, "Mistake · an extra vowel after the release", [(70, "…la", "vowel"), (60, "q closes", "close"), (26, "pop", "burst"), (62, "-a / -e", "schwa")], False)
-    row(204, "Mistake · no release: the sound is swallowed", [(70, "…la", "vowel"), (60, "q closes", "close")], False)
+    row(204, "Mistake · no release: the sound is swallowed", [(70, "…la", "vowel"), (60, "q closes", "close")], False, "✗ letter not heard")
     body.append(text(0, 258, "The release is part of the consonant: lips, jaw and tongue must not move into the shape of a new vowel.", 7.6, MUTED))
     save("qalqalah-timing", svg(520, 264, "".join(body).replace("✓", "✓").replace("✗", "✗"), "Qalqalah timing"))
 

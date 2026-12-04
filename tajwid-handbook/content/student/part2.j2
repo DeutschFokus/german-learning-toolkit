@@ -1,0 +1,295 @@
+{% import "macros.j2" as m %}
+{% set P = "Part II · Makhārij" %}
+{{ m.opener("II", "Points of Articulation", "مَخَارِجُ الحُرُوفِ",
+   "Where every letter is born. Five regions, seventeen points, twenty-nine letters — with diagrams of the throat, tongue, teeth and lips, and side-by-side comparisons of the letters learners most often confuse.",
+   [("2.1","The map: five regions, seventeen points"),("2.2","The jawf and the throat"),("2.3","Back and middle of the tongue"),("2.4","The tip of the tongue"),("2.5","Lips and nasal passage"),("2.6","Letters often confused"),("2.7","Review II")], "part-2") }}
+
+{# ------------------------------------------------------------ 2.1 #}
+{% call m.page("The map of makhārij", P, id="makharij-overview") %}
+{{ m.lesson("Lesson 2.1", "The map: five regions, seventeen points", "المَخَارِجُ", "al-makhārij", "points of exit",
+   "name the five regions of articulation, find the makhraj of any letter by sound, and use the map on the next page as a reference.", "Core") }}
+<div class="cols-2">
+<div>
+<p class="lead">A <i>makhraj</i> (plural <i>makhārij</i>) is the place where a letter's sound is made — where the airflow is narrowed or stopped.</p>
+<p>Following Ibn al-Jazarī, this book counts <b>seventeen points</b> grouped in <b>five regions</b>. Some letters share a point and are separated only by their qualities (Part III).</p>
+{% call m.box("convention", "Seventeen points") %}
+<p class="small">This count is that of Ibn al-Jazarī and most teachers of Ḥafṣ today. Some earlier scholars counted sixteen or fourteen by grouping points differently; the sounds themselves are the same.</p>
+{% endcall %}
+</div>
+<div>
+<div class="h4 mt0">How to find a makhraj</div>
+<p>Put a hamzah with a vowel before the letter and give the letter a sukūn. Where the sound stops or narrows is its makhraj.</p>
+{{ m.drill(["أَبْ", "أَقْ", "أَتْ", "أَسْ", "أَعْ"], "Constructed drill", "hamzah + sākin letter", sm=True) }}
+<table class="tbl-compact">
+<tr><th>Region</th><th>Points</th><th>Letters</th></tr>
+<tr><td>Al-Jawf <span class="ar">الجَوْف</span></td><td>1</td><td>the 3 madd letters</td></tr>
+<tr><td>Al-Ḥalq <span class="ar">الحَلْق</span></td><td>3</td><td class="letters">ء ه ع ح غ خ</td></tr>
+<tr><td>Al-Lisān <span class="ar">اللِّسَان</span></td><td>10</td><td>18 letters</td></tr>
+<tr><td>Al-Shafatān <span class="ar">الشَّفَتَان</span></td><td>2</td><td class="letters">ف ب م و</td></tr>
+<tr><td>Al-Khayshūm <span class="ar">الخَيْشُوم</span></td><td>1</td><td>the ghunnah</td></tr>
+</table>
+</div>
+</div>
+{{ fig("makharij-regions", "<b>Five regions.</b> The jawf is the open space of the mouth and throat, so it has no single contact point.", width="150mm") }}
+{{ m.takeaway("Every letter has a home. If the home is wrong, the letter is wrong — so learn the place before the rule.") }}
+{% endcall %}
+
+{% call m.page("The map of makhārij", P, id="makharij-map") %}
+<div class="kicker">Reference · Lesson 2.1</div>
+<h2>The seventeen points</h2>
+<p class="small muted mt2">Side view of the head, facing left. Numbers follow the order of Ibn al-Jazarī, from the deepest point to the lips and nose. The diagram is a teaching schematic, not an anatomical drawing.</p>
+{{ fig("makharij-map") }}
+<table class="tbl-compact">
+<tr><th style="width:6mm">#</th><th>Point</th><th style="width:22mm">Letters</th><th style="width:6mm">#</th><th>Point</th><th style="width:22mm">Letters</th></tr>
+<tr><td>1</td><td>Jawf — open space</td><td class="letters">ا و ي</td><td>10</td><td>Tip of tongue, gum just below lām</td><td class="letters">ن</td></tr>
+<tr><td>2</td><td>Deepest throat</td><td class="letters">ء ه</td><td>11</td><td>Tip and top of tongue, gum</td><td class="letters">ر</td></tr>
+<tr><td>3</td><td>Middle throat</td><td class="letters">ع ح</td><td>12</td><td>Tip of tongue, roots of upper incisors</td><td class="letters">ط د ت</td></tr>
+<tr><td>4</td><td>Nearest throat</td><td class="letters">غ خ</td><td>13</td><td>Tip of tongue, near lower incisors</td><td class="letters">ص ز س</td></tr>
+<tr><td>5</td><td>Back of tongue, soft palate</td><td class="letters">ق</td><td>14</td><td>Tip of tongue, edges of upper incisors</td><td class="letters">ظ ذ ث</td></tr>
+<tr><td>6</td><td>Back of tongue, a little forward</td><td class="letters">ك</td><td>15</td><td>Inner lower lip, upper incisors</td><td class="letters">ف</td></tr>
+<tr><td>7</td><td>Middle of tongue, hard palate</td><td class="letters">ج ش ي</td><td>16</td><td>Both lips</td><td class="letters">ب م و</td></tr>
+<tr><td>8</td><td>Side(s) of tongue, upper molars</td><td class="letters">ض</td><td>17</td><td>Nasal passage</td><td>ghunnah</td></tr>
+<tr><td>9</td><td>Front edges of tongue, gums</td><td class="letters">ل</td><td></td><td></td><td></td></tr>
+</table>
+{% endcall %}
+
+{# ------------------------------------------------------------ 2.2 #}
+{% call m.page("The jawf and the throat", P, id="jawf-halq") %}
+{{ m.lesson("Lesson 2.2", "The jawf and the throat", "الجَوْفُ وَالحَلْقُ", "al-jawf wa-l-ḥalq", "the open space and the throat",
+   "produce the three long vowels from the open jawf and the six throat letters each from its correct depth.", "Core") }}
+<div class="cols-12">
+<div>
+{{ fig("throat-levels", "<b>Three depths of the throat</b>, seen from the front.") }}
+<div class="h4">The jawf · point 1</div>
+<p class="small">The madd letters — <span class="ar">ا</span> after fatḥah, <span class="ar">و</span> after ḍammah, <span class="ar">ي</span> after kasrah — have no contact point. Their sound ends when the breath ends, which is why they can be lengthened.</p>
+</div>
+<div>
+<table>
+<tr><th style="width:24%">Depth</th><th style="width:15%">Letters</th><th>How it feels</th></tr>
+<tr><td><b>Deepest</b> <span class="ar">أَقْصَى الحَلْق</span><br>point 2</td><td class="letters">ء ه</td><td><b>Hamzah:</b> a full, clean closure at the voice box, released with a little burst. <b>Hāʾ:</b> the same place, open — a breathy, unvoiced flow.</td></tr>
+<tr><td><b>Middle</b> <span class="ar">وَسَطُ الحَلْق</span><br>point 3</td><td class="letters">ع ح</td><td><b>ʿAyn:</b> the middle throat narrows; the sound is voiced and the flow is partly held. <b>Ḥāʾ:</b> same place, voiceless, a strong smooth friction — like breathing on a cold window, but tighter.</td></tr>
+<tr><td><b>Nearest</b> <span class="ar">أَدْنَى الحَلْق</span><br>point 4</td><td class="letters">غ خ</td><td><b>Ghayn:</b> voiced friction at the top of the throat. <b>Khāʾ:</b> voiceless, with more friction. Both are heavy (tafkhīm).</td></tr>
+</table>
+<div class="cols-2">
+{% call m.box("mistake", "Common mistakes") %}
+<ul class="dash small">
+<li><span class="ar">ح</span> said as <span class="ar">ه</span> — too weak.</li>
+<li><span class="ar">ع</span> said as hamzah — the throat closes fully.</li>
+<li><span class="ar">ه</span> swallowed at word ends.</li>
+<li><span class="ar">خ غ</span> scraped too far back, like a gargle.</li>
+</ul>
+{% endcall %}
+{% call m.box("tip", "Correction strategy") %}
+<p class="small">For ḥāʾ: whisper “hhh”, then tighten the middle of the throat until you feel friction. For ʿayn: start from ḥāʾ and add voice. Use a mirror and a hand on the throat to feel the vibration.</p>
+{% endcall %}
+</div>
+</div>
+</div>
+<div class="h3">See it in the Qur'an</div>
+<div class="cols-4">
+<div>{{ qv("1:2/w1", "1:note=ḥāʾ", size="md") }}</div>
+<div>{{ qv("1:5/w2", "2:note=ʿayn", size="md") }}</div>
+<div>{{ qv("114:4/w4", "4:note=khāʾ", size="md") }}</div>
+<div>{{ qv("1:7/w6", "6:note=ghayn", size="md") }}</div>
+</div>
+{{ m.drill(["أَءْ", "أَهْ", "أَعْ", "أَحْ", "أَغْ", "أَخْ"], "Constructed drill", "from deepest to nearest", sm=True) }}
+{% endcall %}
+
+{# ------------------------------------------------------------ 2.3 #}
+{% call m.page("Back and middle of the tongue", P, id="lisan-back") %}
+{{ m.lesson("Lesson 2.3", "Back and middle of the tongue", "أَقْصَى اللِّسَانِ وَوَسَطُهُ", "aqṣā al-lisān wa-wasaṭuh", "the back and middle of the tongue",
+   "separate qāf from kāf, produce jīm, shīn and yāʾ from the middle of the tongue, and produce ḍād from the side of the tongue.", "Core") }}
+{{ fig("tongue-map", "<b>The tongue from above.</b> Back, middle, sides and tip each serve different letters.", width="125mm") }}
+<table class="tbl-compact">
+<tr><th>Point</th><th>Letter</th><th>Description</th></tr>
+<tr><td>5</td><td class="letters">ق</td><td>Furthest back of the tongue against the soft palate. Heavy; a firm closure released cleanly.</td></tr>
+<tr><td>6</td><td class="letters">ك</td><td>Just forward of qāf, against the edge of the hard palate. Light, with a breath of air (hams).</td></tr>
+<tr><td>7</td><td class="letters">ج ش ي</td><td>Middle of the tongue against the hard palate. Jīm: full closure, no “zh”. Shīn: spread air. Yāʾ (non-madd): soft glide.</td></tr>
+<tr><td>8</td><td class="letters">ض</td><td>One or both <b>sides</b> of the tongue against the upper molars, the sound extending along the side (istiṭālah). Heavy.</td></tr>
+</table>
+{% endcall %}
+
+{% call m.page("Back and middle of the tongue", P) %}
+<div class="cols-2">
+<div>
+{% call m.box("rule", "The ḍād") %}
+<p class="small">The ḍād is the most distinctive letter of Arabic. Its makhraj is the side of the tongue — left, right or both — with the upper molars and the gum beside them. It is heavy, voiced and stretched along the side of the tongue. It is <b>not</b> a heavy dāl and <b>not</b> a ẓāʾ.</p>
+{% endcall %}
+</div>
+<div>
+{% call m.box("flag", "Hear it from a teacher") %}
+<p class="small">Written descriptions of ḍād are no substitute for a model. Listen, imitate and get it checked. Its exact realisation is one of the points teachers correct most often.</p>
+{% endcall %}
+{% call m.box("mistake", "Common mistakes") %}
+<ul class="dash small">
+<li><span class="ar">ق</span> said as <span class="ar">ك</span> or as a glottal stop.</li>
+<li><span class="ar">ج</span> softened to “zh” or hardened to “g”.</li>
+<li><span class="ar">ض</span> said as <span class="ar">د</span>, <span class="ar">ظ</span> or <span class="ar">ز</span>.</li>
+</ul>
+{% endcall %}
+</div>
+</div>
+{{ fig("pair-qaf-kaf", None, width="128mm") }}
+<div class="cols-3">
+<div>{{ qv("113:1/w1-2", "1:note=qāf", size="md", inst="heavy qāf") }}</div>
+<div>{{ qv("108:1/w2-3", "3:note=kāf", size="md") }}</div>
+<div>{{ qv("1:7/w9", "9:note=ḍād", size="md") }}</div>
+</div>
+<div class="cols-2">
+<div>
+{{ m.drill(["قَا كَا", "أَقْ أَكْ", "قِي كِي", "قُو كُو"], "Constructed drill", "qāf · kāf contrast", sm=True) }}
+</div>
+<div>
+{% call m.ex("2.3 A", 3, "Heavy or light?") %}
+<p class="small">Recite each excerpt and write whether its underlined letter is heavy or light.</p>
+<div class="ex-items one">
+{% call m.it("1", "ق — heavy") %}{{ qv("106:1", "2:note=?", size="sm", cls="mini") }}{% endcall %}
+{% call m.it("2", "ك — light") %}{{ qv("105:1/w1-3", "3:note=?", size="sm", cls="mini") }}{% endcall %}
+</div>
+{% endcall %}
+</div>
+</div>
+{% endcall %}
+
+{# ------------------------------------------------------------ 2.4 #}
+{% call m.page("The tip of the tongue", P, id="lisan-tip") %}
+{{ m.lesson("Lesson 2.4", "The tip of the tongue", "طَرَفُ اللِّسَانِ", "ṭaraf al-lisān", "the tip of the tongue",
+   "place the tongue precisely for the twelve letters of the front of the mouth, in six groups.", "Core") }}
+{{ fig("teeth-arch", "<b>The upper teeth</b> with their classical names — the reference points for the tip of the tongue.", width="110mm") }}
+<div class="cols-21">
+<div>
+<table>
+<tr><th style="width:8%">#</th><th style="width:18%">Letters</th><th>Place</th></tr>
+<tr><td>9</td><td class="letters">ل</td><td>Front edges of the tongue, from the premolars to the tip, against the gums of the upper teeth.</td></tr>
+<tr><td>10</td><td class="letters">ن</td><td>Tip of the tongue against the gum, slightly below the lām.</td></tr>
+<tr><td>11</td><td class="letters">ر</td><td>Tip and top of the tongue against the gum, slightly behind the nūn. One light tap — never a roll (Lesson 3.3).</td></tr>
+<tr><td>12</td><td class="letters">ط د ت</td><td>Tip of the tongue against the roots of the upper central incisors. Ṭāʾ heavy with the back raised; dāl and tāʾ light.</td></tr>
+<tr><td>13</td><td class="letters">ص ز س</td><td>Tip of the tongue just behind the lower incisors, with a narrow gap to the upper teeth. The air whistles (ṣafīr).</td></tr>
+<tr><td>14</td><td class="letters">ظ ذ ث</td><td>Tip of the tongue against the edges of the upper incisors. The tip just shows between the teeth.</td></tr>
+</table>
+
+</div>
+<div>
+{% call m.box("tip", "Feel the difference") %}
+<p class="small">Say <span class="ar">أَتْ</span> then <span class="ar">أَثْ</span>: the tip moves from the gum ridge to the edge of the teeth. Say <span class="ar">أَسْ</span>: the tip drops toward the lower teeth and the air whistles.</p>
+{% endcall %}
+{% call m.box("mistake", "Common mistakes") %}
+<ul class="dash small">
+<li><span class="ar">ث ذ ظ</span> said as <span class="ar">س ز ز</span> — the tip stays behind the teeth.</li>
+<li><span class="ar">ر</span> rolled with several taps.</li>
+<li><span class="ar">ط</span> said as a light tāʾ; <span class="ar">ص</span> said as sīn.</li>
+<li><span class="ar">ت</span> with too much breath, sounding like ṭāʾ or “ts”.</li>
+</ul>
+{% endcall %}
+</div>
+</div>
+<div class="cols-3">
+<div>{{ qv("1:7/w2", "2:note=dhāl", size="md", inst="tip between the teeth") }}</div>
+<div>{{ qv("1:6/w2", "2:note=ṣād · ṭāʾ", size="md") }}</div>
+<div>{{ qv("114:5/w2", "2:note=sīn", size="md") }}</div>
+</div>
+{{ m.drill(["أَلْ", "أَنْ", "أَرْ", "أَطْ", "أَدْ", "أَتْ", "أَصْ", "أَزْ", "أَسْ", "أَظْ", "أَذْ", "أَثْ"], "Constructed drill", "points 9 to 14 in order", sm=True) }}
+{% endcall %}
+
+{# ------------------------------------------------------------ 2.5 #}
+{% call m.page("Lips and nasal passage", P, id="lips-nose") %}
+{{ m.lesson("Lesson 2.5", "Lips and nasal passage", "الشَّفَتَانِ وَالخَيْشُومُ", "al-shafatān wa-l-khayshūm", "the two lips and the nasal passage",
+   "produce fāʾ, bāʾ, mīm and wāw at the lips, and locate the ghunnah in the nasal passage.", "Core") }}
+<div class="cols-2">
+<div>
+<table>
+<tr><th style="width:9%">#</th><th style="width:16%">Letters</th><th>Place</th></tr>
+<tr><td>15</td><td class="letters">ف</td><td>Inner part of the lower lip against the edges of the upper incisors. Air flows through the gap.</td></tr>
+<tr><td rowspan="3">16</td><td class="letters">ب</td><td>Both lips close firmly (moist), then open.</td></tr>
+<tr><td class="letters">م</td><td>Both lips close lightly; the sound continues through the nose.</td></tr>
+<tr><td class="letters">و</td><td>Non-madd wāw: lips rounded forward but <b>not</b> closed.</td></tr>
+<tr><td>17</td><td>ghunnah</td><td>The nasal passage: the sound of nūn and mīm resonates here. Pinch the nose — a true ghunnah stops.</td></tr>
+</table>
+{% call m.box("mistake", "Common mistakes") %}
+<ul class="dash small">
+<li><span class="ar">ف</span> said with both lips (like a “p” or “v” without teeth).</li>
+<li><span class="ar">و</span> with lips touching, sounding like a “b”.</li>
+<li><span class="ar">ب</span> sākinah released weakly — it needs a small bounce (qalqalah, Lesson 3.4).</li>
+</ul>
+{% endcall %}
+</div>
+<div>
+{{ fig("ghunnah", "<b>The khayshūm.</b> With the soft palate lowered, the sound of nūn and mīm resonates in the nasal passage.") }}
+{% call m.box("rule", "Ghunnah is a quality of nūn and mīm") %}
+<p class="small">Every nūn and mīm carries some ghunnah. It is held for <b>two counts</b> when the letter is doubled (shaddah), hidden (ikhfāʾ), merged with ghunnah (idghām) or turned into mīm (iqlāb) — Part IV.</p>
+{% endcall %}
+</div>
+</div>
+<div class="cols-3">
+<div>{{ qv("113:1/w4", "4:note=fāʾ", size="md") }}</div>
+<div>{{ qv("112:3/w3-4", "3:note=mīm · wāw", size="md") }}</div>
+<div>{{ qv("108:1/w1", "1:ghunnah=Ghunnah 2", size="md") }}</div>
+</div>
+{{ m.takeaway("Lips close for bāʾ and mīm, round for wāw, and touch the teeth for fāʾ. The nose carries the ghunnah.") }}
+{% endcall %}
+
+{# ------------------------------------------------------------ 2.6 #}
+{% call m.page("Letters often confused", P, id="pairs-1") %}
+{{ m.lesson("Lesson 2.6", "Letters often confused", "الحُرُوفُ المُتَشَابِهَةُ", "al-ḥurūf al-mutashābihah", "similar letters",
+   "hear, feel and produce the difference in nine pairs of letters that learners most often confuse.", "Core") }}
+<p class="small">Each panel compares two letters. Look for the <b>place</b> (where the tongue or lips meet) and the <b>quality</b> (heavy or light, voiced or breathy). Then practise the pair with the drill.</p>
+<div class="pairrow"><div>{{ fig("pair-ha-haa", cls="narrow") }}</div><div>{{ m.drill(["حَا هَا", "أَحْ أَهْ"], "Drill", sm=True) }}</div></div>
+<div class="pairrow"><div>{{ fig("pair-ayn-hamzah", cls="narrow") }}</div><div>{{ m.drill(["عَا أَا", "أَعْ أَءْ"], "Drill", sm=True) }}</div></div>
+{% call m.box("tip", "Minimal-pair practice") %}
+<p class="small">Ask a partner to say one syllable of a pair at random while you look away. Name the letter you hear. Then swap. Ten correct in a row means the contrast is secure.</p>
+{% endcall %}
+{% endcall %}
+
+{% call m.page("Letters often confused", P, id="pairs-2") %}
+<div class="pairrow"><div>{{ fig("pair-kha-ghayn", cls="narrow") }}</div><div>{{ m.drill(["خَا غَا", "أَخْ أَغْ"], "Drill", sm=True) }}</div></div>
+<div class="pairrow"><div>{{ fig("pair-sad-sin") }}</div><div>{{ m.drill(["صَا سَا", "أَصْ أَسْ"], "Drill", sm=True) }}</div></div>
+<div class="pairrow"><div>{{ fig("pair-ta-taa") }}</div><div>{{ m.drill(["طَا تَا", "أَطْ أَتْ"], "Drill", sm=True) }}</div></div>
+{% endcall %}
+
+{% call m.page("Letters often confused", P, id="pairs-3") %}
+<div class="pairrow"><div>{{ fig("pair-dad-zha") }}</div><div>{{ m.drill(["ضَا ظَا", "أَضْ أَظْ"], "Drill", sm=True) }}</div></div>
+<div class="pairrow"><div>{{ fig("pair-dhal-zay") }}</div><div>{{ m.drill(["ذَا زَا", "أَذْ أَزْ"], "Drill", sm=True) }}</div></div>
+<div class="pairrow"><div>{{ fig("pair-tha-sin") }}</div><div>{{ m.drill(["ثَا سَا", "أَثْ أَسْ"], "Drill", sm=True) }}</div></div>
+{% endcall %}
+
+{# ------------------------------------------------------------ 2.7 #}
+{% call m.page("Review II", P, id="review-2") %}
+<div class="kicker">Review · Part II</div>
+<h2>Review II: Points of articulation</h2>
+<div class="cols-2 mt4">
+<div>
+{% call m.ex("R2.1", 1, "Which region?") %}
+<p class="small">Write the region (jawf, ḥalq, lisān, shafatān, khayshūm) and the point number.</p>
+<table class="tbl-compact">
+<tr><td style="width:14mm" class="letters">ع</td><td>{{ m.ans("ḥalq · 3 (middle throat)") }}</td><td style="width:14mm" class="letters">ق</td><td>{{ m.ans("lisān · 5") }}</td></tr>
+<tr><td class="letters">ض</td><td>{{ m.ans("lisān · 8 (side of tongue)") }}</td><td class="letters">ف</td><td>{{ m.ans("shafatān · 15") }}</td></tr>
+<tr><td class="letters">ث</td><td>{{ m.ans("lisān · 14") }}</td><td class="letters">ه</td><td>{{ m.ans("ḥalq · 2 (deepest)") }}</td></tr>
+<tr><td class="letters">ش</td><td>{{ m.ans("lisān · 7") }}</td><td class="letters">م</td><td>{{ m.ans("shafatān · 16 (+ ghunnah: khayshūm)") }}</td></tr>
+</table>
+{% endcall %}
+{% call m.ex("R2.2", 2, "Explain the difference") %}
+<p class="small"><b class="ln">1</b> <span class="ar">ح</span> and <span class="ar">ه</span> both come from the throat. What separates them?</p>
+{{ m.ans("Place: ḥāʾ from the middle throat, hāʾ from the deepest throat. Ḥāʾ has strong friction; hāʾ is a soft breath.", 2) }}
+<p class="small mt2"><b class="ln">2</b> Why can the madd letters be lengthened but a qāf cannot?</p>
+{{ m.ans("Madd letters have no contact point — the jawf is an open space; their sound lasts as long as the breath. Qāf is a closure that ends on release.", 2) }}
+{% endcall %}
+</div>
+<div>
+{% call m.ex("R2.3", 4, "Find the letters") %}
+<p class="small">In this verse, find every letter from the <b>throat</b> and every letter from the <b>lips</b>.</p>
+{{ qv("114:4", size="md") }}
+{{ m.ans('Throat: <span class="ar">خ</span> in <span class="ar">ٱلْخَنَّاسِ</span> (the hamzat al-waṣl is silent in continuous reading). Lips: <span class="ar">م</span> in <span class="ar">مِن</span> and both <span class="ar">و</span> of <span class="ar">ٱلْوَسْوَاسِ</span>.', 2) }}
+{% endcall %}
+{% call m.ex("R2.4", 5, "Recite and record") %}
+<p class="small">Recite al-Nās (114) slowly. Mark yourself 0–2 on each point, then ask your teacher.</p>
+<table class="tbl-compact tracker">
+<tr><th>Point</th><th>Self</th><th>Teacher</th></tr>
+<tr><td>Sīn clear and light in <span class="ar">ٱلنَّاسِ</span></td><td></td><td></td></tr>
+<tr><td>Khāʾ heavy in <span class="ar">ٱلْخَنَّاسِ</span></td><td></td><td></td></tr>
+<tr><td>Ṣād heavy in <span class="ar">صُدُورِ</span></td><td></td><td></td></tr>
+<tr><td>Ghunnah of the doubled nūn</td><td></td><td></td></tr>
+</table>
+{% endcall %}
+</div>
+</div>
+{% endcall %}

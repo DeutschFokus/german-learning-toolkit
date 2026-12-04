@@ -1,0 +1,277 @@
+{% import "macros.j2" as m %}
+{% set P = "Part I · Foundations" %}
+{{ m.opener("I", "Foundations", "أُسُسُ التِّلَاوَةِ",
+   "What tajwīd is, why it matters, and the basic tools of reading: vowels, sukūn, shaddah, tanwīn, long vowels, the signs of the Muṣḥaf, and how to begin a recitation.",
+   [("1.1","What is tajwīd?"),("1.2","Short vowels, sukūn and shaddah"),("1.3","Tanwīn and the long vowels"),("1.4","Reading the signs of the Muṣḥaf"),("1.5","Beginning a recitation"),("1.6","Review I")], "part-1") }}
+
+{# ------------------------------------------------------------ 1.1 #}
+{% call m.page("What is tajwīd?", P, id="what-is-tajwid") %}
+{{ m.lesson("Lesson 1.1", "What is tajwīd?", "التَّجْوِيدُ", "al-tajwīd", "doing something excellently",
+   "define tajwīd, explain the difference between a clear and a hidden error, and describe how this course is studied.", "Foundation") }}
+<div class="cols-21">
+<div>
+<p class="lead">Tajwīd is the knowledge and practice of reciting the Qur'an the way it was taught: every letter from its correct place, with its correct qualities, and every rule of joining, lengthening and stopping observed.</p>
+<div class="h4">The word</div>
+<p>Linguistically, <i>tajwīd</i> comes from the root <span class="ar">ج و د</span>, “to be good”. To do <i>tajwīd</i> of something is to make it good, precise and complete.</p>
+<div class="h4">The technical definition</div>
+<p>Scholars of recitation define it as <b>giving every letter its right and its due</b>:</p>
+<table class="tbl-compact">
+<tr><th style="width:36%">Term</th><th>Meaning</th><th style="width:32%">Studied in</th></tr>
+<tr><td><span class="ar">حَقُّ الحَرْفِ</span><br><i>ḥaqq al-ḥarf</i> — the letter's right</td><td>What belongs to the letter always: its point of articulation and its permanent qualities.</td><td>Part II (makhārij) and Part III (ṣifāt)</td></tr>
+<tr><td><span class="ar">مُسْتَحَقُّهُ</span><br><i>mustaḥaqquhu</i> — its due</td><td>What the letter receives from its context: merging, hiding, heaviness, lengthening, stopping.</td><td>Parts IV–VII</td></tr>
+</table>
+<div class="h4">Why it matters</div>
+<p>The Qur'an was transmitted orally, teacher to student, with its sounds intact. Tajwīd preserves that transmission and protects the meaning: a single changed vowel can change what a verse says. Ibn al-Jazarī (d. 833 AH) wrote in his <i>Muqaddimah</i>:</p>
+<div class="ar-lg center" style="font-size:16pt">وَالأَخْذُ بِالتَّجْوِيدِ حَتْمٌ لَازِمُ</div>
+<p class="small center muted">“Taking up tajwīd is a firm obligation.” — <i>al-Muqaddimah al-Jazariyyah</i></p>
+</div>
+<div>
+{% call m.box("rule", "Two kinds of error") %}
+<p><b>Laḥn jalī</b> <span class="ar">لَحْنٌ جَلِيٌّ</span> — a <i>clear</i> error: changing a letter, a vowel, adding or dropping a letter. It may change the meaning and must be avoided by every reciter.</p>
+<p><b>Laḥn khafī</b> <span class="ar">لَحْنٌ خَفِيٌّ</span> — a <i>hidden</i> error: missing a rule of perfection, such as a short ghunnah or a light rāʾ that should be heavy. It spoils the recitation; trained listeners hear it.</p>
+{% endcall %}
+{% call m.box("convention", "Scope of the obligation") %}
+<p class="small">Scholars distinguish <i>learning the theory</i> (a communal duty) from <i>reciting correctly</i>. Avoiding clear errors is required of every Muslim who recites; the finer points are the goal of every serious student. Ask your teacher how this applies to you.</p>
+{% endcall %}
+<div class="h4">Three paces of recitation</div>
+<table class="tbl-compact">
+<tr><td><b>Taḥqīq</b></td><td>slow and deliberate — for learning</td></tr>
+<tr><td><b>Tadwīr</b></td><td>moderate — everyday recitation</td></tr>
+<tr><td><b>Ḥadr</b></td><td>swift — for revision and fluency</td></tr>
+</table>
+<p class="small">All three keep every rule. Only the speed changes — and with it the absolute length of a “count”.</p>
+</div>
+</div>
+{% endcall %}
+
+{% call m.page("What is tajwīd?", P) %}
+<div class="cols-2">
+<div>
+<div class="h3 mt0">What is a “count”?</div>
+<p>Lengths in tajwīd are measured in <b>counts</b> (<span class="ar">حَرَكَة</span> <i>ḥarakah</i>). One count is the time of one short vowel at your current pace. A long vowel is two counts; some madd are four, five or six.</p>
+<table class="tbl-compact counts">
+<tr><td>Short vowel</td><td>{{ dots(1, 6) }}</td><td>1</td></tr>
+<tr><td>Long vowel (madd ṭabīʿī)</td><td>{{ dots(2, 6) }}</td><td>2</td></tr>
+<tr><td>Madd with hamzah</td><td>{{ dots(4, 6) }}</td><td>4 or 5</td></tr>
+<tr><td>Madd before a stop</td><td>{{ dots(2, 6) }}</td><td>2, 4 or 6</td></tr>
+<tr><td>Madd lāzim</td><td>{{ dots(6, 6) }}</td><td>6</td></tr>
+</table>
+<p class="small muted">Each dot is one short vowel at your chosen pace. Full rules in Part VI.</p>
+{% call m.box("tip", "Keep counts proportional") %}
+<p class="small">Tap a finger for each count while practising. What matters is that a 4-count madd is clearly twice a 2-count madd — not the number of seconds.</p>
+{% endcall %}
+</div>
+<div>
+<div class="h3 mt0">How to study with this book</div>
+<ol class="cond">
+<li><b>Listen</b> to your teacher or a trusted reciter reading the example.</li>
+<li><b>Read the explanation</b> and look at the diagram.</li>
+<li><b>Repeat</b> the example aloud, slowly (taḥqīq).</li>
+<li><b>Record yourself</b> and compare with the model.</li>
+<li><b>Recite to your teacher</b> and write down the corrections.</li>
+<li><b>Practise daily</b> — short and often beats long and rare.</li>
+</ol>
+<div class="h4">How each lesson works</div>
+<div class="card-grid" style="grid-template-columns:1fr 1fr">
+<div class="card"><div class="h4">Explanation</div><p class="small mb0">What the rule is, when it applies, why, and how the sound is made.</p></div>
+<div class="card"><div class="h4">See it</div><p class="small mb0">Real verses with the rule marked <i>under</i> the words.</p></div>
+<div class="card"><div class="h4">Mistakes</div><p class="small mb0">What usually goes wrong, and how to fix it.</p></div>
+<div class="card"><div class="h4">Practice</div><p class="small mb0">Five levels, from recognising to mastering.</p></div>
+</div>
+<div class="h4 mt4">The five practice levels</div>
+<table class="tbl-compact">
+<tr><td><span class="lvl-badge l1">Level 1</span></td><td>Recognition — spot the rule</td></tr>
+<tr><td><span class="lvl-badge l2">Level 2</span></td><td>Understanding — explain why</td></tr>
+<tr><td><span class="lvl-badge l3">Level 3</span></td><td>Guided application — read with support</td></tr>
+<tr><td><span class="lvl-badge l4">Level 4</span></td><td>Independent application — analyse unseen verses</td></tr>
+<tr><td><span class="lvl-badge l5">Level 5</span></td><td>Mastery — recite whole passages to a teacher</td></tr>
+</table>
+</div>
+</div>
+{{ m.takeaway("Tajwīd gives each letter its right (where and how it is made) and its due (what its context requires). The first aim is to avoid clear errors; the lifelong aim is excellence.") }}
+{% endcall %}
+
+{# ------------------------------------------------------------ 1.2 #}
+{% call m.page("Short vowels, sukūn and shaddah", P, id="vowels-timing") %}
+{{ m.lesson("Lesson 1.2", "Short vowels, sukūn and shaddah", "الحَرَكَاتُ وَالسُّكُونُ وَالشَّدَّةُ", "al-ḥarakāt wa-l-sukūn wa-l-shaddah", "vowels, stillness, doubling",
+   "pronounce the three short vowels with correct length and shape, hold a sākin letter without adding a vowel, and give a doubled letter its full weight.", "Foundation") }}
+<table>
+<tr><th style="width:18%">Sign</th><th style="width:22%">Name</th><th>How it sounds</th><th style="width:30%">Watch out for</th></tr>
+<tr><td class="ar" style="font-size:19pt;line-height:1.3">بَ</td><td><b>Fatḥah</b> <span class="ar">فَتْحَة</span><br>“opening”</td><td>Short <i>a</i>, mouth open. One count.</td><td>Stretching it; turning it into “e” after light letters.</td></tr>
+<tr><td class="ar" style="font-size:19pt;line-height:1.3">بُ</td><td><b>Ḍammah</b> <span class="ar">ضَمَّة</span><br>“joining”</td><td>Short <i>u</i>, lips rounded forward. One count.</td><td>Lazy lips that make it “o”.</td></tr>
+<tr><td class="ar" style="font-size:19pt;line-height:1.3">بِ</td><td><b>Kasrah</b> <span class="ar">كَسْرَة</span><br>“breaking”</td><td>Short <i>i</i>, jaw lowered slightly. One count.</td><td>Turning it into “e”; stretching it into “ī”.</td></tr>
+<tr><td class="ar" style="font-size:19pt;line-height:1.3">بْ</td><td><b>Sukūn</b> <span class="ar">سُكُون</span><br>“stillness”</td><td>The letter is said with no vowel at all.</td><td>Adding a tiny vowel after it.</td></tr>
+<tr><td class="ar" style="font-size:19pt;line-height:1.3">بّ</td><td><b>Shaddah</b> <span class="ar">شَدَّة</span><br>“stress”</td><td>The letter is doubled: first sākin, then voweled.</td><td>Saying it once, lightly.</td></tr>
+</table>
+<div class="cols-2">
+<div>
+<div class="h3 mt0">See it in the Qur'an</div>
+{{ qv("1:5/w1-2", "1:note=Shaddah; 2:note=Sukūn", size="md", inst="a doubled yāʾ; a sākin ʿayn") }}
+{{ qv("112:3", "2:note=Sukūn", size="md") }}
+{% call m.box("mistake", "Common mistakes") %}
+<ul class="dash small">
+<li><b>Vowel drift:</b> all three short vowels must stay distinct. A fatḥah after a light letter must not become “e”.</li>
+<li><b>Ghost vowel after sukūn:</b> <i>naʿabudu</i> for <span class="ar">نَعْبُدُ</span>.</li>
+<li><b>Lost shaddah:</b> <i>iyāka</i> for <span class="ar">إِيَّاكَ</span>.</li>
+</ul>
+{% endcall %}
+</div>
+<div>
+<div class="h3 mt0">How a shaddah works</div>
+<p>A doubled letter is two letters written once: the first has sukūn, the second carries the vowel. Hold the first until you feel the contact, then release with the vowel.</p>
+{{ m.drill(["رَبْ + بِ = رَبِّ", "إِيْ + يَا = إِيَّا"], "Constructed drill", "how a shaddah divides", sm=True) }}
+{% call m.box("tip", "Correction strategy") %}
+<p class="small">Say the word in slow motion, stopping on the sākin half of the shaddah for a moment. Then join the two halves smoothly at normal pace. For a ghost vowel, whisper the sākin letter and close it cleanly before the next one.</p>
+{% endcall %}
+</div>
+</div>
+{% endcall %}
+
+{# ------------------------------------------------------------ 1.3 #}
+{% call m.page("Tanwīn and the long vowels", P, id="tanwin-long") %}
+{{ m.lesson("Lesson 1.3", "Tanwīn and the long vowels", "التَّنْوِينُ وَحُرُوفُ المَدِّ", "al-tanwīn wa-ḥurūf al-madd", "nunation and the letters of lengthening",
+   "recognise tanwīn as a hidden nūn sākinah, and lengthen the three madd letters for exactly two counts.", "Foundation") }}
+<div class="cols-2">
+<div>
+<div class="h3 mt0">Tanwīn</div>
+<p>Tanwīn is a doubled vowel sign at the end of a noun: <span class="ar">بً بٍ بٌ</span>. It is pronounced as the vowel plus a <b>nūn sākinah</b> that is not written: <span class="ar">كِتَابٌ</span> = <i>kitābun</i>.</p>
+<p>Because tanwīn <i>is</i> a nūn sākinah, it follows all the nūn rules of Part IV.</p>
+{% call m.box("rule", "At a stop") %}
+<p class="small">When you stop on tanwīn: ḍammatān and kasratān become a plain sukūn (<span class="ar">أَحَدٌ</span> → <i>aḥad</i>); fatḥatān becomes a two-count alif (<span class="ar">أَفْوَاجًا</span> → <i>afwājā</i>). Details in Part VII.</p>
+{% endcall %}
+{{ qv("110:2", "7:madd_iwad=ʿIwaḍ at stop", size="md", inst="tanwīn on the last word") }}
+</div>
+<div>
+<div class="h3 mt0">The three madd letters</div>
+<p>A letter of lengthening (<i>ḥarf madd</i>) is a sākin alif, wāw or yāʾ after the matching vowel. It lengthens the vowel to <b>two counts</b>.</p>
+<table class="tbl-compact">
+<tr><th>Letter</th><th>Condition</th><th>Sound</th></tr>
+<tr><td class="ar">ـَا</td><td>alif after fatḥah</td><td><i>ā</i></td></tr>
+<tr><td class="ar">ـُو</td><td>sākin wāw after ḍammah</td><td><i>ū</i></td></tr>
+<tr><td class="ar">ـِي</td><td>sākin yāʾ after kasrah</td><td><i>ī</i></td></tr>
+</table>
+<p class="small">The Muṣḥaf also writes some long vowels with small signs: a <b>small alif</b> above the letter (as in <span class="ar">ٱلرَّحْمَٰنِ</span>), and a <b>small wāw or yāʾ</b> after the pronoun <i>hu / hi</i> (as in <span class="ar">لَّهُۥ</span>). They are lengthened just like full letters.</p>
+{{ qv("114:1", "4:madd_arid=ʿĀriḍ at stop", size="md") }}
+{% call m.box("mistake", "Common mistakes") %}
+<ul class="dash small">
+<li>Shortening a long vowel to one count: <i>qul aʿudhu</i> for <span class="ar">أَعُوذُ</span>.</li>
+<li>Stretching a short vowel into a long one.</li>
+<li>Lengthening the <b>līn</b> sounds <i>ay</i>, <i>aw</i> in continuous reading (<span class="ar">يَوْمِ</span>) — they are not madd letters, because the vowel before them is a fatḥah.</li>
+</ul>
+{% endcall %}
+</div>
+</div>
+{{ m.takeaway("Tanwīn is a vowel plus a hidden nūn sākinah. Madd letters — ā, ū, ī — are two counts unless a later rule makes them longer.") }}
+{% endcall %}
+
+{# ------------------------------------------------------------ 1.4 #}
+{% call m.page("Reading the signs of the Muṣḥaf", P, id="mushaf-signs") %}
+{{ m.lesson("Lesson 1.4", "Reading the signs of the Muṣḥaf", "عَلَامَاتُ الضَّبْطِ", "ʿalāmāt al-ḍabṭ", "signs of precise reading",
+   "read the small signs of the Madinah-style Muṣḥaf: silent letters, hidden and merged nūn, small letters and the special marks of a few words.", "Foundation") }}
+<p class="lead">The Muṣḥaf printed in the Madinah style encodes many tajwīd decisions in its signs. Learn to read them and the page itself will remind you of the rules.</p>
+<table class="signs">
+<tr><th style="width:27%">Sign</th><th>Meaning</th><th style="width:26%">Example</th></tr>
+<tr><td><b>Small round zero above a letter</b></td><td>This letter is <b>never</b> pronounced.</td><td class="ar">{{ qinline("103:3/w3") }} {{ qref("103:3/w3") }}</td></tr>
+<tr><td><b>Small oval zero above a letter</b></td><td>Silent in continuous reading, <b>pronounced when you stop</b> on the word.</td><td class="ar">{{ qinline("2:258/w21") }} {{ qref("2:258/w21") }}</td></tr>
+<tr><td><b>Letter with no vowel and no sukūn</b></td><td>The letter is <b>hidden</b> (ikhfāʾ) or <b>merged</b> into the next letter. A shaddah on the next letter means full merging.</td><td class="ar">{{ qinline("113:2/w1-2") }} {{ qref("113:2/w1-2") }}</td></tr>
+<tr><td><b>Small mīm</b></td><td>Nūn or tanwīn becomes a hidden mīm before bāʾ (<b>iqlāb</b>).</td><td class="ar">{{ qinline("98:4/w7-8") }} {{ qref("98:4/w7-8") }}</td></tr>
+<tr><td><b>Wavy line (maddah)</b></td><td>A madd <b>longer than two counts</b> (Part VI).</td><td class="ar">{{ qinline("1:7/w9") }} {{ qref("1:7/w9") }}</td></tr>
+<tr><td><b>Small wāw / small yāʾ</b></td><td>A long vowel written small, usually after the pronoun <i>hu / hi</i> (ṣilah).</td><td class="ar">{{ qinline("112:4/w3") }} {{ qref("112:4/w3") }}</td></tr>
+<tr><td><b>Small sīn above ṣād</b></td><td>Read with sīn in this word (Ḥafṣ).</td><td class="ar">{{ qinline("2:245/w14") }} {{ qref("2:245/w14") }}</td></tr>
+<tr><td><b>Small sīn below ṣād</b></td><td>Ṣād and sīn are both related from Ḥafṣ here; ṣād is the more widely read <span class="badge tch">teacher</span>.</td><td class="ar">{{ qinline("52:37/w7") }} {{ qref("52:37/w7") }}</td></tr>
+</table>
+<div class="cols-2">
+{% call m.box("convention", "Tanwīn shapes in print") %}
+<p class="small mb0">Printed Madinah-style copies stack tanwīn (<i>one sign above the other</i>) when it is pronounced clearly, and stagger it when it is hidden or merged. The digital text used in this book does not draw the two shapes differently, so this book shows the rule with the underline marking instead.</p>
+{% endcall %}
+{% call m.box("flag", "Stop and pause signs") %}
+<p class="small">The small letters printed above the line between words guide stopping and continuing. They are taught in Lesson 7.3, page <span class="pn" data-target="waqf-signs"></span>.</p>
+{% endcall %}
+</div>
+{{ m.takeaway("The signs of the Muṣḥaf are a built-in tajwīd guide: a bare letter is hidden or merged, a small zero is silent, a small mīm is iqlāb, a maddah means a long madd.") }}
+{% endcall %}
+
+{# ------------------------------------------------------------ 1.5 #}
+{% call m.page("Beginning a recitation", P, id="opening") %}
+{{ m.lesson("Lesson 1.5", "Beginning a recitation", "الاِسْتِعَاذَةُ وَالبَسْمَلَةُ", "al-istiʿādhah wa-l-basmalah", "seeking refuge and the basmalah",
+   "begin a recitation with the taʿawwudh and basmalah, and choose a permitted way of joining or separating them at the start of, or between, sūrahs.", "Foundation") }}
+<div class="cols-2">
+<div>
+<p>Allah commands: <i>“When you recite the Qur'an, seek refuge in Allah from Satan, the outcast”</i> (al-Naḥl 16:98, meaning). The common wording, which is not itself a verse, is:</p>
+<div class="ar-lg center" style="font-size:19pt">أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ</div>
+<p class="drill-cap center"><b>Formula</b> · not a Qur'anic verse · typeset in the book's Arabic text face</p>
+<p>The <b>basmalah</b> — {{ qinline("1:1") }} — is recited at the start of every sūrah except al-Tawbah (Sūrah 9). In the middle of a sūrah it is optional.</p>
+{% call m.box("rule", "Four ways at the start of a sūrah") %}
+<table class="tbl-compact">
+<tr><td>1</td><td>Stop after each: taʿawwudh · basmalah · first verse</td><td><span class="badge opt">permitted</span></td></tr>
+<tr><td>2</td><td>Join all three in one breath</td><td><span class="badge opt">permitted</span></td></tr>
+<tr><td>3</td><td>Stop after taʿawwudh; join basmalah to the verse</td><td><span class="badge opt">permitted</span></td></tr>
+<tr><td>4</td><td>Join taʿawwudh to basmalah; stop; then the verse</td><td><span class="badge opt">permitted</span></td></tr>
+</table>
+{% endcall %}
+</div>
+<div>
+{% call m.box("rule", "Between two sūrahs") %}
+<p class="small">Ending one sūrah and starting the next with the basmalah:</p>
+<table class="tbl-compact">
+<tr><td>1</td><td>Stop at the end · stop after basmalah · begin</td><td><span class="badge opt">permitted</span></td></tr>
+<tr><td>2</td><td>Join end · basmalah · next verse</td><td><span class="badge opt">permitted</span></td></tr>
+<tr><td>3</td><td>Stop at the end · join basmalah to the next verse</td><td><span class="badge opt">permitted</span></td></tr>
+<tr style="background:var(--t-mistake)"><td>✕</td><td>Join the end of the sūrah to the basmalah, then stop</td><td><b>not permitted</b></td></tr>
+</table>
+<p class="small mb0">The fourth way is avoided because it makes the basmalah sound like the end of the previous sūrah.</p>
+{% endcall %}
+{% call m.box("exception", "Al-Anfāl → al-Tawbah") %}
+<p class="small">Al-Tawbah has no basmalah. Passing from the end of al-Anfāl into al-Tawbah, Ḥafṣ via al-Shāṭibiyyah permits three ways: <b>stop</b> (with breath), <b>sakt</b> (a brief pause without breath), or <b>join</b> directly.</p>
+{% endcall %}
+{% call m.box("convention", "This book's default") %}
+<p class="small">For learners, the book recommends way 1 (stop after each) at the start of a sūrah. It is the clearest and easiest to keep correct.</p>
+{% endcall %}
+{% call m.box("teacher", "Starting mid-sūrah") %}
+<p class="small">Scholars advise thinking about meaning when starting mid-sūrah: for example, not joining the basmalah directly to a verse that mentions Satan. Your teacher will guide you.</p>
+{% endcall %}
+</div>
+</div>
+{% endcall %}
+
+{# ------------------------------------------------------------ 1.6 #}
+{% call m.page("Review I", P, id="review-1") %}
+<div class="kicker">Review · Part I</div>
+<h2>Review I: Foundations</h2>
+<p class="lead mt2">Check that the basics are secure before moving to the places of articulation.</p>
+<div class="cols-2">
+<div>
+{% call m.ex("R1.1", 1, "Match the term") %}
+<table class="tbl-compact">
+<tr><td style="width:6mm">1</td><td style="width:30mm">Laḥn jalī</td><td>{{ m.ans("a clear error that can change meaning (a letter or vowel changed)") }}</td></tr>
+<tr><td>2</td><td>Laḥn khafī</td><td>{{ m.ans("a hidden error against the rules of perfection (e.g., short ghunnah)") }}</td></tr>
+<tr><td>3</td><td>Ḥaqq al-ḥarf</td><td>{{ m.ans("the letter's makhraj and permanent qualities") }}</td></tr>
+<tr><td>4</td><td>Mustaḥaqq al-ḥarf</td><td>{{ m.ans("qualities from context: merging, heaviness, length…") }}</td></tr>
+</table>
+{% endcall %}
+{% call m.ex("R1.2", 2, "Explain") %}
+<p class="small"><b class="ln">1</b> Why is the ending of <span class="ar">أَعُوذُ</span> lengthened, but the wāw of <span class="ar">يَوْمِ</span> is not?</p>
+{{ m.ans("In أَعُوذُ the wāw is sākin after a ḍammah — a madd letter. In يَوْمِ the wāw is sākin after a fatḥah — a līn letter, not lengthened in continuous reading.", 2) }}
+<p class="small mt2"><b class="ln">2</b> What does a small round zero above a letter tell you?</p>
+{{ m.ans("The letter is never pronounced.") }}
+<p class="small mt2"><b class="ln">3</b> Which way of joining is <i>not</i> permitted between two sūrahs?</p>
+{{ m.ans("Joining the end of the sūrah to the basmalah and then stopping.") }}
+{% endcall %}
+</div>
+<div>
+{% call m.ex("R1.3", 3, "Read and count") %}
+<p class="small">Recite slowly. Write how many counts each underlined madd receives in continuous reading.</p>
+<div class="ex-items one">
+{% call m.it("1", "ā in ٱلنَّاسِ = 2 (ṭabīʿī) in continuous reading") %}{{ qv("114:2", "2:madd_tabii=?", size="sm", cls="mini") }}{% endcall %}
+{% call m.it("2", "the ū of أَعُوذُ = 2") %}{{ qv("113:1/w1-3", "2:madd_tabii=?", size="sm", cls="mini") }}{% endcall %}
+{% call m.it("3", "the small wāw of لَّهُۥ = 2 (ṣilah ṣughrā)") %}{{ qv("112:4/w2-4", "3:madd_silah_sughra=?", size="sm", cls="mini") }}{% endcall %}
+</div>
+{% endcall %}
+{% call m.ex("R1.4", 5, "Recite to your teacher") %}
+<p class="small">Recite al-Ikhlāṣ with taʿawwudh and basmalah using way 1. Ask your teacher to check: vowel length, sukūn without ghost vowels, the shaddah in <span class="ar">ٱلصَّمَدُ</span>.</p>
+<div class="score-line">Teacher's comment <span class="l"></span></div>
+<div class="score-line">Date <span class="l" style="max-width:30mm"></span> Signature <span class="l"></span></div>
+{% endcall %}
+</div>
+</div>
+{% endcall %}

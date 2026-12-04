@@ -293,3 +293,22 @@ p:has(.ar), li:has(.ar), td:has(> .ar) { line-height: 1.72; }
 .tiles span { font-family: var(--f-ar); font-size: 17pt; line-height: 1.5; text-align: center; border: .5pt solid var(--line); background: var(--white); border-radius: .8mm; }
 .tiles span.hv, .tile-key { background: #EFE3D6; border-color: var(--c-heavy); border-bottom-width: 1.6pt; }
 .tile-key { display: inline-block; width: 3.4mm; height: 3.4mm; border: .5pt solid var(--c-heavy); border-bottom-width: 1.6pt; vertical-align: -.4mm; border-radius: .5mm; }
+
+table.signs td { padding: 1.2mm 1.6mm; vertical-align: middle; }
+table.signs td.ar .qinline { font-size: 17pt; }
+.counts td { vertical-align: middle; }
+
+.cols-4 { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 4mm; }
+.cols-4 > * { min-width: 0; }
+.pairrow { display: grid; grid-template-columns: 128mm 1fr; gap: 6mm; align-items: center; border-top: .5pt solid var(--line); padding-top: 2mm; margin-bottom: 1mm; }
+.pairrow .drill { flex-direction: column; gap: 1mm; align-items: flex-end; }
+td.letters, .letters { white-space: nowrap; }
+.pairrow { grid-template-columns: 110mm 1fr; padding-top: 1.4mm; }
+.pairrow figure.narrow { width: 82mm; }
+.sifa { border-top: 1pt solid var(--petrol); padding-top: 2mm; margin: 3mm 0 1mm; break-inside: avoid; }
+.sifa .sh { font-size: 10.4pt; color: var(--petrol); margin-bottom: 1.6mm; display: flex; align-items: baseline; gap: 2mm; flex-wrap: wrap; }
+.sifa .sh .n { font: 700 7pt/1 var(--f-sans); color: #fff; background: var(--gold); border-radius: 50%; width: 4.6mm; height: 4.6mm; display: inline-flex; align-items: center; justify-content: center; }
+.sifa .sh .vs { font: 600 6.6pt/1 var(--f-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.sifa .letters { color: var(--emerald); }
+.sifat-table td { padding: .75mm 1.6mm; font-size: 8.2pt; }
+.sifat-table td.letters { font-size: 14pt; line-height: 1.2; text-align: center; width: 12mm; }
