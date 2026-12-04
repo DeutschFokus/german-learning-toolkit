@@ -1,0 +1,297 @@
+{% import "macros.j2" as m %}
+{% set P = "Part VI · Madd" %}
+{{ m.opener("VI", "Lengthening", "المَدُّ",
+   "Every long vowel has a length. Most are two counts; a hamzah or a sukūn after them stretches them to four, five or six. Learn the causes, then keep your counts even.",
+   [("6.1","Madd and counting"),("6.2","Madd before and after hamzah"),("6.3","Madd before sukūn"),("6.4","ʿIwaḍ and ṣilah"),("6.5","The opening letters"),("6.6","All the madds at a glance"),("6.7","Review VI")], "part-6") }}
+
+{# ------------------------------------------------------------ 6.1 #}
+{% call m.page("Madd and counting", P, id="madd-intro") %}
+{{ m.lesson("Lesson 6.1", "Madd and counting", "المَدُّ الطَّبِيعِيُّ", "al-madd al-ṭabīʿī", "the natural madd",
+   "recognise the three madd letters, hold a natural madd for two counts, and keep counts even at any speed.", "Core") }}
+<div class="cols-2">
+<div>
+<p class="lead"><b>Madd</b> means lengthening the sound of a madd letter. There are three madd letters, each after its matching vowel:</p>
+<table class="tbl-compact">
+<tr><th>Letter</th><th>after</th><th>sound</th></tr>
+<tr><td class="letters">ا</td><td>fatḥah</td><td>ā</td></tr>
+<tr><td class="letters">و</td><td>ḍammah</td><td>ū</td></tr>
+<tr><td class="letters">ي</td><td>kasrah</td><td>ī</td></tr>
+</table>
+<p class="small">The Muṣḥaf also uses <b>small</b> madd letters: a small alif above a letter (<span class="ar">ـٰ</span>), and a small wāw or yāʾ after a pronoun hāʾ (Lesson 6.4). They are lengthened exactly like full letters.</p>
+</div>
+<div>
+<p>A madd letter with no special cause after it is the <b>natural madd</b> (<i>madd ṭabīʿī</i>): always <b>two counts</b>. Without it the word itself would be wrong.</p>
+{{ qv("1:4/w1", "1:madd_tabii=Madd 2", size="md") }}
+{% call m.box("info", "What is a count?") %}
+<p class="small mb0">A count (<i>ḥarakah</i>) is not a second. It is the time of one short vowel at the speed you are reading. Read faster and every count shrinks equally — a two-count madd is still exactly twice a short vowel.</p>
+{% endcall %}
+</div>
+</div>
+{{ fig("madd-timeline", "<b>Counting.</b> One count is the length of one short vowel at your present pace.", width="150mm") }}
+<div class="cols-2">
+<div>
+{% call m.box("mistake", "Common mistakes") %}
+<ul class="dash small">
+<li>Shortening a natural madd to one count: <i>maliki</i> for <i>māliki</i> changes the word.</li>
+<li>Stretching it to three or four counts “for beauty”.</li>
+<li>Uneven counts: the same madd longer in one verse than the next.</li>
+</ul>
+{% endcall %}
+</div>
+<div>
+{% call m.box("tip", "Correction strategy") %}
+<p class="small mb0">Tap a finger for each short vowel while reading slowly: <i>ba</i> — one tap; <i>bā</i> — two taps. Then speed up and keep the taps even. Later, drop the taps and keep the feel. Many teachers fold the fingers instead; use whatever your teacher uses.</p>
+{% endcall %}
+</div>
+</div>
+{{ m.takeaway("Three madd letters, each after its own vowel. With no cause after it, a madd is natural: always two counts.") }}
+{% endcall %}
+
+{# ------------------------------------------------------------ 6.2 #}
+{% call m.page("Madd and hamzah", P, id="madd-hamz") %}
+{{ m.lesson("Lesson 6.2", "Madd before and after hamzah", "المَدُّ بِسَبَبِ الهَمْزِ", "al-madd bi-sabab al-hamz", "madd caused by hamzah",
+   "lengthen a madd before a hamzah to four or five counts, and keep a madd after a hamzah at two.", "Core") }}
+<div class="cols-2">
+<div>
+<p class="lead">A hamzah <b>after</b> a madd letter lengthens it. Where the hamzah is decides the name; for Ḥafṣ by the way of al-Shāṭibiyyah both take <b>4 or 5 counts</b>.</p>
+<table class="tbl-compact">
+<tr><th>Madd</th><th>Hamzah</th><th>Counts</th></tr>
+<tr><td><b>Muttaṣil</b><br><span class="small muted">connected · obligatory</span></td><td>in the same word</td><td>4 or 5<br><span class="small muted">6 when you stop on the hamzah</span></td></tr>
+<tr><td><b>Munfaṣil</b><br><span class="small muted">separated · permitted</span></td><td>begins the next word</td><td>4 or 5</td></tr>
+<tr><td><b>Badal</b></td><td>comes <i>before</i> the madd</td><td>2</td></tr>
+</table>
+{% call m.box("convention", "Book convention: 4 counts") %}
+<p class="small mb0">This book drills muttaṣil and munfaṣil at <b>four</b>. Five is equally correct. What matters is that you choose one and keep it in the same recitation — and that muttaṣil is never shorter than munfaṣil.</p>
+{% endcall %}
+</div>
+<div>
+<div class="h4 mt0">See it in the Qur'an</div>
+<div class="legend">{{ chip("madd_muttasil", "Madd") }}</div>
+{{ qv("78:14/w4", "4:madd_muttasil=Muttaṣil", size="sm", inst="same word") }}
+{{ qv("80:33/w1-2", "2:madd_muttasil=Muttaṣil", size="sm") }}
+{{ qv("111:1/w2-3", "2:madd_munfasil=Munfaṣil", size="sm", inst="next word") }}
+{{ qv("108:1/w1-2", "1:madd_munfasil=Munfaṣil", size="sm") }}
+{{ qv("103:3/w2-3", "3:madd_badal", size="sm", inst="hamzah first") }}
+{{ qv("78:22/w1-2", "2:madd_badal", size="sm") }}
+</div>
+</div>
+{% endcall %}
+
+{% call m.page("Madd and hamzah", P) %}
+<div class="cols-2">
+<div>
+{% call m.box("info", "Why muttaṣil is called obligatory") %}
+<p class="small mb0">All readers lengthen muttaṣil beyond two counts; for munfaṣil some readings (not Ḥafṣ by the way of al-Shāṭibiyyah) keep two. That is the meaning of the names <i>wājib</i> (obligatory) and <i>jāʾiz</i> (permitted) — they describe the readings, not a choice you may skip.</p>
+{% endcall %}
+{% call m.box("mistake", "Common mistakes") %}
+<ul class="dash small">
+<li>Muttaṣil at 4 but munfaṣil at 5 in the same recitation — munfaṣil may not be longer.</li>
+<li>Lengthening badal: <span class="ar">ءَامَنُوا۟</span> is <i>āmanū</i> with two counts, not four.</li>
+<li>Cutting the hamzah after a long madd: <i>samā…</i> without the glottal stop.</li>
+</ul>
+{% endcall %}
+</div>
+<div>
+{% call m.ex("6.2 A", 2, "Name the madd") %}
+<div class="ex-items one">
+{% call m.it("1", "مَآ before أَكْفَرَهُۥ — munfaṣil, 4/5") %}{{ qv("80:17/w3-4", size="sm", cls="mini") }}{% endcall %}
+{% call m.it("2", "ٱلسَّمَآءُ — muttaṣil, 4/5") %}{{ qv("78:19/w2", size="sm", cls="mini") }}{% endcall %}
+{% call m.it("3", "ٱلْـَٔاخِرَةِ — badal, 2") %}{{ qv("79:25/w4", size="sm", cls="mini") }}{% endcall %}
+{% call m.it("4", "جَزَآءً — muttaṣil, 4/5") %}{{ qv("78:26", size="sm", cls="mini") }}{% endcall %}
+</div>
+{% endcall %}
+</div>
+</div>
+{% call m.ex("6.2 B", 4, "Count a verse") %}
+<p class="small">Find every madd caused by a hamzah in this verse and give its count (use 4 for muttaṣil and munfaṣil).</p>
+{{ qv("111:1", size="sm") }}
+{{ m.ans("يَدَآ أَبِى — munfaṣil, 4. أَبِى — natural madd, 2: its hamzah is not directly before the yāʾ, so it is not badal.", 2) }}
+{% endcall %}
+{{ m.takeaway("Hamzah after the madd: 4 or 5 (muttaṣil in one word, munfaṣil across two). Hamzah before the madd: badal, 2.") }}
+{% endcall %}
+
+{# ------------------------------------------------------------ 6.3 #}
+{% call m.page("Madd and sukūn", P, id="madd-sukun") %}
+{{ m.lesson("Lesson 6.3", "Madd before sukūn", "المَدُّ بِسَبَبِ السُّكُونِ", "al-madd bi-sabab al-sukūn", "madd caused by sukūn",
+   "lengthen a madd before a permanent sukūn or shaddah to six counts, and before a sukūn caused by stopping to 2, 4 or 6.", "Core") }}
+<div class="cols-2">
+<div>
+<p class="lead">A sukūn after a madd letter also lengthens it. Is the sukūn <b>permanent</b> — written in the word — or does it appear only because you <b>stop</b>?</p>
+<table class="tbl-compact">
+<tr><th>Madd</th><th>Sukūn</th><th>Counts</th></tr>
+<tr><td><b>Lāzim</b> (necessary)</td><td>permanent sukūn or shaddah</td><td><b>6</b> always</td></tr>
+<tr><td><b>ʿĀriḍ li-l-sukūn</b></td><td>caused by stopping</td><td>2, 4 or 6</td></tr>
+<tr><td><b>Līn</b></td><td>wāw/yāʾ sākinah after fatḥah, then a stop</td><td>2, 4 or 6</td></tr>
+</table>
+<div class="h4">Lāzim inside words</div>
+<p class="small">When the permanent sukūn is in a <b>word</b> it is <i>kalimī</i>: <i>muthaqqal</i> (heavy) if it is a shaddah, <i>mukhaffaf</i> (light) if a plain sukūn. The light kind occurs only in <span class="ar">ءَآلْـَٰٔنَ</span>, twice in Sūrat Yūnus (10:51, 10:91). Lāzim in the opening letters is Lesson 6.5.</p>
+</div>
+<div>
+<div class="h4 mt0">See it in the Qur'an</div>
+{{ qv("80:33/w3", "3:madd_lazim", size="sm", inst="madd before a shaddah") }}
+{{ qv("93:7/w2", "2:madd_lazim", size="sm") }}
+{{ qv("10:51/w7", "7:madd_lazim", size="sm", inst="kalimī mukhaffaf") }}
+{{ qv("1:4/w3", "3:madd_arid", size="sm", inst="at the stop") }}
+{{ qv("106:1/w2", "2:madd_lin", size="sm", inst="līn at the stop") }}
+</div>
+</div>
+{% endcall %}
+
+{% call m.page("Madd and sukūn", P) %}
+<div class="cols-2">
+<div>
+{% call m.box("convention", "Choose and keep") %}
+<p class="small">For ʿāriḍ and līn the three lengths are all correct. Choose one at the beginning of a recitation and keep it for every verse ending of the same kind. Many teachers ask that ʿāriḍ be at least as long as the madd you gave munfaṣil; follow your teacher.</p>
+{% endcall %}
+{% call m.box("exception", "Madd al-farq") %}
+<p class="small mb0">In three words a question hamzah is followed by the hamzat al-waṣl of al-: {{ qinline("6:143/w10") }} (also 6:144) and {{ qinline("10:59/w14") }} (also 27:59). Ḥafṣ lengthens the second hamzah with six counts to keep the question audible; easing it (<i>tashīl</i>) is also reported. Learn these from your teacher.</p>
+{% endcall %}
+</div>
+<div>
+{% call m.box("mistake", "Common mistakes") %}
+<ul class="dash small">
+<li>Shortening lāzim in <span class="ar">ٱلضَّآلِّينَ</span> to four.</li>
+<li>ʿĀriḍ at 6 in one verse and 2 in the next.</li>
+<li>Lengthening līn in continuous reading: <span class="ar">قُرَيْشٍ</span> is short when you read on.</li>
+<li>Applying ʿāriḍ when you do not stop.</li>
+</ul>
+{% endcall %}
+{% call m.ex("6.3 A", 2, "Lāzim, ʿāriḍ or līn?") %}
+<div class="ex-items one">
+{% call m.it("1", "ٱلطَّآمَّةُ — lāzim (shaddah), 6") %}{{ qv("79:34/w3", size="sm", cls="mini") }}{% endcall %}
+{% call m.it("2", "ٱلْبَيْتِ at the stop — līn, 2/4/6") %}{{ qv("106:3/w4", size="sm", cls="mini") }}{% endcall %}
+{% call m.it("3", "سَيَعْلَمُونَ at the stop — ʿāriḍ, 2/4/6") %}{{ qv("78:4/w2", size="sm", cls="mini") }}{% endcall %}
+</div>
+{% endcall %}
+</div>
+</div>
+{{ m.takeaway("Permanent sukūn or shaddah after a madd: six counts, always. A sukūn from stopping: 2, 4 or 6 — choose and stay consistent.") }}
+{% endcall %}
+
+{# ------------------------------------------------------------ 6.4 #}
+{% call m.page("ʿIwaḍ and ṣilah", P, id="madd-other") %}
+{{ m.lesson("Lesson 6.4", "ʿIwaḍ and ṣilah", "مَدُّ العِوَضِ وَمَدُّ الصِّلَةِ", "madd al-ʿiwaḍ wa-madd al-ṣilah", "replacement and linking",
+   "replace tanwīn fatḥ with a two-count alif at a stop, and lengthen the pronoun hāʾ between two vowels.", "Core") }}
+<div class="cols-2">
+<div>
+<div class="h3 mt0">ʿIwaḍ: tanwīn fatḥ at a stop</div>
+<p>When you stop on a word ending in tanwīn fatḥ (<span class="ar">ـًا</span>), the tanwīn is replaced by an <b>alif</b> of two counts: <i>-an</i> → <i>-ā</i>. Tanwīn ḍamm and kasr are simply dropped.</p>
+{{ qv("78:6", "4:madd_iwad", size="sm") }}
+{% call m.box("info", "Tāʾ marbūṭah is different") %}
+<p class="small mb0">A word ending in <span class="ar">ـةً</span> is stopped on with hāʾ sākinah: no alif. Lesson 7.2.</p>
+{% endcall %}
+</div>
+<div>
+<div class="h3 mt0">Ṣilah: the pronoun hāʾ</div>
+<p>The hāʾ of “him/his” (<span class="ar">ـهُۥ ـهِۦ</span>) is lengthened when it stands <b>between two voweled letters</b>. The Muṣḥaf adds a small wāw or yāʾ.</p>
+<table class="tbl-compact">
+<tr><th>Ṣilah</th><th>Next word</th><th>Counts</th></tr>
+<tr><td><b>Ṣughrā</b></td><td>not a hamzah</td><td>2</td></tr>
+<tr><td><b>Kubrā</b></td><td>begins with a hamzah</td><td>4 or 5 (like munfaṣil)</td></tr>
+</table>
+{{ qv("79:17/w4-5", "4:madd_silah_sughra", size="sm") }}
+{{ qv("90:7/w4-5", "4:madd_silah_kubra", size="sm") }}
+</div>
+</div>
+<div class="cols-2">
+<div>
+{% call m.box("exception", "Exceptions in Ḥafṣ") %}
+<p class="small mb0">No ṣilah when the next letter is sākin (<span class="ar">لَهُ ٱلْمُلْكُ</span>), nor when you stop on the hāʾ. Ḥafṣ adds ṣilah in {{ qinline("25:69/w7") }} although a yāʾ sākinah comes before it, and omits it in {{ qinline("39:7/w13") }} (39:7). Your teacher will point them out.</p>
+{% endcall %}
+</div>
+<div>
+{% call m.ex("6.4 A", 2, "Which madd?") %}
+<div class="ex-items one">
+{% call m.it("1", "مِهَادًا at the stop — ʿiwaḍ, 2") %}{{ qv("78:6/w4", size="sm", cls="mini") }}{% endcall %}
+{% call m.it("2", "عَذَابَهُۥٓ before أَحَدٌ — ṣilah kubrā, 4/5") %}{{ qv("89:25/w4-5", size="sm", cls="mini") }}{% endcall %}
+{% call m.it("3", "رَبُّهُۥ before بِ — ṣilah ṣughrā, 2") %}{{ qv("79:16/w3-4", size="sm", cls="mini") }}{% endcall %}
+</div>
+{% endcall %}
+</div>
+</div>
+{{ m.takeaway("Stop on -an → ā (2). The pronoun hāʾ between two vowels → ṣilah: 2 counts, or 4/5 before a hamzah.") }}
+{% endcall %}
+
+{# ------------------------------------------------------------ 6.5 #}
+{% call m.page("The opening letters", P, id="muqattaat") %}
+{{ m.lesson("Lesson 6.5", "The opening letters", "الحُرُوفُ المُقَطَّعَةُ", "al-ḥurūf al-muqaṭṭaʿah", "the separated letters",
+   "read the letter names at the start of 29 sūrahs with the correct length for each letter.", "Core") }}
+<div class="cols-2">
+<div>
+<p class="lead">Twenty-nine sūrahs open with letters read by their <b>names</b>: <span class="ar">الٓمٓ</span> is <i>alif lām mīm</i>. The length depends on how many letters the name has.</p>
+<table class="tbl-compact">
+<tr><th style="width:34mm">Letters</th><th>Name</th><th style="width:16mm">Counts</th></tr>
+<tr><td class="letters">ن ق ص س ل ك م</td><td>three letters, madd in the middle — memory aid <span class="ar">نَقَصَ عَسَلُكُمْ</span></td><td><b>6</b></td></tr>
+<tr><td class="letters">ع</td><td>middle letter is a līn yāʾ</td><td>4 or 6</td></tr>
+<tr><td class="letters">ح ي ط ه ر</td><td>two letters — memory aid <span class="ar">حَيٌّ طَهُرَ</span></td><td><b>2</b></td></tr>
+<tr><td class="letters">ا</td><td>no madd letter in its name</td><td>none</td></tr>
+</table>
+<p class="small">The Muṣḥaf puts a madd sign over every letter that takes six (or four) counts. Where the name ends in a sākin letter that meets the next letter, the rules of Part IV apply: in <span class="ar">الٓمٓ</span> the lām's final mīm merges into mīm (idghām), with ghunnah.</p>
+</div>
+<div>
+<div class="cols-2">
+<div>{{ qv("2:1", "1:madd_lazim=Lām, mīm: 6", size="md") }}</div>
+<div>{{ qv("20:1", "1:madd_tabii=Ṭā, hā: 2", size="md") }}</div>
+<div>{{ qv("19:1", "1:madd_lazim=6 · 2 · 4/6", size="md") }}</div>
+<div>{{ qv("36:1", "1:madd_lazim=Sīn: 6", size="md") }}</div>
+</div>
+{% call m.box("convention", "Points for your teacher") %}
+<ul class="dash small mb0">
+<li><span class="ar">كٓهيعٓصٓ</span>: <i>kāf hā yā ʿayn ṣād</i> — kāf 6, hā 2, yā 2, ʿayn 4 or 6, ṣād 6; the nūn of <i>ʿayn</i> is hidden before ṣād.</li>
+<li><span class="ar">الٓمٓ</span> at the start of Āl ʿImrān (3:1), joined to <span class="ar">ٱللَّهُ</span>: the final mīm takes a fatḥah, and its madd may be 6 or 2.</li>
+<li><span class="ar">يسٓ</span> and <span class="ar">نٓ</span>: the nūn is read clearly before wāw (Lesson 4.3).</li>
+</ul>
+{% endcall %}
+</div>
+</div>
+{{ m.takeaway("Opening letters are read by name: three-letter names with a madd → 6 (ʿayn 4 or 6); two-letter names → 2; alif → no madd.") }}
+{% endcall %}
+
+{# ------------------------------------------------------------ 6.6 #}
+{% call m.page("All the madds", P, id="madd-overview") %}
+<div class="lesson-head"><div class="kicker"><span>Lesson 6.6</span><span class="lvl">· Reference</span></div><h2>All the madds at a glance</h2></div>
+<p class="lead">Two questions decide every madd: <b>what follows</b> the madd letter (hamzah, sukūn, or nothing), and <b>is it permanent</b> or caused by stopping?</p>
+{{ fig("tree-madd", "<b>Deciding a madd.</b> Check what comes after the madd letter first; only if nothing does, look before it.", width="168mm") }}
+{{ fig("madd-chart", "<b>Lengths</b> in the reading of Ḥafṣ by the way of al-Shāṭibiyyah. Solid bars: the length this book drills. Circles: other transmitted lengths, equally correct.", width="168mm") }}
+{% call m.box("convention", "Keeping lengths in proportion") %}
+<p class="small mb0">Whatever lengths you choose, keep this order in one recitation: lāzim (6) ≥ muttaṣil ≥ munfaṣil ≥ natural (2). Ask your teacher which combinations they want you to use.</p>
+{% endcall %}
+{% endcall %}
+
+{# ------------------------------------------------------------ 6.7 #}
+{% call m.page("Review VI", P, id="review-6") %}
+<div class="lesson-head"><div class="kicker"><span>Review · Part VI</span></div><h2>Review VI: Madd</h2></div>
+<div class="cols-2">
+<div>
+{% call m.ex("R6.1", 1, "Match the count") %}
+<table class="tbl-compact">
+<tr><td>1</td><td>Natural madd</td><td style="width:30mm">{{ m.ans("2") }}</td></tr>
+<tr><td>2</td><td>Muttaṣil</td><td>{{ m.ans("4 or 5 (6 at a stop on the hamzah)") }}</td></tr>
+<tr><td>3</td><td>Lāzim</td><td>{{ m.ans("6") }}</td></tr>
+<tr><td>4</td><td>Badal</td><td>{{ m.ans("2") }}</td></tr>
+<tr><td>5</td><td>ʿĀriḍ</td><td>{{ m.ans("2, 4 or 6") }}</td></tr>
+<tr><td>6</td><td>Ṣilah kubrā</td><td>{{ m.ans("4 or 5") }}</td></tr>
+</table>
+{% endcall %}
+{% call m.ex("R6.2", 2, "True or false?") %}
+<table class="tbl-compact">
+<tr><td>1</td><td>A count is one second.</td><td style="width:30mm">{{ m.ans("False — one short vowel") }}</td></tr>
+<tr><td>2</td><td>Līn is lengthened in continuous reading.</td><td>{{ m.ans("False — only at a stop") }}</td></tr>
+<tr><td>3</td><td>The name ḥāʾ in <span class="ar">حمٓ</span> has 2 counts.</td><td>{{ m.ans("True") }}</td></tr>
+</table>
+{% endcall %}
+</div>
+<div>
+{% call m.ex("R6.3", 4, "Analyse a verse") %}
+<p class="small">Name every madd in this verse, reading on to the end and stopping there.</p>
+{{ qv("80:33", size="sm") }}
+{{ m.ans("جَآءَتِ — muttaṣil 4/5. ٱلصَّآخَّةُ — lāzim kalimī muthaqqal, 6. At the stop, the tāʾ marbūṭah becomes hāʾ sākinah; no ʿāriḍ (no madd letter before it). فَإِذَا — natural madd on dhā, 2.", 4) }}
+{% endcall %}
+{% call m.ex("R6.4", 5, "Recite to your teacher") %}
+<p class="small">Recite Sūrat al-Fajr 89:21–30. Your teacher checks: one length for every muttaṣil and munfaṣil, one length for every ʿāriḍ, six counts where required, and ṣilah on every pronoun hāʾ between vowels.</p>
+<div class="score-line">Teacher's comment <span class="l"></span></div>
+<div class="score-line">Date <span class="l" style="max-width:30mm"></span> Signature <span class="l"></span></div>
+{% endcall %}
+</div>
+</div>
+{% endcall %}
