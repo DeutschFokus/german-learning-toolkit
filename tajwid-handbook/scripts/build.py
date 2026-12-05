@@ -90,13 +90,49 @@ def parse_marks(spec: str | None):
 _AR_RUN = re.compile(r"[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]+(?:[ \u00A0]+[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]+)*")
 
 
+_TAG = re.compile(r"(<[^>]+>)")
+_AR_STYLED = re.compile(r'class="[^"]*\b(?:ar|ar-lg|qinline|qtext|qv|letters|drill|wsign)\b')
+_VOID = {"br", "img", "hr", "wbr", "input", "meta", "link"}
+_SKIP = {"svg", "style", "script", "title", "textarea"}
+
+
 def arwrap(s) -> Markup:
-    """Wrap bare Arabic runs of a plain-text string in <span class="ar"> so they are set in Amiri."""
+    """Wrap bare Arabic runs in <span class="ar"> so they are set in Amiri.
+
+    Works on plain text and on HTML: only text outside tags is touched, and never text that is
+    already inside an Arabic-styled element (span.ar, qinline, a verse block, a drill)."""
     if s is None:
         return Markup("")
-    if "<" in str(s):
-        return Markup(s)
-    return Markup(_AR_RUN.sub(lambda m: f'<span class="ar">{m.group(0)}</span>', str(s)))
+    out, stack = [], []
+    for tok in _TAG.split(str(s)):
+        if not tok:
+            continue
+        if tok.startswith("<"):
+            m = re.match(r"<\s*(/)?\s*([a-zA-Z0-9]+)", tok)
+            if m:
+                name = m.group(2).lower()
+                if m.group(1):
+                    while stack:
+                        if stack.pop()[0] == name:
+                            break
+                elif name not in _VOID and not tok.endswith("/>"):
+                    stack.append((name, name in _SKIP or bool(_AR_STYLED.search(tok))))
+            out.append(tok)
+        elif any(flag for _, flag in stack):
+            out.append(tok)
+        else:
+            out.append(_AR_RUN.sub(_ar_span, tok))
+    return Markup("".join(out))
+
+
+_BASE = re.compile(r"[\u0621-\u064A\u0671-\u06D3]")
+
+
+def _ar_span(m) -> str:
+    """A run of separate letters (e.g. a letter group) must not break across lines."""
+    run = m.group(0)
+    letters = all(len(_BASE.findall(w)) <= 2 for w in run.split())
+    return f'<span class="ar{" nw" if letters and " " in run else ""}">{run}</span>'
 
 
 def qv(ref: str, marks: str | None = None, size: str = "lg", inst: str | None = None, cap: bool = True,

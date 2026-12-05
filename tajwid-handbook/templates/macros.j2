@@ -4,7 +4,7 @@
 <section class="page {{ cls }}"{% if id %} id="{{ id }}"{% endif %} data-title="{{ title|striptags }}">
   <div class="runhead"><span>{{ book_short }}</span><span class="rh-mark">{{ part }}</span></div>
   <div class="page-body">
-{{ caller() }}
+{{ caller()|arwrap }}
   </div>
   <div class="folio"><span>{{ (footer or title)|safe }}</span><span class="pn">00</span></div>
 </section>
@@ -44,7 +44,7 @@
     </svg>
     <div class="op-num">{{ num }}</div>
     <div class="op-inner">
-      <div class="op-part">Part {{ num }}</div>
+      <div class="op-part">{% if num == "T" %}Teacher Edition{% else %}Part {{ num }}{% endif %}</div>
       <div class="op-ar" dir="rtl">{{ ar }}</div>
       <h1>{{ part_title }}</h1>
       <div class="op-intro">{{ intro }}</div>
@@ -99,11 +99,11 @@
 
 {% macro mistake(title, hear, cause, correction, retry, success) -%}
 <div class="mfw"><div class="title">{{ title }}</div>
-<div class="k hear">Teacher hears</div><div>{{ hear }}</div>
-<div class="k">Likely cause</div><div>{{ cause }}</div>
-<div class="k">Correction</div><div>{{ correction }}</div>
-<div class="k">Retry drill</div><div>{{ retry }}</div>
-<div class="k ok">Success</div><div>{{ success }}</div></div>
+<div class="k hear">What the teacher hears</div><div>{{ hear|arwrap }}</div>
+<div class="k">Likely cause</div><div>{{ cause|arwrap }}</div>
+<div class="k">Correction</div><div>{{ correction|arwrap }}</div>
+<div class="k">Retry drill</div><div>{{ retry|arwrap }}</div>
+<div class="k ok">Success indicator</div><div>{{ success|arwrap }}</div></div>
 {%- endmacro %}
 
 {% macro tocrow(id, label, ar="") -%}
@@ -112,9 +112,9 @@
 
 {# ---- exercises: answers appear only in the Teacher Edition ---- #}
 {% macro ans(text, lines=1) -%}
-{% if T %}<div class="answer"><b>Answer ·</b> {{ text }}</div>{% else %}{% for i in range(lines) %}<div class="write"></div>{% endfor %}{% endif %}
+{% if T %}<div class="answer"><b>Answer ·</b> {{ text|arwrap }}</div>{% else %}{% for i in range(lines) %}<div class="write"></div>{% endfor %}{% endif %}
 {%- endmacro %}
 
 {% macro it(n, a="", blank=True) -%}
-<div class="ex-item"><span class="n">{{ n }}</span><div>{{ caller() }}{% if T and a %}<div class="answer">{{ a }}</div>{% elif blank and not T %}<div class="blank"></div>{% endif %}</div></div>
+<div class="ex-item"><span class="n">{{ n }}</span><div>{{ caller() }}{% if T and a %}<div class="answer">{{ a|arwrap }}</div>{% elif blank and not T %}<div class="blank"></div>{% endif %}</div></div>
 {%- endmacro %}

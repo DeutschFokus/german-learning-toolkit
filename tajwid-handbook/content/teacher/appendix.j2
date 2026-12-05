@@ -1,0 +1,296 @@
+{% import "macros.j2" as m %}
+{% set P = "Teaching Appendices" %}
+{% set Q = qinline %}
+{% macro vr(ref, marks) -%}
+<div class="vrow">{{ qv(ref, marks, size="sm", numbers=True) }}<div class="notes">{{ caller() }}</div></div>
+{%- endmacro %}
+{% macro head(n, title) -%}
+<div class="lesson-head"><div class="kicker"><span>{{ n }}</span><span class="lvl">· Teaching Appendices</span></div><h2>{{ title }}</h2></div>
+{%- endmacro %}
+
+{# ------------------------------------------------------------ A1 #}
+{% call m.page("Assessment guidelines", P, id="t-assessment") %}
+{{ head("A1", "Assessment guidelines") }}
+<p class="lead">These appendices support you after the lessons: how to assess (A1), what to do when a skill does not come (A2), a class tracker (A3), advanced notes and points where teachers differ (A4), further verse analyses (A5), and the points flagged for review (A6).</p>
+<div class="cols-2">
+<div>
+<div class="h4 mt0">Three kinds of evidence</div>
+<table class="tbl-compact">
+<tr><td style="width:22mm"><b>Knowledge</b></td><td>Exercises at levels 1–3. Answers are printed in green in this edition.</td></tr>
+<tr><td><b>Analysis</b></td><td>Level 4: the student names the rules in a verse and gives the reason for each.</td></tr>
+<tr><td><b>Recitation</b></td><td>Level 5 (“Recite to your teacher”) in every review, the masterclasses and Part B of the final assessment. This is the evidence that counts most.</td></tr>
+</table>
+<div class="h4">Listening to a recitation</div>
+<ul class="dash small">
+<li>Let the student finish the verse before you correct — unless a letter or vowel changes. Then stop at once and ask for the word again.</li>
+<li>Note what you hear on the record sheet, never on the Muṣḥaf or on printed Qur'anic text.</li>
+<li>Classify each error as in Lesson 1.1. <b>Clear</b> (laḥn jalī): a letter or vowel changed, a letter added or dropped — a natural madd left out or a short vowel stretched counts here. <b>Hidden</b> (laḥn khafī): a short ghunnah, an uneven madd, a weak qalqalah, a rāʾ light where it should be heavy.</li>
+<li>Give one correction, model it, ask for one retry, and note whether the retry succeeded.</li>
+</ul>
+<div class="h4">Bands for every recitation task</div>
+<table class="tbl-compact">
+<tr><td style="width:24mm"><b>Secure</b></td><td>No error, or one hidden error put right at once.</td></tr>
+<tr><td><b>Developing</b></td><td>Hidden errors; no clear error.</td></tr>
+<tr><td><b>Not yet</b></td><td>One or more clear errors.</td></tr>
+</table>
+</div>
+<div>
+{% call m.box("convention", "Marking the final assessment (Lesson 8.7)") %}
+<p class="small"><b>Part A · 40.</b> A1: 2 points per item. A2: 3 points each for questions 1 and 2; 1 point for each place of sakt in question 3. A3: start from 20; take off 2 for each rule in the key that is missing or wrong and 1 for each missing reason. Accept any wording that shows the rule and its reason.</p>
+<p class="small mb0"><b>Part B · 60.</b> Score each area against the bands below. A clear error in any area means the assessment is not passed, whatever the total.</p>
+<table class="tbl-compact mt1">
+<tr><td style="width:20mm">Full marks</td><td>No error in this area.</td></tr>
+<tr><td>Two-thirds</td><td>One or two hidden errors, put right when pointed out.</td></tr>
+<tr><td>One-third</td><td>Hidden errors that come back after correction.</td></tr>
+<tr><td>None</td><td>A clear error in this area.</td></tr>
+</table>
+<p class="small mb0 mt1">Fluency and steadiness (5): take off a point for each repeated restart, long hesitation or rushed passage.</p>
+{% endcall %}
+<div class="h4">Recording progress</div>
+<ul class="dash small mb0">
+<li>Sign a line of the progress record (Lesson 8.6) only after you have heard the skill correct in recitation in <b>two separate sessions</b> — not once, and not only in a drill. <span class="badge">Convention</span></li>
+<li>Date every signature. Copy the result into the class tracker (A3).</li>
+<li>Where two teachers share a class, both mark the same three recordings and compare before marking the rest.</li>
+</ul>
+</div>
+</div>
+{% endcall %}
+
+{# ------------------------------------------------------------ A2 #}
+{% call m.page("Remediation", P, id="t-remediation") %}
+{{ head("A2", "Remediation") }}
+<p class="lead">When a skill does not come, go back one step — to the lesson that builds it — rather than repeating the verse. Work on one target for a week, then check it in a passage the student has not practised.</p>
+<table class="tbl-compact remed">
+<tr><th style="width:44mm">If you hear …</th><th style="width:22mm">Return to</th><th>Practice for one week</th><th style="width:30mm">Check with</th></tr>
+<tr><td>Several letters from the wrong place</td><td>2.1–2.6</td><td>Sukūn test on the weak letters daily; mirror for ث ذ ظ ف; record and compare with your model.</td><td>T5, task 2</td></tr>
+<tr><td>Throat letters confused or weak</td><td>2.2, 2.6</td><td>The throat pairs as constructed syllables, then the al-Fātiḥah words in T6.</td><td>Al-Fātiḥah</td></tr>
+<tr><td>Heavy letters made with the lips; light letters made heavy</td><td>3.1, 5.1</td><td>The four pairs of Lesson 5.1 with still lips, in front of a mirror.</td><td>Al-Ikhlāṣ</td></tr>
+<tr><td>Qalqalah missing or followed by a vowel</td><td>3.3</td><td>Stop on every verse end of al-Ikhlāṣ and al-Falaq.</td><td>Al-Masad</td></tr>
+<tr><td>Nūn and mīm rules confused</td><td>4.1–4.6</td><td>Find and sort every nūn and mīm sākinah on one page of Juzʾ ʿAmma, then recite it.</td><td>R4.1–R4.5</td></tr>
+<tr><td>Ghunnah short or uneven</td><td>4.7</td><td>Count on the fingers through al-Nās, then without fingers.</td><td>Al-Nās</td></tr>
+<tr><td>Rāʾ wrong at verse ends</td><td>5.2</td><td>Walk the rāʾ tree aloud for every verse end of al-Qadr and al-ʿAṣr.</td><td>Al-Qadr (A5)</td></tr>
+<tr><td>Lām of Allah wrong after a join</td><td>5.3</td><td>Join 112:1 to 112:2, and start afresh at 112:2.</td><td>Exercise 5.3 B</td></tr>
+<tr><td>Madd lengths change within a reading</td><td>6.1–6.3</td><td>One passage a day with finger counts at one fixed length for each madd.</td><td>Quraysh (A5)</td></tr>
+<tr><td>Stops in poor places, or a wrong restart</td><td>7.1–7.4</td><td>Mark planned stops on a separate sheet before reading — never on the Muṣḥaf.</td><td>R7.1–R7.4</td></tr>
+<tr><td>Hesitant, broken reading</td><td>Part VIII</td><td>Read the unmarked reading versions slowly every day; speed comes last.</td><td>Masterclass sūrahs</td></tr>
+</table>
+<div class="cols-2 mt2">
+<div>
+<div class="h4 mt0">The remediation cycle</div>
+<ol class="small tight">
+<li>Name one target, in the student's hearing: “the ḥāʾ in the middle of the throat”.</li>
+<li>Isolate it on a constructed syllable.</li>
+<li>Move to one word, then a phrase, then the verse.</li>
+<li>Practise daily for a week, with a recording.</li>
+<li>Check in a passage the student has not practised. If it holds, sign; if not, repeat the cycle once with a new demonstration (T2).</li>
+</ol>
+</div>
+<div>
+{% call m.box("teacher", "When progress stalls") %}
+<ul class="dash small mb0">
+<li>First check hearing: can the student <i>tell</i> the two sounds apart when you say them? If not, train listening before speaking.</li>
+<li>Then check feeling: mirror, hand model, nose test.</li>
+<li>If a sound still does not come after sustained practice, a speech or hearing difficulty may be involved. Speak with the student or the family privately and suggest appropriate professional advice. Never single the student out in class.</li>
+</ul>
+{% endcall %}
+</div>
+</div>
+{% endcall %}
+
+{# ------------------------------------------------------------ A3 #}
+{% set SKILLS = ["Every letter from its makhraj", "Heavy and light without rounding the lips", "Qalqalah, no added vowel", "Nūn sākinah and tanwīn", "Mīm sākinah", "Ghunnah two counts", "Sun and moon letters", "Rāʾ, at a stop too", "Lām of Allah", "Natural madd", "Muttaṣil and munfaṣil", "Lāzim and ʿāriḍ", "ʿIwaḍ and ṣilah", "Opening letters", "Stopping and starting", "Hamzat al-waṣl", "The four sakts", "Special words", "Al-Fātiḥah", "Al-Ikhlāṣ, al-Falaq, al-Nās", "Al-Kawthar, al-ʿAṣr"] %}
+{% call m.page("Class progress tracker", P, id="t-tracking") %}
+{{ head("A3", "Class progress tracker") }}
+<p class="small">Photocopy this page for each class. In each cell write <b>S</b> (secure — signed in the student's progress record) or <b>D</b> (developing). The numbers are the 21 lines of the progress record in Lesson 8.6.</p>
+<table class="tracker">
+<tr><th class="nm">Student</th>{% for i in range(1, 22) %}<th>{{ i }}</th>{% endfor %}</tr>
+{% for r in range(14) %}<tr><td class="nm"></td>{% for i in range(21) %}<td></td>{% endfor %}</tr>
+{% endfor %}
+</table>
+<div class="skill-key mt2">
+{% for s in SKILLS %}<div><b>{{ loop.index }}</b> {{ s }}</div>{% endfor %}
+</div>
+{% endcall %}
+
+{# ------------------------------------------------------------ A4 #}
+{% call m.page("Advanced notes", P, id="t-advanced") %}
+{{ head("A4", "Advanced notes: where teachers differ") }}
+<p class="lead">On the points below, sound teachers of the reading of Ḥafṣ teach differently. The book describes one practice and labels it; you follow your own chain of teaching. Whatever you choose, be consistent and tell your students once.</p>
+<div class="cols-2">
+<div>
+<div class="adv"><div class="h4 mt0">Degrees of heaviness <span class="badge tch">Teacher</span></div>
+<p class="small">Heavy letters are not equally heavy. One widely taught scheme has five degrees: with fatḥah followed by alif (heaviest), with fatḥah, with ḍammah, with sukūn, with kasrah (least heavy, yet still heavy). Another scheme has three, and lets a sākin heavy letter follow the vowel before it. This book teaches heavy and light only, and leaves the degrees to you (Lesson 5.1).</p></div>
+<div class="adv"><div class="h4">The colour of the qalqalah echo <span class="badge tch">Teacher</span></div>
+<p class="small">Teachers differ on whether the echo leans towards a fatḥah, follows the vowel before the letter, or has no vowel colour at all. All agree that it must never become a full vowel. Model the echo you were taught.</p></div>
+<div class="adv"><div class="h4">The lips in iqlāb and ikhfāʾ shafawī <span class="badge tch">Teacher</span></div>
+<p class="small">Some close the lips lightly; others leave a very small gap. Both are taught. The book follows the light closure (Lessons 4.4 and 4.6).</p></div>
+<div class="adv"><div class="h4">The ḍād <span class="badge tch">Teacher</span></div>
+<p class="small mb0">The book describes the ḍād as it is taught in most institutions today (Lesson 2.3). A minority of teachers hold that the classical descriptions point to a sound nearer to ẓāʾ. The book takes no side in this debate. Students should follow the ḍād of the teacher who listens to them, and not switch between the two.</p></div>
+</div>
+<div>
+<div class="adv"><div class="h4 mt0">Madd lengths in this ṭarīq <span class="badge req">Required</span></div>
+<p class="small">By the way of al-Shāṭibiyyah, muttaṣil and munfaṣil take 4 or 5 counts; muttaṣil may take 6 when you stop on its hamzah. Shortening the munfaṣil to 2 is reported for Ḥafṣ only through other ṭuruq (those of Ibn al-Jazarī's <i>Ṭayyibat al-Nashr</i>). Correct it in this course, even if the student heard it in a recording. The muttaṣil is never shorter than the munfaṣil.</p></div>
+<div class="adv"><div class="h4">Līn and ʿāriḍ in one reading <span class="badge adv">Advanced</span></div>
+<p class="small">The līn at a stop is weaker than the ʿāriḍ, so it should not be longer: with ʿāriḍ 2, līn 2; with ʿāriḍ 4, līn 2 or 4; with ʿāriḍ 6, any of 2, 4 or 6. Quraysh (A5) lets you hear the līn at four verse ends.</p></div>
+<div class="adv"><div class="h4">Two kinds of idghām with ghunnah <span class="badge adv">Advanced</span></div>
+<p class="small">Into <span class="ar">ن</span> and <span class="ar">م</span> the nūn merges completely (<i>kāmil</i>); the ghunnah heard is that of the doubled letter. Into <span class="ar">و</span> and <span class="ar">ي</span> the merge is incomplete (<i>nāqiṣ</i>): the nūn's own ghunnah stays while the lips or tongue take the next letter's shape (Lesson 4.3).</p></div>
+</div>
+</div>
+{% endcall %}
+
+{% call m.page("Advanced notes: details of Ḥafṣ", P) %}
+{{ head("A4", "Details of Ḥafṣ to point out") }}
+<div class="cols-2">
+<div>
+<div class="adv"><div class="h4 mt0">Rawm and ishmām <span class="badge adv">Advanced</span></div>
+<p class="small">The student book only names them (Lesson 7.2). When you teach them, check these points. They are possible on a ḍammah (rawm or ishmām) and a kasrah (rawm only), never on a fatḥah. They are not used on a tāʾ marbūṭah stopped as hāʾ, on the mīm of the plural, or on a vowel added only to join two words. With rawm, a madd ʿāriḍ takes 2 counts only, and a rāʾ follows its own vowel, so it is light with kasrah. Rawm is heard only from close by: model it and let students imitate it.</p></div>
+<div class="adv"><div class="h4">The pronoun hāʾ <span class="badge req">Required</span></div>
+<p class="small mb0">Ṣilah only between two vowels (Lesson 6.4). Point out the places where the Muṣḥaf shows a different reading: {{ Q("7:111/w2") }} (7:111, 26:36) and {{ Q("27:28/w4") }} (27:28) with a sukūn on the hāʾ; {{ Q("24:52/w7") }} (24:52) with a short kasrah and no ṣilah. The two exceptions taught in Lesson 6.4 are {{ Q("25:69/w7") }} (25:69) and {{ Q("39:7/w13") }} (39:7).</p></div>
+</div>
+<div>
+<div class="adv"><div class="h4 mt0">The small mīm at a sūrah's end <span class="badge adv">Advanced</span></div>
+<p class="small">In the text used in this book, all 36 sūrahs that end in tanwīn carry the small mīm of iqlāb on their last word, for example {{ Q("112:4/w5") }}. It shows what happens when the end is joined to the basmalah of the next sūrah (way 2 between sūrahs, Lesson 1.5): the tanwīn meets the bāʾ of <i>bismi</i>. When you stop at the end, as learners usually do, it plays no part.</p></div>
+<div class="adv"><div class="h4">The basmalah in the middle of al-Tawbah <span class="badge tch">Teacher</span></div>
+<p class="small">At the beginning of al-Tawbah there is no basmalah (Lesson 1.5). Whether it may be said when starting in the middle of the sūrah is a matter on which scholars differ. Follow your teacher.</p></div>
+<div class="adv"><div class="h4">Two choices at 69:28 <span class="badge opt">Permitted</span></div>
+<p class="small mb0">Joining {{ Q("69:28/w4") }} to 69:29, both the sakt and idghām of the two hāʾs are reported (Lesson 7.5). The text used here prints the sign of sakt on the word. Whichever way you teach, teach one.</p></div>
+</div>
+</div>
+{% call m.box("tip", "Recordings in class") %}
+<ul class="dash small mb0">
+<li>Choose recordings in the reading of Ḥafṣ ʿan ʿĀṣim. A munfaṣil of 2 counts tells you the reciter follows another ṭarīq (see above): explain this before you play it.</li>
+<li>A moderate, steady recitation (<i>murattal</i>) suits practice. In slower, melodic recitations the melody is the reciter's art, not a rule of tajwīd.</li>
+<li>Let a class imitate one reciter for a term rather than many.</li>
+<li>A recording supports your listening; it never replaces it.</li>
+</ul>
+{% endcall %}
+{% call m.box("key", "How to use these notes") %}
+<p class="small mb0">None of these points belongs in a beginner's first year except where a lesson already teaches it. Use them to answer good questions, to understand recordings that differ from the book, and to prepare students who will go on to recite for an ijāzah.</p>
+{% endcall %}
+{% endcall %}
+
+{# ------------------------------------------------------------ A5 #}
+{% call m.page("Verse analyses · al-Naṣr", P, id="t-analysis") %}
+{{ head("A5", "Further verse analyses") }}
+<p class="lead">Four more sūrahs, analysed verse by verse for the reviews and activities of the course: al-Naṣr and al-Masad (Review IV), Quraysh (Lesson 6.3) and al-Qadr (Lesson 5.2 and the final assessment). The numbers point to the marked words. Natural madds are not marked.</p>
+<div class="h4">Sūrat al-Naṣr (110)</div>
+{% call vr("110:1", "2:madd_muttasil=Muttaṣil; 3:ra_heavy=Heavy rāʾ; 4:allah_heavy=Heavy lām; 5:lam_qamariyyah=Moon lām") %}
+<div><span class="lab">Notes</span><p><b class="ln">1</b> Long ā and hamzah in one word: muttaṣil, 4 or 5. <b class="ln">2</b> Heavy ṣād; rāʾ with ḍammah: heavy. <b class="ln">3</b> After the ḍammah: heavy lām.</p></div>
+<div><span class="lab">At the stop</span><p><b class="ln">4</b> Moon lām. The ḥāʾ is sākin at the stop: friction from the middle of the throat, no added vowel, no qalqalah.</p></div>
+{% endcall %}
+{% call vr("110:2", "1:ra_heavy=Heavy rāʾ; 2:ghunnah=Ghunnah; 3:qalqalah_sughra=Ṣughrā; 6:allah_light=Light lām; 7:madd_iwad=ʿIwaḍ") %}
+<div><span class="lab">Notes</span><p><b class="ln">1</b> Rāʾ with fatḥah: heavy; the yāʾ sākinah is short here. <b class="ln">2</b> Sun lām; doubled nūn: ghunnah 2. <b class="ln">3</b> Dāl sākinah: light qalqalah. <b class="ln">4</b> After the kasrah of <span class="ar">دِينِ</span>: light lām.</p></div>
+<div><span class="lab">At the stop</span><p><b class="ln">5</b> The tanwīn becomes a long ā: <i>afwājā</i>, 2 counts.</p></div>
+{% endcall %}
+{% call vr("110:3", "2:izhar_shafawi=Clear mīm; 3:ra_heavy=Heavy rāʾ; 4:ra_light=Light rāʾ; 5:ghunnah=Ghunnah; 5:madd_silah_sughra=Ṣilah; 7:madd_iwad=ʿIwaḍ") %}
+<div><span class="lab">Notes</span><p>Keep the ḥāʾ sākinah of <span class="ar">فَسَبِّحْ</span> clear before the bāʾ. <b class="ln">1</b> Mīm sākinah before dāl: clear. <b class="ln">2</b> Heavy rāʾ. <b class="ln">3</b> Silent waṣl hamzah: <i>wa-staghfirhu</i>. Rāʾ sākinah after a kasrah: light. The hāʾ follows a sākin letter: no ṣilah, even before a hamzah. <b class="ln">4</b> Ghunnah 2; ṣilah ṣughrā: <i>innahū kāna</i>.</p></div>
+<div><span class="lab">At the stop</span><p><b class="ln">5</b> <i>Tawwābā</i>, 2 counts. The small mīm only matters when joining to the next basmalah (A4).</p></div>
+{% endcall %}
+{% endcall %}
+
+{% call m.page("Verse analyses · al-Masad", P) %}
+<div class="h4 mt0">Sūrat al-Masad (111)</div>
+{% call vr("111:1", "1:note=Doubled bāʾ; 2:madd_munfasil=Munfaṣil; 4:idgham_g=With ghunnah; 5:qalqalah_kubra=Qalqalah") %}
+<div><span class="lab">Notes</span><p><b class="ln">1</b> Close, hold and open the doubled bāʾ: no qalqalah inside a shaddah. The final tāʾ sākinah ends with a little breath, not an echo. <b class="ln">2</b> Long ā, hamzah in the next word: munfaṣil, 4 or 5. <b class="ln">3</b> Tanwīn before wāw: idghām with ghunnah (incomplete, A4).</p></div>
+<div><span class="lab">At the stop</span><p><b class="ln">4</b> Hold the doubled bāʾ, then release it with a strong qalqalah — no vowel after it.</p></div>
+{% endcall %}
+{% call vr("111:2", "1:madd_munfasil=Munfaṣil; 3:izhar=Iẓhār; 4:madd_silah_sughra=Ṣilah; 6:qalqalah_kubra=Qalqalah") %}
+<div><span class="lab">Notes</span><p><b class="ln">1</b> Munfaṣil, then a heavy ghayn sākinah. <b class="ln">2</b> Nūn sākinah before hāʾ: clear. The hāʾ follows a sākin letter: no ṣilah, <i>ʿanhu</i>. <b class="ln">3</b> Between two vowels: <i>māluhū</i>, 2 counts.</p></div>
+<div><span class="lab">At the stop</span><p><b class="ln">4</b> Bāʾ with qalqalah kubrā.</p></div>
+{% endcall %}
+{% call vr("111:3", "1:heavy=Heavy ṣād; 2:ra_heavy=Heavy rāʾ; 2:ikhfa=Ikhfāʾ; 4:qalqalah_kubra=Qalqalah") %}
+<div><span class="lab">Notes</span><p><b class="ln">1</b> Ṣād sākinah: heavy and whistling; the lām after it stays light. <b class="ln">2</b> Rāʾ with fatḥah: heavy. Tanwīn before dhāl: ikhfāʾ with a light ghunnah, 2 counts.</p></div>
+<div><span class="lab">At the stop</span><p><b class="ln">3</b> Bāʾ with qalqalah kubrā.</p></div>
+{% endcall %}
+{% call vr("111:4", "1:izhar_shafawi=Clear mīm; 1:ra_heavy=Heavy rāʾ; 1:madd_silah_sughra=Ṣilah; 2:ghunnah=Ghunnah; 3:qalqalah_kubra=Qalqalah") %}
+<div><span class="lab">Notes</span><p><b class="ln">1</b> Silent waṣl hamzah: <i>wa-mraʾatuhū</i>. Mīm sākinah before rāʾ: clear. Rāʾ with fatḥah: heavy. Ṣilah ṣughrā on the hāʾ. <b class="ln">2</b> Doubled mīm: ghunnah 2.</p></div>
+<div><span class="lab">At the stop</span><p><b class="ln">3</b> Moon lām; heavy ṭāʾ; bāʾ with qalqalah kubrā.</p></div>
+{% endcall %}
+{% call vr("111:5", "3:qalqalah_sughra=Ṣughrā; 3:idgham_g=With ghunnah; 4:idgham_g=With ghunnah; 5:qalqalah_kubra=Qalqalah") %}
+<div><span class="lab">Notes</span><p><b class="ln">1</b> Bāʾ sākinah: light qalqalah. Tanwīn before mīm: idghām with ghunnah, <i>ḥablum-mim-masad</i>. <b class="ln">2</b> Doubled mīm, then nūn into mīm: idghām with ghunnah again.</p></div>
+<div><span class="lab">At the stop</span><p><b class="ln">3</b> Dāl with qalqalah kubrā.</p></div>
+{% endcall %}
+{% endcall %}
+
+{% call m.page("Verse analyses · Quraysh", P) %}
+<div class="h4 mt0">Sūrat Quraysh (106)</div>
+{% call vr("106:1", "1:madd_badal=Badal; 2:madd_lin=Līn") %}
+<div><span class="lab">Notes</span><p><b class="ln">1</b> Hamzah followed by a long ī: badal, 2 counts in Ḥafṣ.</p></div>
+<div><span class="lab">At the stop</span><p><b class="ln">2</b> Heavy qāf. Yāʾ sākinah after a fatḥah, before the stopped shīn: līn, 2, 4 or 6. Let the shīn spread.</p></div>
+{% endcall %}
+{% call vr("106:2", "1:madd_badal=Badal; 1:izhar_shafawi=Clear mīm; 2:ra_light=Light rāʾ; 3:madd_muttasil=Muttaṣil; 4:madd_lin=Līn") %}
+<div><span class="lab">Notes</span><p><b class="ln">1</b> Badal again: the long ī is written as a small yāʾ. Mīm sākinah before rāʾ: clear. <b class="ln">2</b> Rāʾ with kasrah: light; keep the friction of the ḥāʾ sākinah. <b class="ln">3</b> Sun lām; muttaṣil, 4 or 5.</p></div>
+<div><span class="lab">At the stop</span><p><b class="ln">4</b> Sun lām, heavy ṣād; līn — the same length as at verse 1.</p></div>
+{% endcall %}
+{% call vr("106:3", "1:silent=Silent alif; 2:ra_heavy=Heavy rāʾ; 4:madd_lin=Līn") %}
+<div><span class="lab">Notes</span><p><b class="ln">1</b> Lām of command and ʿayn sākinah, both clear; the alif after the wāw is not read: <i>fal-yaʿbudū</i>. <b class="ln">2</b> Rāʾ with fatḥah: heavy.</p></div>
+<div><span class="lab">At the stop</span><p><b class="ln">3</b> Moon lām; līn, same length. The tāʾ ends with a little breath, never a qalqalah.</p></div>
+{% endcall %}
+{% call vr("106:4", "1:madd_munfasil=Munfaṣil; 2:qalqalah_sughra=Ṣughrā; 2:idgham_shafawi=Idghām shafawī; 3:ikhfa=Ikhfāʾ; 4:idgham_g=With ghunnah; 5:madd_badal=Badal; 5:idgham_shafawi=Idghām shafawī; 6:izhar=Iẓhār; 7:madd_lin=Līn") %}
+<div><span class="lab">Notes</span><p><b class="ln">1</b> Munfaṣil. <b class="ln">2</b> Ṭāʾ sākinah: light qalqalah; mīm into mīm with ghunnah. <b class="ln">3</b> Nūn before jīm: ikhfāʾ. <b class="ln">4</b> Tanwīn before wāw: idghām with ghunnah. <b class="ln">5</b> Badal; mīm into mīm again. <b class="ln">6</b> Nūn before khāʾ: clear.</p></div>
+<div><span class="lab">At the stop</span><p><b class="ln">7</b> Līn, the same length as at verses 1–3.</p></div>
+{% endcall %}
+{% call m.box("tip", "One length for four verse ends") %}
+<p class="small mb0">Every verse of Quraysh ends in a līn at the stop. Ask each student to choose 2, 4 or 6 before starting and to keep it: this is the clearest test of consistency in Juzʾ ʿAmma. If the same recitation also contains a madd ʿāriḍ, the līn is not longer than the ʿāriḍ (A4).</p>
+{% endcall %}
+{% endcall %}
+
+{% call m.page("Verse analyses · al-Qadr", P) %}
+<div class="h4 mt0">Sūrat al-Qadr (97)</div>
+{% call vr("97:1", "1:ghunnah=Ghunnah; 1:madd_munfasil=Munfaṣil; 2:ikhfa=Ikhfāʾ; 5:qalqalah_sughra=Ṣughrā; 5:ra_heavy=Heavy rāʾ") %}
+<div><span class="lab">Notes</span><p><b class="ln">1</b> Doubled nūn: ghunnah 2; then munfaṣil. <b class="ln">2</b> Nūn before zāy: ikhfāʾ. The hāʾ follows a long ā: no ṣilah.</p></div>
+<div><span class="lab">At the stop</span><p><b class="ln">3</b> Moon lām; dāl sākinah: light qalqalah. The letter before the rāʾ is sākin, so look one further back: fatḥah — heavy rāʾ.</p></div>
+{% endcall %}
+{% call vr("97:2", "1:madd_munfasil=Munfaṣil; 2:qalqalah_sughra=Ṣughrā; 2:ra_heavy=Heavy rāʾ; 5:qalqalah_sughra=Ṣughrā; 5:ra_heavy=Heavy rāʾ") %}
+<div><span class="lab">Notes</span><p><b class="ln">1</b> Munfaṣil. <b class="ln">2</b> Dāl sākinah: light qalqalah; rāʾ with fatḥah: heavy.</p></div>
+<div><span class="lab">At the stop</span><p><b class="ln">3</b> As at the end of verse 1.</p></div>
+{% endcall %}
+{% call vr("97:3", "2:qalqalah_sughra=Ṣughrā; 2:ra_light=Light rāʾ; 3:ra_heavy=Heavy rāʾ; 3:idgham_g=With ghunnah; 4:izhar=Iẓhār; 6:ra_heavy=Heavy rāʾ") %}
+<div><span class="lab">Notes</span><p><b class="ln">1</b> Joined to the next word, the rāʾ keeps its kasrah: light — compare verse 1. <b class="ln">2</b> Rāʾ with ḍammah: heavy; tanwīn into mīm: <i>khayrum-min</i>. <b class="ln">3</b> Doubled mīm: ghunnah; nūn before hamzah: clear.</p></div>
+<div><span class="lab">At the stop</span><p><b class="ln">4</b> Keep the hāʾ sākinah audible; look past it to the fatḥah of the shīn: heavy rāʾ.</p></div>
+{% endcall %}
+{% call vr("97:4", "2:madd_muttasil=Muttaṣil; 3:lam_shamsiyyah=Sun lām; 3:ra_heavy=Heavy rāʾ; 6:idgham_shafawi=Idghām shafawī; 7:ikhfa=Ikhfāʾ; 9:izhar_shafawi=Clear mīm; 9:ra_heavy=Heavy rāʾ") %}
+<div><span class="lab">Notes</span><p><b class="ln">1</b> Moon lām; muttaṣil. <b class="ln">2</b> <i>War-rūḥ</i>: sun lām; heavy rāʾ. In <span class="ar">بِإِذْنِ</span> the nūn has a kasrah: no nūn rule. <b class="ln">3</b> Heavy rāʾ; mīm into mīm with ghunnah. <b class="ln">4</b> Nūn before kāf: ikhfāʾ.</p></div>
+<div><span class="lab">At the stop</span><p><b class="ln">5</b> Mīm sākinah before rāʾ: clear. Look past the mīm to the fatḥah of the hamzah: heavy rāʾ.</p></div>
+{% endcall %}
+{% call vr("97:5", "1:izhar=Iẓhār; 4:qalqalah_sughra=Ṣughrā; 5:qalqalah_sughra=Ṣughrā; 5:ra_heavy=Heavy rāʾ") %}
+<div><span class="lab">Notes</span><p><b class="ln">1</b> Tanwīn before hāʾ: clear. Doubled tāʾ in <span class="ar">حَتَّىٰ</span>. <b class="ln">2</b> Ṭāʾ sākinah: light qalqalah; the lām after it is light.</p></div>
+<div><span class="lab">At the stop</span><p><b class="ln">3</b> Moon lām; jīm sākinah: light qalqalah; past the jīm, a fatḥah: heavy rāʾ.</p></div>
+{% endcall %}
+{% endcall %}
+
+{# ------------------------------------------------------------ A6 #}
+{% call m.page("Points for review and sources", P, id="t-review") %}
+{{ head("A6", "Points for review and sources") }}
+<p class="lead">The Qur'anic text in this book is checked by machine at every build. The rulings are not: they were prepared with care from the standard works, and the points below should be confirmed by a qualified teacher before the book is used in class.</p>
+<table class="tbl-compact review">
+<tr><th style="width:44mm">Point</th><th>Why it is flagged</th><th style="width:22mm">Where</th></tr>
+<tr><td>Degrees of tafkhīm</td><td>Schemes differ between teachers; the book teaches heavy and light only.</td><td>5.1, A4</td></tr>
+<tr><td>Lip closure in iqlāb and ikhfāʾ shafawī</td><td>Two practices are taught; the book follows one.</td><td>4.4, 4.6, A4</td></tr>
+<tr><td>Description of the ḍād</td><td>A sound that only a model can teach; its realisation is debated.</td><td>2.3, T6, A4</td></tr>
+<tr><td>Colour of the qalqalah echo</td><td>Teachers differ; the book does not rule.</td><td>3.3, A4</td></tr>
+<tr><td>Special words of Ḥafṣ</td><td>Several have two reported ways; the book lists them without preference except where stated.</td><td>7.6</td></tr>
+<tr><td>Book conventions</td><td>Madd 4 counts, way 1 at the start of a sūrah, the pass mark and the marking scheme are choices of this book.</td><td>T1, 1.5, 8.7, A1</td></tr>
+<tr><td>Constructed drills</td><td>Syllables made for practice; check that each models the target sound as you teach it.</td><td>Parts II–IV</td></tr>
+<tr><td>Transliteration of spoken forms</td><td>Latin can only point to a sound; check examples such as <i>khayrum-min</i> against your model.</td><td>Throughout</td></tr>
+<tr><td>Arabic terms and mnemonics</td><td>Set as dictionary forms and checked line by line against the classical texts; not Qur'anic text.</td><td>Glossary</td></tr>
+</table>
+<h2 class="mt3 mb1" id="t-sources">Sources for teachers</h2>
+<div class="cols-2">
+<div>
+<div class="h4 mt0">The text and the rules</div>
+<p class="small">The Qur'anic text, its witnesses and the primary works of the rules are listed on the sources page of the Reference section. The book follows al-Shāṭibī's <i>Ḥirz al-amānī</i>, Ibn al-Jazarī's <i>Muqaddimah</i> and <i>al-Nashr</i>, al-Jamzūrī's <i>Tuḥfat al-aṭfāl</i> and the conventions of the Madinah Muṣḥaf.</p>
+</div>
+<div>
+<div class="h4 mt0">Further reading</div>
+<ul class="small refs mb1">
+<li>Makkī ibn Abī Ṭālib al-Qaysī, <i>al-Riʿāyah li-tajwīd al-qirāʾah</i>.</li>
+<li>Abū ʿAmr al-Dānī, <i>al-Taḥdīd fī al-itqān wa-al-tajwīd</i>.</li>
+<li>Ibn al-Jazarī, <i>al-Tamhīd fī ʿilm al-tajwīd</i>.</li>
+<li>ʿAbd al-Fattāḥ al-Marṣafī, <i>Hidāyat al-qārī ilā tajwīd kalām al-Bārī</i>.</li>
+<li>ʿAbd al-Fattāḥ al-Qāḍī, <i>al-Wāfī fī sharḥ al-Shāṭibiyyah</i>.</li>
+</ul>
+<p class="small muted mb0">Listed for orientation. This book does not quote them and gives no page references to them.</p>
+</div>
+</div>
+{% endcall %}

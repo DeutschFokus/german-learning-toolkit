@@ -1,0 +1,252 @@
+{% import "macros.j2" as m %}
+{% set P = "Teacher's Companion" %}
+{{ m.opener("T", "Teacher's Companion", "دَلِيلُ المُعَلِّمِ",
+   "How to teach with this book: the lesson cycle, a course plan, a plan for every lesson, a placement diagnostic and a correction guide for the mistakes you will hear most. Answers to every exercise are printed in the student pages that follow.",
+   [("T1","Using this edition"),("T2","The lesson cycle and demonstration"),("T3","Course plan"),("T4","Lesson plans"),("T5","Placement diagnostic"),("T6","Hear, diagnose, correct")], "teacher") }}
+
+{# ------------------------------------------------------------ T1 #}
+{% call m.page("Using this edition", P, id="t-using") %}
+<div class="lesson-head"><div class="kicker"><span>T1</span><span class="lvl">· Teacher's Companion</span></div><h2>Using this edition</h2></div>
+<div class="cols-2">
+<div>
+<p class="lead">This edition contains every page of the Student Edition, with the answers printed in green where students see blank lines. Around it are the teacher's pages: this Companion at the front and the Teaching Appendices at the back.</p>
+<div class="h4">Finding your way</div>
+<ul class="dash small">
+<li><b>Lesson numbers are identical</b> in both editions; page numbers are not. Refer students to lessons (“Lesson 4.5”), never to pages.</li>
+<li>Every exercise is answered. Where more than one answer is acceptable, the key says so.</li>
+<li>The twenty mistakes heard most often in the lessons' “Common mistakes” boxes are developed in section T6, each with a retry drill and a success indicator.</li>
+<li>The Quick Reference Guide reprints the trees, charts and tables for the wall or the desk.</li>
+</ul>
+<div class="h4">The five labels</div>
+<table class="tbl-compact">
+<tr><td style="width:24mm"><span class="badge req">Required</span></td><td>Part of the reading of Ḥafṣ by al-Shāṭibiyyah. Correct it every time.</td></tr>
+<tr><td><span class="badge opt">Permitted</span></td><td>More than one way is valid. Accept any of them; insist on consistency.</td></tr>
+<tr><td><span class="badge">Convention</span></td><td>A teaching choice of this book. You may replace it with your own.</td></tr>
+<tr><td><span class="badge adv">Advanced</span></td><td>Introduce when the basics are secure.</td></tr>
+<tr><td><span class="badge tch">Teacher</span></td><td>Your ear and your school decide. The book describes; you rule.</td></tr>
+</table>
+</div>
+<div>
+{% call m.box("convention", "Book conventions you may change") %}
+<ul class="dash small mb0">
+<li><b>Muttaṣil and munfaṣil:</b> taught at 4 counts. Ḥafṣ by al-Shāṭibiyyah also permits 5 (and muttaṣil 6 at a stop on its hamzah). If you teach 5, tell the class once and keep it.</li>
+<li><b>ʿĀriḍ:</b> the student chooses 2, 4 or 6 and keeps it within a reading.</li>
+<li><b>Pass mark:</b> 80/100 with no clear error in recitation (Lesson 8.7).</li>
+<li><b>Order:</b> makhārij and ṣifāt before the rules of joining. If your students already read well, you may start at Part IV and return to Parts II–III as remediation.</li>
+</ul>
+{% endcall %}
+<div class="h4">Six principles</div>
+<ol class="small tight">
+<li><b>Ear first.</b> Recite, let them hear, then explain. Never let the diagram replace your voice.</li>
+<li><b>One correction at a time.</b> Pick the error that matters most; let the rest wait.</li>
+<li><b>Clear errors before hidden ones.</b> A changed letter or vowel comes before a short ghunnah.</li>
+<li><b>Correct the sound, not the person.</b> Name what you heard, model the target, ask for a retry.</li>
+<li><b>Praise precisely.</b> “That ḥāʾ was from the middle of the throat” teaches; “good” does not.</li>
+<li><b>Respect the text.</b> Demonstrate wrong sounds on constructed syllables, not on a verse; never ask students to write on Qur'anic text.</li>
+</ol>
+{% call m.box("key", "This book does not replace you") %}
+<p class="small mb0">The handbook explains and organises. Correct recitation is passed on by a qualified teacher who listens and corrects. Where your received practice differs from the book, follow your practice and note the difference for your students.</p>
+{% endcall %}
+</div>
+</div>
+{% endcall %}
+
+{# ------------------------------------------------------------ T2 #}
+{% call m.page("The lesson cycle and demonstration", P, id="t-method") %}
+<div class="lesson-head"><div class="kicker"><span>T2</span><span class="lvl">· Teacher's Companion</span></div><h2>The lesson cycle and demonstration</h2></div>
+<p class="lead">A tajwīd lesson moves from hearing to doing. Most lessons in this book fit one 45–60 minute session following this cycle.</p>
+<table class="tbl-compact cycle">
+<tr><th style="width:8mm"></th><th style="width:30mm">Step</th><th>What you do</th><th style="width:18mm">Minutes</th></tr>
+<tr><td>1</td><td><b>Warm-up</b></td><td>Students recite a sūrah they know; you listen for last lesson's rule only.</td><td>5</td></tr>
+<tr><td>2</td><td><b>Model</b></td><td>Recite the lesson's examples two or three times at a slow pace. Students only listen.</td><td>3</td></tr>
+<tr><td>3</td><td><b>Notice</b></td><td>Name one thing to listen for (“Listen to the nūn before the shīn”). Recite again.</td><td>3</td></tr>
+<tr><td>4</td><td><b>Explain</b></td><td>Use the lesson's diagram and rule box. Keep it short: the rule, its condition, one example.</td><td>8</td></tr>
+<tr><td>5</td><td><b>Imitate</b></td><td>Chorus first, then individuals. Syllable, word, phrase, verse.</td><td>8</td></tr>
+<tr><td>6</td><td><b>Correct</b></td><td>Use section T6: name what you heard, model the target, retry drill.</td><td>8</td></tr>
+<tr><td>7</td><td><b>Apply</b></td><td>The lesson's Qur'anic examples, then a short passage that contains the rule.</td><td>8</td></tr>
+<tr><td>8</td><td><b>Check and assign</b></td><td>Quick knowledge check; set the home practice; note progress (Appendix A3).</td><td>5</td></tr>
+</table>
+<div class="cols-2 mt2">
+<div>
+<div class="h4 mt0">Demonstration techniques</div>
+<ul class="dash small">
+<li><b>Sukūn test.</b> To find a makhraj, say the letter with sukūn after a voweled hamzah: <i>ab, at, aḥ</i>. Where the sound stops is the makhraj.</li>
+<li><b>Hand model.</b> Your palm is the tongue, your other hand the palate: show raising the back (heavy letters), the tip (ط د ت), the side (ض).</li>
+<li><b>Mirror.</b> Lips and teeth are visible: ث ذ ظ (tongue tip), ف (lower lip), ب م و (lips).</li>
+<li><b>Nose test.</b> Pinch the nose for a moment during a ghunnah: the sound is blocked, which proves it passes through the nose.</li>
+<li><b>Breath test.</b> A hand in front of the mouth feels the breath of the whispered letters (hams) and its absence in the voiced ones.</li>
+<li><b>Finger counting.</b> Fold one finger per count at an even pace. The count follows the pace of the recitation, never a clock.</li>
+</ul>
+</div>
+<div>
+<div class="h4 mt0">Groups and individuals</div>
+<ul class="dash small">
+<li>Chorus reading hides errors. Use it to build confidence, then always hear each student alone.</li>
+<li>Seat stronger readers next to beginners for pair practice of drills — not for correcting verses.</li>
+<li>Ask students to record their home practice and play one recording in class each week.</li>
+</ul>
+<div class="h4">Constructed drills</div>
+<p class="small">Syllable drills are printed in a separate typeface and labelled “not Qur'anic text”. Use them to isolate a sound and to demonstrate wrong sounds. Move to verses as soon as the sound is secure.</p>
+<div class="h4">Pace</div>
+<p class="small mb0">Teach in <i>taḥqīq</i> (slow), practise in <i>tadwīr</i> (moderate). Do not let speed come before accuracy; but do not keep a fluent student slow for ever.</p>
+</div>
+</div>
+{% endcall %}
+
+{# ------------------------------------------------------------ T3 #}
+{% call m.page("Course plan", P, id="t-plan") %}
+<div class="lesson-head"><div class="kicker"><span>T3</span><span class="lvl">· Teacher's Companion</span></div><h2>Course plan</h2></div>
+<p class="lead">A suggested progression of 32 sessions of 45–60 minutes, one or two per week. Slow down wherever the class needs it: the order matters more than the speed.</p>
+<table class="tbl-compact plan">
+<tr><th style="width:18mm">Sessions</th><th style="width:44mm">Lessons</th><th>Main target</th><th style="width:38mm">Assessment</th></tr>
+<tr><td>1–3</td><td>Part I · 1.1–1.6</td><td>Vowels, sukūn, shaddah, tanwīn and long vowels read with correct timing; the opening formulas.</td><td>Review I; read 112–114 with correct vowels</td></tr>
+<tr><td>4–8</td><td>Part II · 2.1–2.7</td><td>Every letter from its makhraj; the nine confused pairs separated.</td><td>Review II; letter-by-letter oral check</td></tr>
+<tr><td>9–11</td><td>Part III · 3.1–3.5</td><td>Heavy and light letters, qalqalah, the whistling and the other qualities.</td><td>Review III; qalqalah at verse ends</td></tr>
+<tr><td>12–18</td><td>Part IV · 4.1–4.10</td><td>Nūn, mīm, ghunnah, the lām of al-, two letters meeting.</td><td>Review IV; recite al-Masad and al-Naṣr</td></tr>
+<tr><td>19–21</td><td>Part V · 5.1–5.4</td><td>Rāʾ and the lām of Allah decided correctly, also at a stop.</td><td>Review V</td></tr>
+<tr><td>22–25</td><td>Part VI · 6.1–6.7</td><td>All madd lengths, consistently.</td><td>Review VI; madd hunt in a page of Juzʾ ʿAmma</td></tr>
+<tr><td>26–28</td><td>Part VII · 7.1–7.7</td><td>Stopping, starting, signs, hamzat al-waṣl, sakt, special words.</td><td>Review VII; special words heard and repeated</td></tr>
+<tr><td>29–31</td><td>Part VIII · 8.1–8.5</td><td>Al-Fātiḥah and five short sūrahs applied verse by verse, then read unmarked.</td><td>Recitation of each sūrah</td></tr>
+<tr><td>32</td><td>8.6–8.7</td><td>Final assessment and progress record.</td><td>Final assessment (Appendix A1)</td></tr>
+</table>
+<div class="cols-2 mt2">
+<div>
+{% call m.box("tip", "Spiral review") %}
+<p class="small mb0">Each session's warm-up revisits an earlier rule. From Part IV on, give one session in four to mixed revision using the sūrahs of Part VIII — students then meet every rule in context long before the masterclasses.</p>
+{% endcall %}
+</div>
+<div>
+{% call m.box("teacher", "Shorter and longer courses") %}
+<p class="small mb0"><b>Intensive (16 sessions):</b> pair the lessons of Parts I, III, V and VII; keep Parts II, IV and VI at full length. <b>Extended (a school year):</b> add one recitation session after every review, and work through Juzʾ ʿAmma with the masterclass method.</p>
+{% endcall %}
+</div>
+</div>
+{% endcall %}
+
+{# ------------------------------------------------------------ T4 lesson plans #}
+{% macro plans(rows) -%}
+<table class="tbl-compact lplan">
+<tr><th style="width:10mm">Lesson</th><th style="width:44mm">Demonstrate</th><th>Activity</th><th style="width:34mm">Check</th><th style="width:34mm">Home practice</th></tr>
+{% for r in rows %}<tr><td><b>{{ r[0] }}</b></td><td>{{ r[1] }}</td><td>{{ r[2] }}</td><td>{{ r[3] }}</td><td>{{ r[4] }}</td></tr>
+{% endfor %}
+</table>
+{%- endmacro %}
+
+{% call m.page("Lesson plans · Parts I–II", P, id="t-plans") %}
+<div class="lesson-head"><div class="kicker"><span>T4</span><span class="lvl">· Teacher's Companion</span></div><h2>Lesson plans</h2></div>
+<p class="small">Each plan follows the cycle in T2. The objective of each lesson is printed on its first page; exercise numbers refer to the lesson's own exercises.</p>
+<div class="h4">Part I · Foundations</div>
+{{ plans([
+ ("1.1", "Contrast a clear and a hidden error on constructed syllables.", "Sort examples into laḥn jalī / laḥn khafī; discuss why tajwīd protects meaning.", "Oral: one example of each kind of error", "Listen to a recognised reciter 10 minutes a day."),
+ ("1.2", "Vowel lengths with finger counts; shaddah as sukūn + vowel (constructed drill).", "Chorus and individual reading of the vowel and shaddah drills.", "Oral: each student reads a drill line alone", "Read the drills aloud daily."),
+ ("1.3", "Tanwīn against the long vowels: <i>-an</i> versus <i>ā</i>, two counts.", "Count every long vowel in al-Ikhlāṣ with the fingers.", "Oral: tanwīn and long vowels in 112", "Read al-Ikhlāṣ counting long vowels."),
+ ("1.4", "Point to each sign in a printed Muṣḥaf.", "Sign hunt in Sūrat al-Nabaʾ.", "Oral: name each sign found", "Find five signs in Juzʾ ʿAmma."),
+ ("1.5", "The four ways at the start of a sūrah; between two sūrahs, why joining the end to the basmalah and then stopping is not permitted.", "Pairs practise the ways; then the passage from al-Anfāl into al-Tawbah.", "Oral: start al-Falaq two ways", "Start every home recitation correctly."),
+ ("1.6", "—", "Review I in class; mark together.", "R1.1–R1.4", "Re-read weak lessons."),
+]) }}
+<div class="h4">Part II · Points of Articulation</div>
+{{ plans([
+ ("2.1", "Sound-flow diagram; sukūn test on each region.", "Point to the region on the map, then say the letter sākin after a hamzah.", "Oral: name the region of five letters", "Sukūn test on all 28 letters."),
+ ("2.2", "Jawf vowels; throat letters top to bottom.", "Pairs ح / ه and ع / ء, syllables then words.", "Oral: the throat pairs", "Throat drills, 5 minutes."),
+ ("2.3", "ق against ك; ج ش ي; the side of the tongue for ض.", "Minimal pairs ق / ك; ض checked one student at a time.", "Exercise 2.3 A", "Recite 1:7 slowly for ض."),
+ ("2.4", "Tip of the tongue: ل ن ر, ط د ت, ص س ز, ظ ذ ث.", "Mirror work for ث ذ ظ; whistling letters in sequence.", "Oral: the twelve tip letters", "Mirror practice daily."),
+ ("2.5", "ف and the lips; nose test for ghunnah.", "Lip-closure contrast ب م و; pinch-the-nose demonstration.", "Oral: ف ب م و", "Record ف and و words."),
+ ("2.6", "The nine confused pairs, one pair per demonstration.", "Listening discrimination: you say a word, they name the letter.", "Pair quiz", "Record each pair; compare with the model."),
+ ("2.7", "—", "Review II; letter-by-letter oral check.", "R2.1–R2.4", "Repeat any pair marked weak."),
+]) }}
+{% endcall %}
+
+{% call m.page("Lesson plans · Parts III–V", P) %}
+<div class="h4 mt0">Part III · Qualities of the Letters</div>
+{{ plans([
+ ("3.1", "Breath test for hams/jahr; stop the sound for shiddah, let it run for rakhāwah.", "Classify letters by feel, then check against the table.", "Exercise 3.1 A", "Learn the mnemonics."),
+ ("3.2", "Ṣafīr, līn, inḥirāf, takrīr (one tap only), tafashshī, istiṭālah.", "Demonstrate each quality on one letter; students imitate.", "Oral: one letter per quality", "Find each quality in al-Fātiḥah."),
+ ("3.3", "Qalqalah ṣughrā inside a word and kubrā at a stop — no added vowel.", "Stop on the verse ends of al-Ikhlāṣ and al-Falaq.", "Exercises 3.3 A–B", "Recite 112–113 stopping at each verse."),
+ ("3.4", "Read the table row by row.", "Find all heavy letters; find all qalqalah letters.", "Table quiz", "Learn the seven heavy letters."),
+ ("3.5", "—", "Review III.", "R3.1–R3.4", "—"),
+]) }}
+<div class="h4">Part IV · Nūn, Mīm and Ghunnah</div>
+{{ plans([
+ ("4.1", "Walk the nūn tree with one example per branch.", "Sort letters under the four rules.", "Exercise 4.1 A", "Learn the letters of each rule."),
+ ("4.2", "Throat letters after nūn: clear, short, no hold.", "Constructed drill, then verses.", "Oral: the lesson's verses", "Find iẓhār in al-Nabaʾ."),
+ ("4.3", "With and without ghunnah; the dunyā words; Yā-Sīn and Nūn.", "Two-word examples; the four words read clearly.", "Exercises 4.3 A–B", "Recite al-Zalzalah."),
+ ("4.4", "Light lip closure with two-count ghunnah.", "Constructed drill <i>anba · amba</i>, then the lesson's verses.", "Exercise 4.4 A", "Find iqlāb in Juzʾ ʿAmma."),
+ ("4.5", "Tongue approaches the next letter; heavy and light ghunnah.", "Fifteen letters in three groups.", "Exercises 4.5 A–B", "Recite al-Falaq for ikhfāʾ."),
+ ("4.6", "Three rules of mīm; care before ف and و.", "Two-word examples; listening discrimination.", "Exercises 4.6 A–B", "Recite al-Fīl."),
+ ("4.7", "Two counts on نّ and مّ; nose test.", "Count ghunnahs in al-Nās.", "Exercise 4.7 A", "Recite al-Nās."),
+ ("4.8", "Sun and moon lām; the lām of verbs.", "Sort al- words in al-Shams.", "Exercise 4.8 A", "Learn the moon-letter memory aid."),
+ ("4.9", "Mithlayn, mutajānisayn, mutaqāribayn.", "Examples from the lesson; spot the shaddah.", "Oral: name the meeting", "—"),
+ ("4.10", "—", "Review IV; recite al-Masad and al-Naṣr.", "R4.1–R4.5", "—"),
+]) }}
+<div class="h4">Part V · Heavy and Light Letters</div>
+{{ plans([
+ ("5.1", "Raise the back of the tongue; keep the lips neutral.", "Pairs س / ص, ت / ط, ذ / ظ, ك / ق.", "Oral: the four pairs", "Record the four pairs."),
+ ("5.2", "Walk the rāʾ tree; rāʾ at a stop.", "Classify every rāʾ in al-Qadr and al-ʿAṣr.", "Exercises 5.2 A–B", "Rāʾ hunt in a page."),
+ ("5.3", "Heavy after a/u or at a start; light after i.", "Join 112:1 to 112:2 and hear the change.", "Exercises 5.3 A–B", "Find the divine name in 112 and 2:255."),
+ ("5.4", "—", "Review V.", "R5.1–R5.4", "—"),
+]) }}
+{% endcall %}
+
+{% call m.page("Lesson plans · Parts VI–VIII", P) %}
+<div class="h4 mt0">Part VI · Lengthening</div>
+{{ plans([
+ ("6.1", "Finger counting; a count follows the pace.", "Two-count drill on natural madd; read 1:1–4.", "Oral: count 1:1–4", "Read al-Fātiḥah counting."),
+ ("6.2", "Muttaṣil and munfaṣil at the class length; badal 2.", "Hamzah hunt in al-Nabaʾ.", "Exercises 6.2 A–B", "Keep one length all week."),
+ ("6.3", "Lāzim 6; ʿāriḍ 2/4/6; līn at a stop.", "Read verse ends of al-Fātiḥah at one ʿāriḍ length.", "Exercise 6.3 A", "Choose and keep an ʿāriḍ length."),
+ ("6.4", "Stop on fatḥatān; ṣilah ṣughrā and kubrā.", "Find ʿiwaḍ and ṣilah in al-Fajr.", "Exercise 6.4 A", "—"),
+ ("6.5", "Letter names and their counts.", "Read 2:1, 19:1, 20:1, 36:1.", "Oral: the letter names", "Learn the two memory aids."),
+ ("6.6", "Read the madd chart.", "Name the madd in ten random words.", "Chart quiz", "—"),
+ ("6.7", "—", "Review VI; madd hunt.", "R6.1–R6.4", "—"),
+]) }}
+<div class="h4">Part VII · Stopping, Starting and Special Cases</div>
+{{ plans([
+ ("7.1", "Good and poor stopping points, using verse ends.", "Where may we stop? Discuss with the meaning.", "Oral: choose a stop", "—"),
+ ("7.2", "The stop tree: ة, fatḥatān, other endings, ṣilah.", "Stop on every word of a short verse.", "Exercise 7.2 A", "Stop correctly in 112–114."),
+ ("7.3", "The signs in a printed Muṣḥaf.", "Sign hunt; read through each sign.", "Exercise 7.3 A", "—"),
+ ("7.4", "Starting vowels of hamzat al-waṣl.", "Start on each word of the lesson table.", "Exercises 7.4 A–B", "—"),
+ ("7.5", "The four sakts, in context.", "Read each sakt: a brief pause without breath.", "Oral: the four places", "—"),
+ ("7.6", "Recite each special word; students repeat.", "Listen and repeat only.", "Progress record, line 18", "—"),
+ ("7.7", "—", "Review VII.", "R7.1–R7.4", "—"),
+]) }}
+<div class="h4">Part VIII · Practical Application</div>
+{{ plans([
+ ("8.1–8.5", "Recite the whole sūrah; then verse by verse with the notes.", "Students read each verse with the notes, then the unmarked version.", "Exercise 8.1 A; recitation", "Recite the sūrah daily; record once a week."),
+ ("8.6", "—", "Sign the progress record line by line.", "Progress record", "—"),
+ ("8.7", "—", "Final assessment (A1).", "Final assessment", "—"),
+]) }}
+{% endcall %}
+
+{# ------------------------------------------------------------ T5 diagnostic #}
+{% call m.page("Placement diagnostic", P, id="t-diagnostic") %}
+<div class="lesson-head"><div class="kicker"><span>T5</span><span class="lvl">· Teacher's Companion</span></div><h2>Placement diagnostic</h2></div>
+<p class="lead">Before the course, listen to each new student for ten minutes. The result tells you where to start and what to watch.</p>
+<table class="tbl-compact diag">
+<tr><th style="width:8mm"></th><th>Task</th><th style="width:56mm">Listen for</th><th style="width:30mm">If weak, start at</th></tr>
+<tr><td>1</td><td>Read al-Fātiḥah (1:1–7) from the Muṣḥaf.</td><td>Wrong vowels or letters; <span class="ar">ح</span>, <span class="ar">ع</span>, <span class="ar">ض</span>; madd lengths.</td><td>Part I, then II</td></tr>
+<tr><td>2</td><td>Say each pair with sukūn after a hamzah: ق ك · ح ه · ع ء · خ غ · ص س · ط ت · ض ظ · ذ ز · ث س (Lesson 2.6).</td><td>Two distinct sounds in every pair.</td><td>Part II</td></tr>
+<tr><td>3</td><td>Read al-Ikhlāṣ, stopping at each verse.</td><td>Qalqalah on the dāl; no vowel added.</td><td>Lesson 3.3</td></tr>
+<tr><td>4</td><td>Read al-Falaq and al-Nās.</td><td>Ikhfāʾ and ghunnah of two counts; one ʿāriḍ length.</td><td>Part IV</td></tr>
+<tr><td>5</td><td>Read al-Kawthar and al-ʿAṣr.</td><td>Heavy rāʾ at the stops; munfaṣil; badal.</td><td>Parts V–VI</td></tr>
+<tr><td>6</td><td>Start reading at 16:125 and at 79:17.</td><td>Correct starting vowel of hamzat al-waṣl.</td><td>Lesson 7.4</td></tr>
+</table>
+<div class="cols-2 mt2">
+<div>
+<div class="h4 mt0">Scoring each task</div>
+<table class="tbl-compact">
+<tr><td style="width:10mm"><b>3</b></td><td>Secure: no error, or one hidden error corrected at once.</td></tr>
+<tr><td><b>2</b></td><td>Developing: hidden errors, no clear error.</td></tr>
+<tr><td><b>1</b></td><td>Not yet: one or more clear errors.</td></tr>
+</table>
+<p class="small mt1">A student with 1 in task 1 or 2 starts at Part I whatever the other scores. A student with 3 in tasks 1–3 may begin at Part IV and revisit Parts II–III where T6 shows a need.</p>
+</div>
+<div>
+<div class="h4 mt0">Record</div>
+<table class="tbl-compact rec">
+<tr><th>Name</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>Start</th></tr>
+{% for i in range(8) %}<tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>{% endfor %}
+</table>
+</div>
+</div>
+{% endcall %}
+
+{% include "teacher/mistakes.j2" %}

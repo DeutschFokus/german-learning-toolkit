@@ -1,0 +1,10 @@
+{% extends "base.j2" %}
+{% import "macros.j2" as m %}
+{% block body %}
+{% include "student/front.j2" %}
+{% for part in parts %}
+{% if part == "part1" %}{% include "teacher/companion.j2" %}{% endif %}
+{% if part == "reference" %}{% include "teacher/appendix.j2" %}{% endif %}
+{% include "student/" ~ part ~ ".j2" %}
+{% endfor %}
+{% endblock %}
