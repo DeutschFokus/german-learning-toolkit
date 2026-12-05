@@ -821,10 +821,6 @@ def fig_course_map():
     save("course-map", svg(600, 186, marker_defs(PETROL3) + "".join(body), "The course in eight parts"))
 
 
-def fig_waqf_signs():
-    pass
-
-
 def main():
     fig_makharij_map()
     fig_regions()

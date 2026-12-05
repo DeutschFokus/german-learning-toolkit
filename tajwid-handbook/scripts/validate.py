@@ -21,6 +21,9 @@ ERRORS (block publication)
   B2  A bookmark title that is not the text of a heading (see scripts/outline.py).
   V1  A raster image in the PDF. The books are vector only; Chromium rasterises SVG
       <pattern> fills at 72 ppi, so draw repeated shapes as paths (build.lattice).
+  N1  A numbered mark in a verse study (the masterclasses) without a note of the same number.
+  D1  Arabic quoted in the project's documentation (README.md, PROJECT-STATUS.md,
+      docs/QA-REPORT.md, fonts/README.md, data/quran/README.md) that fails the Q3 test.
 
 WARNINGS (reviewed by hand; accepted ones are listed with reasons in data/mark-review.json)
   M1  A rule mark that the mechanical analyser does not confirm for that word.
@@ -131,6 +134,31 @@ def check_quran_elements(soup, errors, stats):
     stats["verified_elements"] = n
 
 
+def classify(run: str, terms: set[str]):
+    """Return (kind, ref) for a run of hand-set Arabic, or (None, reason) if it cannot be verified.
+
+    kind is "letters" (a letter form or a group of separate letters), "bare" (unvowelled letters),
+    "quran" (whole words found verbatim in the Qur'an; ref names the first verse) or "terms"
+    (a line of data/arabic-terms.txt). Unvowelled words are accepted only from the terms list.
+    """
+    short = all(len(BASE.findall(w)) <= 2 for w in run.split())
+    if len(BASE.findall(run)) <= 2:
+        return "letters", None
+    if not HARAKAT.search(run):
+        if short:
+            return "bare", None
+        return ("terms", None) if norm(run) in terms else (None, "unvowelled")
+    ref = find_in_quran(run)
+    if ref:
+        return "quran", ref
+    if norm(run) in terms:
+        return "terms", None
+    # a list of separate letters or short forms, e.g. "ق ط ب" with vowels
+    if short:
+        return "letters", None
+    return None, "unverified"
+
+
 def check_handset(soup, errors, stats, book):
     terms = load_terms()
     found = {"letters": set(), "quran": {}, "terms": set(), "bare": set(), "drill": set()}
@@ -147,34 +175,48 @@ def check_handset(soup, errors, stats, book):
             run = m.group(0).strip()
             if not BASE.search(run):
                 continue
-            n_base = len(BASE.findall(run))
-            if n_base <= 2:
-                found["letters"].add(run)
-                continue
-            if not HARAKAT.search(run):
-                # unvowelled: allowed only as a group of separate letters, or as an approved term
-                if all(len(BASE.findall(w)) <= 2 for w in run.split()):
-                    found["bare"].add(run)
-                elif norm(run) in terms:
-                    found["terms"].add(run)
-                else:
-                    errors.append(f"Q3 [{book}] unvowelled Arabic «{run}» in: {str(t).strip()[:90]}")
-                continue
-            ref = find_in_quran(run)
-            if ref:
-                found["quran"][run] = ref
-                continue
-            if norm(run) in terms:
-                found["terms"].add(run)
-                continue
-            # a list of separate letters or short forms, e.g. "قُطْبُ جَدٍّ" is a term; "ق ط ب" has no harakat
-            if all(len(BASE.findall(w)) <= 2 for w in run.split()):
-                found["letters"].add(run)
-                continue
-            ctx = str(t).strip()[:90]
-            errors.append(f"Q3 [{book}] unverified Arabic «{run}» in: {ctx}")
+            kind, info = classify(run, terms)
+            if kind == "quran":
+                found["quran"][run] = info
+            elif kind:
+                found[kind].add(run)
+            else:
+                errors.append(f"Q3 [{book}] {info} Arabic «{run}» in: {str(t).strip()[:90]}")
     stats["handset"] = {k: len(v) for k, v in found.items()}
     return found
+
+
+DOCS = ("README.md", "PROJECT-STATUS.md", "docs/QA-REPORT.md", "fonts/README.md", "data/quran/README.md")
+
+
+def check_docs(errors) -> int:
+    """D1: Arabic quoted in the documentation passes the same test as hand-set Arabic in the books."""
+    terms, n = load_terms(), 0
+    for name in DOCS:
+        p = ROOT / name
+        if not p.exists():
+            continue
+        for i, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+            for m in RUN.finditer(line):
+                run = m.group(0).strip()
+                if not BASE.search(run):
+                    continue
+                n += 1
+                kind, info = classify(run, terms)
+                if not kind:
+                    errors.append(f"D1 {name}:{i} {info} Arabic «{run}»")
+    return n
+
+
+def check_notes(soup, errors, book):
+    """N1: in a verse study, every numbered mark has a note with the same number."""
+    for r in soup.select(".vrow"):
+        nums = {w.get_text(strip=True) for w in r.select(".qv .wl") if w.get_text(strip=True).isdigit()}
+        have = {b.get_text(strip=True) for b in r.select(".notes .ln")}
+        missing = sorted(nums - have)
+        if missing:
+            ref = r.select_one("[data-ref]").get("data-ref")
+            errors.append(f"N1 [{book}] {ref}: numbered mark {', '.join(missing)} has no note")
 
 
 def check_marks(book, warnings, review):
@@ -298,6 +340,7 @@ def main():
         soup = BeautifulSoup((BUILD / f"{b}.html").read_text(encoding="utf-8"), "lxml")
         check_quran_elements(soup, errors, stats)
         handset_all[b] = check_handset(soup, errors, stats, b)
+        check_notes(soup, errors, b)
         check_marks(b, warnings, review)
         pdf = ROOT / "dist" / f"{BOOKS[b][0]}.pdf"
         check_layout(b, pdf, errors, warnings, stats)
@@ -305,10 +348,12 @@ def main():
         if b == "teacher":
             check_teacher(soup, warnings, stats)
         stats_all[b] = stats
+    n_docs = check_docs(errors)
 
     lines = ["# Validation report", ""]
     lines.append(f"Qur'anic text: {rep['sources']['verses']} verses; witness 1 mismatches {len(rep['sources']['witness1_mismatches'])}; "
                  f"witness 2 skeleton mismatches {len(rep['sources']['witness2_skeleton_mismatches'])}.")
+    lines.append(f"Documentation: {n_docs} runs of Arabic checked (D1).")
     lines.append("")
     for b, st in stats_all.items():
         lines.append(f"## {BOOKS[b][1]}")
@@ -328,7 +373,7 @@ def main():
         lines.append(f"## Reviewed analyser disagreements ({len(review)})")
         lines += [f"- {k}: {v}" for k, v in review.items()]
     (BUILD / "validation-report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print("\n".join(lines[:4]))
+    print("\n".join(lines[:5]))
     print(f"errors: {len(errors)}  warnings: {len(warnings)}  -> build/validation-report.md")
     for e in errors[:60]:
         print("  ", e)

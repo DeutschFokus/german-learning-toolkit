@@ -80,6 +80,8 @@ The build runs these steps:
 | F1 / F2 / F3 | Every font is embedded; no Arabic is set in a fallback font; no Type 3 font | error |
 | B1 / B2 | The PDF has bookmarks, and every bookmark title is a heading text | error |
 | V1 | The PDF contains no raster image | error |
+| N1 | In a verse study (the masterclasses), every numbered mark has a note with the same number | error |
+| D1 | Arabic quoted in the documentation (this README, `PROJECT-STATUS.md`, `docs/QA-REPORT.md`, `fonts/README.md`, `data/quran/README.md`) passes the Q3 test | error |
 | M1 | Each rule mark under a word is confirmed by the analyser (`tajwid_check.py`) or reviewed by hand in `data/mark-review.json` | warning |
 | P1 | Pages less than 40 % full | warning |
 | T1 | Teacher Edition: every exercise item has an answer | warning |
@@ -116,6 +118,8 @@ If you are sure the analyser is wrong, add the case to `data/mark-review.json` w
 text, which is wrapped automatically. Every Arabic run must be a letter group, words that occur verbatim in the
 Qur'an (which Q3 verifies), or a line in `data/arabic-terms.txt`. Add new terms there after checking them.
 Practice syllables go through `m.drill([...])`, which labels them "Constructed drill · not Qur'anic text".
+The same test covers Arabic quoted in the documentation (D1). Copy Qur'anic words there from the output of
+`python3 scripts/quran.py` or `scripts/words.py`; do not type them.
 
 **Pages are explicit.** Each `{% call m.page(...) %}` is one A4 page. If text no longer fits, the build reports
 the overflow (L1). Split the content across two pages; do not shrink the type. `render.js` fills in all page numbers.
