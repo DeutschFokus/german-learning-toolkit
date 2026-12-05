@@ -764,27 +764,25 @@ def fig_nun_spectrum():
 
 
 def fig_sound_flow():
+    """Shiddah, tawassut, rikhwah: one panel under each of the three columns of Lesson 3.1."""
     body = []
-    # shiddah / tawassut / rikhwah
-    groups = [("Shiddah · closure", "the sound is blocked, then released", "أ ج د ق ط ب ك ت", 0.0),
-              ("Tawassuṭ · in between", "partly blocked, partly flowing", "ل ن ع م ر", 0.5),
-              ("Rikhwah · flow", "the sound flows freely", "the other 16 letters", 1.0)]
-    for i, (t, d, ex, f) in enumerate(groups):
-        y = 14 + i * 46
-        body.append(text(0, y + 4, t, 9, PETROL, "start", 700))
-        body.append(text(0, y + 15, d, 7.2, MUTED))
-        body.append(f'<rect x="190" y="{y - 6}" width="200" height="18" rx="9" fill="#EEF0F2"/>')
-        wall = 190 + 200 * (0.35 if f < 1 else 2)
-        if f == 0:
-            body.append(f'<rect x="{190 + 70}" y="{y - 10}" width="8" height="26" fill="{PETROL}"/>')
-            body.append(f'<path d="M196,{y + 3} L254,{y + 3}" stroke="#2F67B1" stroke-width="3" marker-end="url(#ah-2F67B1)"/>')
-        elif f == 0.5:
-            body.append(f'<rect x="{190 + 70}" y="{y - 10}" width="8" height="12" fill="{PETROL}"/>')
-            body.append(f'<path d="M196,{y + 6} L380,{y + 6}" stroke="#2F67B1" stroke-width="2" stroke-dasharray="3 2" marker-end="url(#ah-2F67B1)"/>')
+    panels = [("blocked, then released", "wall"), ("partly blocked, partly flowing", "half"), ("flows freely", "open")]
+    pw, gap = 170, 25
+    for i, (label, kind) in enumerate(panels):
+        x = i * (pw + gap)
+        y = 8
+        body.append(f'<rect x="{x}" y="{y}" width="{pw}" height="18" rx="9" fill="#EEF0F2"/>')
+        wx = x + 104
+        if kind == "wall":
+            body.append(f'<rect x="{wx}" y="{y - 5}" width="8" height="28" fill="{PETROL}"/>')
+            body.append(f'<path d="M{x + 8},{y + 9} L{wx - 3},{y + 9}" stroke="#2F67B1" stroke-width="3" marker-end="url(#ah-2F67B1)"/>')
+        elif kind == "half":
+            body.append(f'<rect x="{wx}" y="{y - 5}" width="8" height="14" fill="{PETROL}"/>')
+            body.append(f'<path d="M{x + 8},{y + 13} L{x + pw - 6},{y + 13}" stroke="#2F67B1" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#ah-2F67B1)"/>')
         else:
-            body.append(f'<path d="M196,{y + 3} L382,{y + 3}" stroke="#2F67B1" stroke-width="3" marker-end="url(#ah-2F67B1)"/>')
-        body.append(artext(560, y + 7, ex, 15, PETROL, "end") if "the other" not in ex else text(560, y + 6, ex, 7.6, MUTED, "end"))
-    save("sound-flow", svg(560, 140, marker_defs("#2F67B1") + "".join(body), "Shiddah, tawassuṭ and rikhwah"))
+            body.append(f'<path d="M{x + 8},{y + 9} L{x + pw - 6},{y + 9}" stroke="#2F67B1" stroke-width="3" marker-end="url(#ah-2F67B1)"/>')
+        body.append(text(x, y + 38, label, 9, MUTED))
+    save("sound-flow", svg(560, 50, marker_defs("#2F67B1") + "".join(body), "Shiddah, tawassuṭ and rikhwah"))
 
 
 def fig_tafkhim_ladder():
