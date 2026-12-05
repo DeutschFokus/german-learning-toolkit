@@ -14,7 +14,7 @@
 <p class="lead">A <b>nūn sākinah</b> is a nūn with no vowel. <b>Tanwīn</b> is a nūn that is pronounced but not written as a letter: the doubled vowel sign at the end of a noun (<span class="ar">ـًا ـٍ ـٌ</span>) is read <i>-an, -in, -un</i>. For tajwīd both behave in exactly the same way.</p>
 <div class="h4">Four outcomes</div>
 <p>The nūn can be pronounced clearly (<b>iẓhār</b>), merged into the next letter (<b>idghām</b>), changed into a hidden mīm (<b>iqlāb</b>), or hidden (<b>ikhfāʾ</b>). Which one applies depends only on the <b>next pronounced letter</b> — in the same word or the next.</p>
-{% call m.box("convention", "How the Muṣḥaf shows it") %}
+{% call m.box("info", "How the Muṣḥaf shows it") %}
 <p class="small">In the Madīnah Muṣḥaf a nūn with a visible sukūn is read clearly. A nūn <i>without</i> a sukūn sign, or tanwīn whose two signs are offset, tells you it is merged or hidden. A small mīm (<span class="ar">ۢ</span>) marks iqlāb. These signs help, but learn the rule itself: the signs are a check, not a replacement.</p>
 {% endcall %}
 </div>
@@ -115,12 +115,12 @@
 {{ R.idgham_table() }}
 </div>
 <div>
-{% call m.box("exception", "The exception inside one word") %}
+{% call m.box("exception", "The exception inside one word", label="Advanced") %}
 <p class="small">If the nūn and the idghām letter are in the <b>same word</b>, there is no idghām: the nūn is read clearly (<i>iẓhār muṭlaq</i>). This happens in four words only:</p>
 <p class="center">{{ qinline("87:16/w4") }} · {{ qinline("13:4/w10") }} · {{ qinline("6:99/w23") }} · {{ qinline("61:4/w10") }}</p>
 <p class="small mb0">Merging here would make the words unrecognisable.</p>
 {% endcall %}
-{% call m.box("exception", "Two openings read with iẓhār") %}
+{% call m.box("exception", "Two openings read with iẓhār", label="Advanced") %}
 <p class="small mb0">In the reading of Ḥafṣ by the way of al-Shāṭibiyyah, the nūn at the end of the letter names <span class="ar">يسٓ</span> (36:1–2) and <span class="ar">نٓ</span> (68:1) is read <b>clearly</b> before the wāw that follows. Your teacher will show you these with the other opening letters (Lesson 6.5).</p>
 {% endcall %}
 </div>
@@ -200,7 +200,7 @@
 <li>Let the nasal sound flow for <b>two counts</b>.</li>
 <li>Release into the bāʾ.</li>
 </ol>
-{% call m.box("convention", "Light or firm lips?") %}
+{% call m.box("teacher", "Light or firm lips?", label="Teacher") %}
 <p class="small mb0">Teachers differ: some keep a small gap between the lips, others close them lightly. Both are taught in the reading of Ḥafṣ; this book follows the light closure. Follow your teacher. The same applies to ikhfāʾ shafawī (Lesson 4.6).</p>
 {% endcall %}
 </div>
@@ -397,7 +397,7 @@
 <tr><td><b>Mutaqāribayn</b></td><td>close makhraj or qualities</td><td>merged in set cases</td></tr>
 </table>
 <p class="small">In this reading the Muṣḥaf shows you the merge: the first letter has <b>no sukūn sign</b>, and the second has a <b>shaddah</b>. If the first letter shows a sukūn, it is read clearly.</p>
-{% call m.box("exception", "Not merged") %}
+{% call m.box("rule", "Not merged", label="Required") %}
 <p class="small mb0">A madd letter is never merged into the same letter: {{ qinline("26:96/w1-2") }} keeps its long ū. And at a pause sign or a sakt (Part VII) the two letters are read apart — e.g. {{ qinline("83:14/w2-3") }}.</p>
 {% endcall %}
 </div>
@@ -418,7 +418,7 @@
 {{ qv("4:158/w1-2", "1:mutaqaribayn=lām → rāʾ", size="sm") }}
 </div>
 <div>
-{% call m.box("convention", "Two partial merges") %}
+{% call m.box("exception", "Two partial merges", label="Advanced") %}
 <p class="small">In {{ qinline("5:28/w2") }} the ṭāʾ merges into tāʾ but its <b>heaviness (iṭbāq) stays</b>: an incomplete idghām. In <span class="ar">نَخْلُقكُّم</span> both a complete merge and one that keeps the qāf's raising are reported for Ḥafṣ; the complete merge is the more widely taught. Learn these from your teacher.</p>
 {% endcall %}
 </div>

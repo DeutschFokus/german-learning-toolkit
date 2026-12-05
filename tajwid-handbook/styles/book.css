@@ -246,6 +246,9 @@ a.xref { color: var(--petrol-2); border-bottom: .4pt solid var(--gold-2); }
 .badge { display: inline-block; font: 700 6pt/1 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; padding: .8mm 1.4mm;
          border-radius: .6mm; color: #fff; background: var(--petrol-3); vertical-align: middle; }
 .badge.req { background: var(--petrol); } .badge.opt { background: #3B4C8C; } .badge.adv { background: #7A3E8E; } .badge.tch { background: #9A6B00; }
+.badge.conv { background: var(--petrol-3); }
+.box .bt .bt-t { flex: 1 1 auto; }
+.box .bt .badge { flex: none; margin-left: 2mm; letter-spacing: .08em; }
 .check { list-style: none; padding: 0; }
 .check li { padding-left: 6mm; position: relative; margin-bottom: 1.3mm; }
 .check li::before { content: ""; position: absolute; left: 0; top: .6mm; width: 3.2mm; height: 3.2mm; border: .8pt solid var(--petrol); border-radius: .6mm; }

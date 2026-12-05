@@ -96,10 +96,10 @@
 {% for a in range(1, 8) %}{{ qv("1:%d" % a, size="sm", cap=False, center=True, ayah_no=True) }}{% endfor %}
 </div>
 <div class="cols-2 mt2">
-{% call m.box("convention", "Āmīn") %}
+{% call m.box("info", "Āmīn") %}
 <p class="small">Saying “āmīn” after al-Fātiḥah is a sunnah, but it is not part of the sūrah. Pause briefly after <span class="ar">ٱلضَّآلِّينَ</span> so the two are not joined.</p>
 {% endcall %}
-{% call m.box("teacher", "Recite to your teacher") %}
+{% call m.box("teacher", "Recite to your teacher", label="Teacher") %}
 <p class="small">Ask your teacher to listen specifically for: the ḥāʾ in verses 1–3, the ḍād in verse 7, and your ʿāriḍ consistency. Tick them off on the checklist on page <span class="pn" data-target="checklist"></span>.</p>
 {% endcall %}
 </div>

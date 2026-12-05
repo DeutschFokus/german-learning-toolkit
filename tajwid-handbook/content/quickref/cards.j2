@@ -101,7 +101,7 @@
 <div>{{ qv("97:5/w4", "4:qalqalah_sughra=Ṣughrā", size="sm") }}</div>
 <div class="qr-pad">{{ qv("112:1/w4", "4:qalqalah_kubra=Kubrā (stop)", size="sm") }}</div>
 </div>
-{% call m.box("convention", "A third level") %}
+{% call m.box("teacher", "A third level", label="Teacher") %}
 <p class="small mb0">Many teachers add a third, strongest level when stopping on a <b>doubled</b> qalqalah letter, as in <span class="ar">ٱلْحَقِّ</span>. A voweled qalqalah letter has no qalqalah.</p>
 {% endcall %}
 {% call m.box("mistake", "Two common mistakes") %}
@@ -127,12 +127,12 @@
 {{ fig("tree-nun", "<b>Decision tree.</b> Ask the questions in order; the first “yes” gives the rule.", width="152mm") }}
 <div class="cols-2">
 <div>
-{% call m.box("exception", "No idghām inside one word") %}
+{% call m.box("exception", "No idghām inside one word", label="Advanced") %}
 <p class="small mb0">If the nūn and the idghām letter are in the same word, the nūn stays clear: {{ qinline("87:16/w4") }} · {{ qinline("13:4/w10") }} · {{ qinline("6:99/w23") }} · {{ qinline("61:4/w10") }}.</p>
 {% endcall %}
 </div>
 <div>
-{% call m.box("exception", "Two openings read with iẓhār") %}
+{% call m.box("exception", "Two openings read with iẓhār", label="Advanced") %}
 <p class="small mb0">The nūn at the end of the letter names <span class="ar">يسٓ</span> (36:1–2) and <span class="ar">نٓ</span> (68:1) is read clearly before the wāw that follows (6.5).</p>
 {% endcall %}
 </div>
@@ -182,7 +182,7 @@
 {{ fig("madd-chart", "<b>Lengths</b> in the reading of Ḥafṣ by the way of al-Shāṭibiyyah. Solid bars: the length the handbook drills. Circles: other transmitted lengths, equally correct.", width="160mm") }}
 <div class="cols-2">
 <div>
-{% call m.box("convention", "Keep lengths in proportion") %}
+{% call m.box("rule", "Keep lengths in proportion", label="Required") %}
 <p class="small mb0">Within one recitation keep this order: lāzim (6) ≥ muttaṣil ≥ munfaṣil ≥ natural (2). Keep one length for each kind of madd all the way through; ask your teacher which combination to use.</p>
 {% endcall %}
 </div>

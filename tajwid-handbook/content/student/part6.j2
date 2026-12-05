@@ -60,7 +60,7 @@
 <tr><td><b>Munfaṣil</b><br><span class="small muted">separated · permitted</span></td><td>begins the next word</td><td>4 or 5</td></tr>
 <tr><td><b>Badal</b></td><td>comes <i>before</i> the madd</td><td>2</td></tr>
 </table>
-{% call m.box("convention", "Book convention: 4 counts") %}
+{% call m.box("convention", "Book convention: 4 counts", label="Convention") %}
 <p class="small mb0">This book drills muttaṣil and munfaṣil at <b>four</b>. Five is equally correct. What matters is that you choose one and keep it in the same recitation — and that muttaṣil is never shorter than munfaṣil.</p>
 {% endcall %}
 </div>
@@ -140,10 +140,10 @@
 {% call m.page("Madd and sukūn", P) %}
 <div class="cols-2">
 <div>
-{% call m.box("convention", "Choose and keep") %}
+{% call m.box("convention", "Choose and keep", label="Permitted") %}
 <p class="small">For ʿāriḍ and līn the three lengths are all correct. Choose one at the beginning of a recitation and keep it for every verse ending of the same kind. Many teachers ask that ʿāriḍ be at least as long as the madd you gave munfaṣil; follow your teacher.</p>
 {% endcall %}
-{% call m.box("exception", "Madd al-farq") %}
+{% call m.box("exception", "Madd al-farq", label="Advanced") %}
 <p class="small mb0">In three words a question hamzah is followed by the hamzat al-waṣl of al-: {{ qinline("6:143/w10") }} (also 6:144) and {{ qinline("10:59/w14") }} (also 27:59). Ḥafṣ lengthens the second hamzah with six counts to keep the question audible; easing it (<i>tashīl</i>) is also reported. Learn these from your teacher.</p>
 {% endcall %}
 </div>
@@ -195,7 +195,7 @@
 </div>
 <div class="cols-2">
 <div>
-{% call m.box("exception", "Exceptions in Ḥafṣ") %}
+{% call m.box("exception", "Exceptions in Ḥafṣ", label="Advanced") %}
 <p class="small mb0">No ṣilah when the next letter is sākin (<span class="ar">لَهُ ٱلْمُلْكُ</span>), nor when you stop on the hāʾ. Ḥafṣ adds ṣilah in {{ qinline("25:69/w7") }} although a yāʾ sākinah comes before it, and omits it in {{ qinline("39:7/w13") }} (39:7). Your teacher will point them out.</p>
 {% endcall %}
 </div>
@@ -235,7 +235,7 @@
 <div>{{ qv("19:1", "1:madd_lazim=Kāf, ṣād 6 · ʿayn 4/6", size="md") }}</div>
 <div>{{ qv("36:1", "1:madd_lazim=Sīn: 6", size="md") }}</div>
 </div>
-{% call m.box("convention", "Points for your teacher") %}
+{% call m.box("exception", "Points for your teacher", label="Advanced") %}
 <ul class="dash small mb0">
 <li><span class="ar">كٓهيعٓصٓ</span>: <i>kāf hā yā ʿayn ṣād</i> — kāf 6, hā 2, yā 2, ʿayn 4 or 6, ṣād 6; the nūn of <i>ʿayn</i> is hidden before ṣād.</li>
 <li><span class="ar">الٓمٓ</span> at the start of Āl ʿImrān (3:1), joined to <span class="ar">ٱللَّهُ</span>: the final mīm takes a fatḥah, and its madd may be 6 or 2.</li>
@@ -253,7 +253,7 @@
 <p class="lead">Two questions decide every madd: <b>what follows</b> the madd letter (hamzah, sukūn, or nothing), and <b>is it permanent</b> or caused by stopping?</p>
 {{ fig("tree-madd", "<b>Deciding a madd.</b> Check what comes after the madd letter first; only if nothing does, look before it.", width="168mm") }}
 {{ fig("madd-chart", "<b>Lengths</b> in the reading of Ḥafṣ by the way of al-Shāṭibiyyah. Solid bars: the length this book drills. Circles: other transmitted lengths, equally correct.", width="168mm") }}
-{% call m.box("convention", "Keeping lengths in proportion") %}
+{% call m.box("rule", "Keeping lengths in proportion", label="Required") %}
 <p class="small mb0">Whatever lengths you choose, keep this order in one recitation: lāzim (6) ≥ muttaṣil ≥ munfaṣil ≥ natural (2). Ask your teacher which combinations they want you to use.</p>
 {% endcall %}
 {% endcall %}

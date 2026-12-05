@@ -65,8 +65,13 @@
 {% if objective %}<div class="objective"><div class="lab">You will be able to</div><div class="txt">{{ objective }}</div></div>{% endif %}
 {%- endmacro %}
 
-{% macro box(kind, title) -%}
-<div class="box {{ kind }}"><div class="bt">{{ icon(kind) }}{{ title|arwrap }}</div>{{ caller() }}</div>
+{# label: one of the five ruling labels (see shared/tables.j2, labels_table). A rule without a label is Required. #}
+{% macro box(kind, title, label=None) -%}
+<div class="box {{ kind }}"><div class="bt">{{ icon(kind) }}<span class="bt-t">{{ title|arwrap }}</span>{% if label %}{{ badge(label) }}{% endif %}</div>{{ caller() }}</div>
+{%- endmacro %}
+
+{% macro badge(label) -%}
+<span class="badge {{ {'Required': 'req', 'Permitted': 'opt', 'Convention': 'conv', 'Advanced': 'adv', 'Teacher': 'tch'}[label] }}">{{ label }}</span>
 {%- endmacro %}
 
 {% macro icon(kind) -%}
