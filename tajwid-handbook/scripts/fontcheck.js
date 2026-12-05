@@ -20,7 +20,7 @@ const { chromium } = require('playwright');
       if (hasArText) {
         try {
           const r = await client.send('CSS.getPlatformFontsForNode', { nodeId: n.nodeId });
-          const ALLOWED = /^(Amiri|Amiri Quran|Inter|Source Serif 4)$/;
+          const ALLOWED = /^(Amiri|Amiri Quran|Inter|Source Serif( 4| Lead| Subhead| Display| Op\d+)?)$/;  // static instances: scripts/fonts.py
           const amiri = r.fonts.filter(f => /Amiri/.test(f.familyName)).reduce((a, f) => a + f.glyphCount, 0);
           const fallback = r.fonts.filter(f => !ALLOWED.test(f.familyName) && f.glyphCount > 0);
           if (fallback.length || amiri === 0) {

@@ -5,9 +5,8 @@
 @font-face { font-family: "Amiri Quran"; src: url("../fonts/AmiriQuran-Regular.ttf"); }
 @font-face { font-family: "Amiri"; src: url("../fonts/Amiri-Regular.ttf"); font-weight: 400; }
 @font-face { font-family: "Amiri"; src: url("../fonts/Amiri-Bold.ttf"); font-weight: 700; }
-@font-face { font-family: "Source Serif"; src: url("../fonts/SourceSerif4.ttf"); font-weight: 200 900; font-style: normal; }
-@font-face { font-family: "Source Serif"; src: url("../fonts/SourceSerif4-Italic.ttf"); font-weight: 200 900; font-style: italic; }
-@font-face { font-family: "Inter"; src: url("../fonts/Inter.ttf"); font-weight: 100 900; }
+/* Source Serif and Inter: static instances in styles/fonts.css, cut by scripts/fonts.py from the
+   variable masters (a variable font would be written to the PDF as a Type 3 font). */
 
 :root {
   /* core palette */
@@ -50,6 +49,9 @@
 
   /* type */
   --f-serif: "Source Serif", "Amiri", serif;
+  --f-serif-lead: "Source Serif Lead", "Source Serif", "Amiri", serif;      /* optical size 20 */
+  --f-serif-subhead: "Source Serif Subhead", "Source Serif", "Amiri", serif; /* optical size 30 */
+  --f-serif-display: "Source Serif Display", "Source Serif", "Amiri", serif; /* optical size 60 */
   --f-sans: "Inter", sans-serif;
   --f-ar: "Amiri", serif;
   --f-quran: "Amiri Quran", "Amiri", serif;

@@ -7,7 +7,7 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; background: #8a8f94; }
 body { font-family: var(--f-serif); font-size: var(--fs-body); line-height: var(--lh-body);
-       color: var(--ink); font-optical-sizing: auto; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+       color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact;
        font-variant-numeric: lining-nums; hyphens: manual; }
 @media screen { .page { margin: 8mm auto; box-shadow: 0 2px 12px rgba(0,0,0,.25); } }
 
@@ -27,12 +27,13 @@ body { font-family: var(--f-serif); font-size: var(--fs-body); line-height: var(
 
 /* ---------- typography ---------- */
 h1, h2, .h2, .h3, .h4 { font-family: var(--f-serif); color: var(--petrol); margin: 0; font-weight: 600; }
-h1 { font-size: 30pt; line-height: 1.04; letter-spacing: -.012em; font-variation-settings: "opsz" 60; }
-h2 { font-size: 22pt; line-height: 1.08; letter-spacing: -.01em; font-variation-settings: "opsz" 60; }
-.h3 { font-size: 12.6pt; line-height: 1.2; margin: 4.2mm 0 1.4mm; font-variation-settings: "opsz" 30; }
+h1, h2 { font-family: var(--f-serif-display); }
+h1 { font-size: 30pt; line-height: 1.04; letter-spacing: -.012em; }
+h2 { font-size: 22pt; line-height: 1.08; letter-spacing: -.01em; }
+.h3 { font-family: var(--f-serif-subhead); font-size: 12.6pt; line-height: 1.2; margin: 4.2mm 0 1.4mm; }
 .h4 { font: 700 7.2pt/1.2 var(--f-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--petrol-2); margin: 3mm 0 1.2mm; }
 p { margin: 0 0 2mm; }
-.lead { font-size: 11.6pt; line-height: 1.42; color: var(--petrol); font-variation-settings: "opsz" 20; margin-bottom: 3mm; }
+.lead { font-family: var(--f-serif-lead); font-size: 11.6pt; line-height: 1.42; color: var(--petrol); margin-bottom: 3mm; }
 .small { font-size: var(--fs-small); line-height: 1.42; }
 .muted { color: var(--muted); }
 .kicker { font: 700 7pt/1 var(--f-sans); letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin-bottom: 2.2mm; }
@@ -214,7 +215,7 @@ figure.fig figcaption b { color: var(--petrol); }
 .opener .op-list { columns: 2; column-gap: 10mm; border-top: .6pt solid rgba(201,174,118,.55); padding-top: 4mm; }
 .opener .op-list div { break-inside: avoid; font: 400 8.6pt/1.35 var(--f-sans); color: #E8EEEC; margin-bottom: 2.2mm; display: flex; gap: 3mm; }
 .opener .op-list span { color: var(--gold-2); font-weight: 700; min-width: 8mm; }
-.opener .op-num { position: absolute; right: 20mm; top: 20mm; font: 300 120pt/1 var(--f-serif); color: rgba(201,174,118,.22); font-variation-settings: "opsz" 60; }
+.opener .op-num { position: absolute; right: 20mm; top: 20mm; font: 300 120pt/1 var(--f-serif-display); color: rgba(201,174,118,.22); }
 
 /* ---------- toc ---------- */
 .toc-part { margin-bottom: 3mm; break-inside: avoid; }
@@ -275,7 +276,7 @@ a.xref { color: var(--petrol-2); border-bottom: .4pt solid var(--gold-2); }
 .cover .cv-ar { position: absolute; left: 22mm; right: 22mm; top: 70mm; font-family: var(--f-ar); font-size: 64pt; line-height: 1.5; direction: rtl; text-align: center; color: var(--gold-2); }
 .cover .cv-title { position: absolute; left: 22mm; right: 22mm; top: 128mm; text-align: center; }
 .cover .cv-title h1 { color: var(--ivory); font-size: 46pt; font-weight: 500; letter-spacing: -.01em; }
-.cover .cv-title .sub { font: 400 12.5pt/1.45 var(--f-serif); font-style: italic; color: #D7E2E0; margin-top: 5mm; }
+.cover .cv-title .sub { font: 400 12.5pt/1.45 var(--f-serif-lead); font-style: italic; color: #D7E2E0; margin-top: 5mm; }
 .cover .cv-ed { position: absolute; left: 0; right: 0; top: 188mm; text-align: center; }
 .cover .cv-ed span { display: inline-block; border: .7pt solid var(--gold-2); color: var(--gold-2); font: 700 8pt/1 var(--f-sans); letter-spacing: .28em; text-transform: uppercase; padding: 2.6mm 6mm; }
 .cover .cv-foot { position: absolute; left: 22mm; right: 22mm; bottom: 24mm; display: flex; justify-content: space-between; align-items: flex-end; font: 400 7.6pt/1.5 var(--f-sans); color: #BFD0CD; border-top: .5pt solid rgba(201,174,118,.5); padding-top: 4mm; }

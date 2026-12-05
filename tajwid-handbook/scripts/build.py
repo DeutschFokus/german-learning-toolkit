@@ -2,7 +2,7 @@
 """Build the Tajwid Master Handbook.
 
   python3 scripts/build.py              # all books
-  python3 scripts/build.py student      # one book (student | teacher | quickref | prototype)
+  python3 scripts/build.py student      # one book (student | teacher | quickref)
 
 Steps: figures -> Jinja templates -> HTML (build/) -> Chromium PDF (dist/)
 -> PNG page previews (build/png/<book>/) -> validation report (build/).
@@ -27,7 +27,6 @@ BOOKS = {
     "student": ("Tajwid-Master-Handbook-Student-Edition", "Tajwīd Master Handbook · Student Edition"),
     "teacher": ("Tajwid-Master-Handbook-Teacher-Edition", "Tajwīd Master Handbook · Teacher Edition"),
     "quickref": ("Tajwid-Quick-Reference-Guide", "Tajwīd Quick Reference Guide"),
-    "prototype": ("prototype", "Prototype"),
 }
 
 LABELS = {
@@ -288,7 +287,7 @@ def render_book(key: str):
     CURRENT["book"] = key
     env = build_env()
     env.globals["book_short"] = {"student": "Tajwīd Master Handbook", "teacher": "Tajwīd Master Handbook · Teacher Edition",
-                                 "quickref": "Tajwīd Quick Reference", "prototype": "Tajwīd Master Handbook"}[key]
+                                 "quickref": "Tajwīd Quick Reference"}[key]
     env.globals["T"] = key == "teacher"
     tpl = env.get_template(f"{key}.j2")
     parts = [p for p in PARTS if (ROOT / "content" / "student" / f"{p}.j2").exists()]
@@ -301,6 +300,8 @@ def render_book(key: str):
 
 def main():
     keys = sys.argv[1:] or ["student", "teacher", "quickref"]
+    import fonts  # static instances of the variable fonts (see scripts/fonts.py)
+    fonts.build()
     subprocess.run([sys.executable, str(ROOT / "scripts" / "figures.py")], check=True)
     for k in keys:
         LOG.clear()

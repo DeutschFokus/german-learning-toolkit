@@ -14,6 +14,9 @@ ERRORS (block publication)
   L1  Page overflow, or a cross-reference / link target that does not exist.
   F1  A font that is not embedded in the PDF.
   F2  Arabic text rendered in a fallback font instead of Amiri / Amiri Quran.
+  F3  A Type 3 font in the PDF (Chromium writes variable fonts as Type 3; use the
+      static instances from scripts/fonts.py).
+  B1  A PDF without bookmarks.
 
 WARNINGS (reviewed by hand; accepted ones are listed with reasons in data/mark-review.json)
   M1  A rule mark that the mechanical analyser does not confirm for that word.
@@ -216,11 +219,17 @@ def check_layout(book, pdf, errors, warnings, stats):
             fonts.append(parts[0])
             if emb != "yes":
                 errors.append(f"F1 font not embedded: {parts[0]}")
+            if " Type 3 " in f" {line} ":
+                errors.append(f"F3 Type 3 font: {parts[0]}")
     stats["fonts"] = sorted(set(re.sub(r"^[A-Z]{6}\+", "", f) for f in fonts))
     try:
         from pypdf import PdfReader
         r = PdfReader(str(pdf))
-        stats["bookmarks"] = len(r.outline) if r.outline else 0
+        def count(o):
+            return sum(count(x) if isinstance(x, list) else 1 for x in o)
+        stats["bookmarks"] = count(r.outline) if r.outline else 0
+        if not stats["bookmarks"]:
+            errors.append("B1 the PDF has no bookmarks")
         stats["links"] = sum(len([a for a in (p.get("/Annots") or []) if a.get_object().get("/Subtype") == "/Link"]) for p in r.pages)
     except Exception as ex:  # pragma: no cover
         warnings.append(f"PDF inspection failed: {ex}")
