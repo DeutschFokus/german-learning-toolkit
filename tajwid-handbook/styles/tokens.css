@@ -5,8 +5,9 @@
 @font-face { font-family: "Amiri Quran"; src: url("../fonts/AmiriQuran-Regular.ttf"); }
 @font-face { font-family: "Amiri"; src: url("../fonts/Amiri-Regular.ttf"); font-weight: 400; }
 @font-face { font-family: "Amiri"; src: url("../fonts/Amiri-Bold.ttf"); font-weight: 700; }
-/* Source Serif and Inter: static instances in styles/fonts.css, cut by scripts/fonts.py from the
-   variable masters (a variable font would be written to the PDF as a Type 3 font). */
+/* Source Serif 4 and Inter: static instances in styles/fonts.css, cut by scripts/fonts.py from the
+   variable masters (a variable font would be written to the PDF as a Type 3 font). The Source
+   Serif 4 instances are named "Handbook Serif": the font reserves the name "Source" (OFL 1.1). */
 
 :root {
   /* core palette */
@@ -48,10 +49,10 @@
   --t-convention: #EEF0F7;
 
   /* type */
-  --f-serif: "Source Serif", "Amiri", serif;
-  --f-serif-lead: "Source Serif Lead", "Source Serif", "Amiri", serif;      /* optical size 20 */
-  --f-serif-subhead: "Source Serif Subhead", "Source Serif", "Amiri", serif; /* optical size 30 */
-  --f-serif-display: "Source Serif Display", "Source Serif", "Amiri", serif; /* optical size 60 */
+  --f-serif: "Handbook Serif", "Amiri", serif;                                /* Source Serif 4, renamed */
+  --f-serif-lead: "Handbook Serif Lead", "Handbook Serif", "Amiri", serif;      /* optical size 20 */
+  --f-serif-subhead: "Handbook Serif Subhead", "Handbook Serif", "Amiri", serif; /* optical size 30 */
+  --f-serif-display: "Handbook Serif Display", "Handbook Serif", "Amiri", serif; /* optical size 60 */
   --f-sans: "Inter", sans-serif;
   --f-ar: "Amiri", serif;
   --f-quran: "Amiri Quran", "Amiri", serif;

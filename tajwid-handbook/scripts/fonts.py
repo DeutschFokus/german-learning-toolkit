@@ -4,8 +4,13 @@
 Chromium writes a variable font into a PDF as a Type 3 font: glyph procedures
 without hinting, which screen viewers draw less crisply and print preflight
 checks often reject. The books therefore use static instances cut from the
-variable masters in fonts/. SIL OFL 1.1 allows this, and neither licence
-reserves a font name.
+variable masters in fonts/. The SIL OFL 1.1 allows this.
+
+Names. Source Serif 4 declares "Reserved Font Name 'Source'" in its copyright
+notice (name ID 0), and OFL condition 3 forbids a Modified Version to use a
+Reserved Font Name. Its instances are therefore named "Handbook Serif"; the
+copyright and licence records of the master are kept in every instance. Inter
+reserves no name, and its instances keep it.
 
     python3 scripts/fonts.py [--force]
 
@@ -16,12 +21,12 @@ master font or the fontTools version changes.
 Optical size. The masters have an "opsz" axis that Chromium would set from
 the font size. Static fonts cannot follow the size, so each text role gets the
 instance nearest to the sizes it is set in:
-  Source Serif          opsz 12  running text, tables, captions (7-12 pt)
-                        opsz 20  only weight 300: large numerals in figures
-  Source Serif Lead     opsz 20  lead paragraphs, cover subtitle (11-13 pt)
-  Source Serif Subhead  opsz 30  .h3 sub-heads
-  Source Serif Display  opsz 60  h1, h2, part numbers
-  Inter                 opsz 14  all sans text (set below 14 px)
+  Handbook Serif          opsz 12  running text, tables, captions (7-12 pt)
+  Handbook Serif Op20     opsz 20  only weight 300: large numerals in figures
+  Handbook Serif Lead     opsz 20  lead paragraphs, cover subtitle (11-13 pt)
+  Handbook Serif Subhead  opsz 30  .h3 sub-heads
+  Handbook Serif Display  opsz 60  h1, h2, part numbers
+  Inter                   opsz 14  all sans text (set below 14 px)
 """
 from __future__ import annotations
 
@@ -39,15 +44,17 @@ SRC = ROOT / "fonts"
 OUT = SRC / "static"
 CSS = ROOT / "styles" / "fonts.css"
 
+SERIF = "Handbook Serif"  # instances of Source Serif 4, renamed (see above)
+
 # (CSS family, master file, style, opsz, weights)
 FAMILIES = [
-    ("Source Serif", "SourceSerif4.ttf", "normal", 12, [400, 600, 650, 700]),
-    ("Source Serif", "SourceSerif4-Italic.ttf", "italic", 12, [400, 650]),
-    ("Source Serif", "SourceSerif4.ttf", "normal", 20, [300]),
-    ("Source Serif Lead", "SourceSerif4.ttf", "normal", 20, [400, 650]),
-    ("Source Serif Lead", "SourceSerif4-Italic.ttf", "italic", 20, [400]),
-    ("Source Serif Subhead", "SourceSerif4.ttf", "normal", 30, [600]),
-    ("Source Serif Display", "SourceSerif4.ttf", "normal", 60, [300, 500, 600]),
+    (SERIF, "SourceSerif4.ttf", "normal", 12, [400, 600, 650, 700]),
+    (SERIF, "SourceSerif4-Italic.ttf", "italic", 12, [400, 650]),
+    (SERIF, "SourceSerif4.ttf", "normal", 20, [300]),
+    (SERIF + " Lead", "SourceSerif4.ttf", "normal", 20, [400, 650]),
+    (SERIF + " Lead", "SourceSerif4-Italic.ttf", "italic", 20, [400]),
+    (SERIF + " Subhead", "SourceSerif4.ttf", "normal", 30, [600]),
+    (SERIF + " Display", "SourceSerif4.ttf", "normal", 60, [300, 500, 600]),
     ("Inter", "Inter.ttf", "normal", 14, [400, 500, 600, 650, 700]),
 ]
 
@@ -56,7 +63,7 @@ def instances():
     for family, master, style, opsz, weights in FAMILIES:
         for w in weights:
             slug = family.lower().replace(" ", "-")
-            name = f"{slug}-{style}-{w}" + (f"-op{opsz}" if family == "Source Serif" and opsz != 12 else "")
+            name = f"{slug}-{style}-{w}" + (f"-op{opsz}" if family == SERIF and opsz != 12 else "")
             yield dict(family=family, master=master, style=style, opsz=opsz, weight=w, file=f"{name}.ttf")
 
 
@@ -70,7 +77,7 @@ def spec_hash() -> str:
 
 def set_names(font: TTFont, inst: dict) -> None:
     """Give each instance its own family / PostScript name, so the PDF lists it honestly."""
-    family = inst["family"] + ("" if inst["opsz"] in (12, 14) or inst["family"] != "Source Serif" else f" Op{inst['opsz']}")
+    family = inst["family"] + ("" if inst["opsz"] in (12, 14) or inst["family"] != SERIF else f" Op{inst['opsz']}")
     sub = f"W{inst['weight']}" + (" Italic" if inst["style"] == "italic" else "")
     ps = (family.replace(" ", "") + "-" + sub.replace(" ", ""))[:63]
     name = font["name"]

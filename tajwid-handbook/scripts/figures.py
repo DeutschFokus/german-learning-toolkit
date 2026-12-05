@@ -32,7 +32,7 @@ C = {"izhar": "#2F67B1", "idgham_g": "#2C8A55", "idgham_ng": "#737A83", "iqlab":
      "ghunnah": "#C2185B", "qalqalah": "#D4761F", "madd": "#B0313F", "heavy": "#6B4226", "light": "#3E86B8"}
 
 SANS = "Inter, sans-serif"
-SERIF = "'Source Serif', serif"
+SERIF = "'Handbook Serif', 'Source Serif 4', serif"  # in the books: the static instances (scripts/fonts.py)
 AR = "Amiri, serif"
 
 
