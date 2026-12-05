@@ -1,0 +1,9 @@
+# Python 3.10 or newer. Tested with Python 3.13 and the versions in brackets.
+jinja2>=3.1          # templates                                  [3.1.6]
+markupsafe>=3.0      #                                            [3.0.3]
+beautifulsoup4>=4.12 # validation (scripts/validate.py)           [4.15.0]
+lxml>=5.0            # HTML parser for BeautifulSoup              [6.1.3]
+pypdf>=6.0           # bookmarks, incremental update, checks      [6.17.0]
+fonttools>=4.50      # static font instances (scripts/fonts.py)   [4.69.1]
+pypdfium2>=4.30      # page previews for visual QA only           [5.14.0]
+pillow>=10.0         # contact sheets for visual QA only          [13.0.0]

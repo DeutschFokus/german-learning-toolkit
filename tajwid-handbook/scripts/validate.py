@@ -8,9 +8,10 @@ Writes build/validation-report.md and exits non-zero on any ERROR.
 ERRORS (block publication)
   Q1  Qur'anic source witnesses disagree with the primary text.
   Q2  A printed verse/excerpt (any element with data-ref) differs from the verified text.
-  Q3  Hand-set Arabic outside a verified element that is neither (a) a letter form,
-      (b) a run of whole words found verbatim in the Qur'an, nor (c) an approved
-      non-Qur'anic term listed in data/arabic-terms.txt.
+  Q3  Hand-set Arabic outside a verified element that is neither (a) a letter form or
+      group of separate letters, (b) a run of whole words found verbatim in the Qur'an,
+      nor (c) an approved non-Qur'anic term listed in data/arabic-terms.txt. Unvowelled
+      words are accepted only from the terms list.
   L1  Page overflow, or a cross-reference / link target that does not exist.
   F1  A font that is not embedded in the PDF.
   F2  Arabic text rendered in a fallback font instead of Amiri / Amiri Quran.
@@ -151,7 +152,13 @@ def check_handset(soup, errors, stats, book):
                 found["letters"].add(run)
                 continue
             if not HARAKAT.search(run):
-                found["bare"].add(run)
+                # unvowelled: allowed only as a group of separate letters, or as an approved term
+                if all(len(BASE.findall(w)) <= 2 for w in run.split()):
+                    found["bare"].add(run)
+                elif norm(run) in terms:
+                    found["terms"].add(run)
+                else:
+                    errors.append(f"Q3 [{book}] unvowelled Arabic «{run}» in: {str(t).strip()[:90]}")
                 continue
             ref = find_in_quran(run)
             if ref:

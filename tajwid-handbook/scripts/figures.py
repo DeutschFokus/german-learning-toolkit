@@ -283,17 +283,17 @@ def fig_throat():
     body.append(f'<rect x="80" y="20" width="50" height="250" fill="#fff"/>')
     body.append(arrow_path("M105,262 L105,30", PETROL3, 1.6, True, "4 3"))
     body.append(text(105, 13, "towards the mouth", 11, MUTED, "middle"))
-    levels = [(70, "أدنى الحلق", "Adnā al-ḥalq · nearest the mouth", "غ  خ", "Friction high in the throat, near the uvula. Ghayn voiced, khāʾ voiceless."),
-              (145, "وسط الحلق", "Wasaṭ al-ḥalq · middle throat", "ع  ح", "The throat narrows in the middle. ʿAyn voiced and tight; ḥāʾ an airy, voiceless friction."),
-              (222, "أقصى الحلق", "Aqṣā al-ḥalq · deepest", "ء  ه", "At the vocal folds. Hamzah a clean closure and release; hāʾ open breath.")]
+    levels = [(70, "أَدْنَى الحَلْقِ", "Adnā al-ḥalq · nearest the mouth", "غ  خ", "Friction high in the throat, near the uvula. Ghayn voiced, khāʾ voiceless."),
+              (145, "وَسَطُ الحَلْقِ", "Wasaṭ al-ḥalq · middle throat", "ع  ح", "The throat narrows in the middle. ʿAyn voiced and tight; ḥāʾ an airy, voiceless friction."),
+              (222, "أَقْصَى الحَلْقِ", "Aqṣā al-ḥalq · deepest", "ء  ه", "At the vocal folds. Hamzah a clean closure and release; hāʾ open breath.")]
     cols = ["#5B8FCB", "#2F67B1", "#1B4A86"]
     for (y, ar, lab, letters, desc), col in zip(levels, cols):
         body.append(f'<rect x="80" y="{y - 22}" width="50" height="44" fill="{col}" fill-opacity=".18"/>')
         body.append(f'<line x1="80" y1="{y}" x2="130" y2="{y}" stroke="{col}" stroke-width="2"/>')
         body.append(artext(36, y + 9, letters, 26, col, "middle"))
         body.append(f'<line x1="150" y1="{y}" x2="170" y2="{y}" stroke="{col}" stroke-width=".8"/>')
-        body.append(artext(178, y - 4, ar, 20, col, "start"))
-        body.append(text(178, y + 18, lab.split(" · ")[1].capitalize(), 15, PETROL, "start", 650))
+        body.append(artext(178, y - 8, ar, 20, col, "start"))  # room for the kasrah above the English label
+        body.append(text(178, y + 21, lab.split(" · ")[1].capitalize(), 15, PETROL, "start", 650))
     save("throat-levels", svg(330, 280, "".join(body), "The three levels of the throat"))
 
 
