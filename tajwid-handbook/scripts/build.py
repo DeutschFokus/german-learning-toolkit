@@ -237,6 +237,26 @@ def fig(name: str, caption: str | None = None, width: str | None = None, cls: st
     return Markup(f'<figure class="fig {cls}"{style} data-fig="{name}">{svg}{cap}</figure>')
 
 
+_STARS = ([(13, 0), (16.8, 9.2), (26, 13), (16.8, 16.8), (13, 26), (9.2, 16.8), (0, 13), (9.2, 9.2)],
+          [(3.8, 3.8), (13, 7.6), (22.2, 3.8), (18.4, 13), (22.2, 22.2), (13, 18.4), (3.8, 22.2), (7.6, 13)])
+
+
+def lattice(op: str = ".20", w: int = 210, h: int = 297, size: int = 26):
+    """The eight-point lattice of the cover and part openers, as plain vector paths.
+
+    An SVG <pattern> fill would be rasterised by Chromium's PDF backend (at 72 ppi), so the
+    tiles are drawn out: one path for the stars and one for the circles, covering w x h."""
+    stars, rings, r = [], [], 3.2
+    for row in range(-(-h // size)):
+        for col in range(-(-w // size)):
+            x, y = col * size, row * size
+            for star in _STARS:
+                stars.append("M" + "L".join(f"{round(x + px, 2):g} {round(y + py, 2):g}" for px, py in star) + "Z")
+            rings.append(f"M{round(x + 13 - r, 2):g} {y + 13}a{r} {r} 0 1 0 {2 * r:g} 0a{r} {r} 0 1 0 {-2 * r:g} 0")
+    return Markup(f'<g fill="none" stroke="#C9AE76" stroke-opacity="{op}" stroke-width=".35">'
+                  f'<path d="{"".join(stars)}"/><path d="{"".join(rings)}"/></g>')
+
+
 def qref(ref: str):
     """Short caption-less reference label for exercise items."""
     s, a, *_ = quran.parse_ref(ref)
@@ -283,7 +303,7 @@ def build_env():
     env = Environment(loader=FileSystemLoader([str(ROOT / "templates"), str(ROOT / "content")]),
                       undefined=StrictUndefined, autoescape=False, trim_blocks=True, lstrip_blocks=True)
     env.filters['arwrap'] = arwrap
-    env.globals.update(sifat_rows=sifat_rows, qref=qref, qv=qv, qflow=qflow, qinline=qinline, qtext=qtext, fig=fig, mark_word=mark_word, dots=dots, chip=chip,
+    env.globals.update(lattice=lattice, sifat_rows=sifat_rows, qref=qref, qv=qv, qflow=qflow, qinline=qinline, qtext=qtext, fig=fig, mark_word=mark_word, dots=dots, chip=chip,
                        ar_digits=to_ar_digits, LABELS=LABELS)
     return env
 

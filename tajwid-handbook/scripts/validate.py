@@ -18,6 +18,8 @@ ERRORS (block publication)
       static instances from scripts/fonts.py).
   B1  A PDF without bookmarks.
   B2  A bookmark title that is not the text of a heading (see scripts/outline.py).
+  V1  A raster image in the PDF. The books are vector only; Chromium rasterises SVG
+      <pattern> fills at 72 ppi, so draw repeated shapes as paths (build.lattice).
 
 WARNINGS (reviewed by hand; accepted ones are listed with reasons in data/mark-review.json)
   M1  A rule mark that the mechanical analyser does not confirm for that word.
@@ -238,6 +240,17 @@ def check_layout(book, pdf, errors, warnings, stats):
         for t in titles(r.outline or []):
             if heads and t not in heads:
                 errors.append(f"B2 bookmark title is not a heading text: {t!r}")
+        images = 0
+        for num in range(1, int(r.trailer["/Size"])):
+            try:
+                o = r.get_object(num)
+            except Exception:
+                continue
+            if hasattr(o, "get") and o.get("/Subtype") == "/Image":
+                images += 1
+        stats["raster images"] = images
+        if images:
+            errors.append(f"V1 {images} raster image(s) in the PDF; the books are vector only")
         stats["links"] = sum(len([a for a in (p.get("/Annots") or []) if a.get_object().get("/Subtype") == "/Link"]) for p in r.pages)
     except Exception as ex:  # pragma: no cover
         warnings.append(f"PDF inspection failed: {ex}")
