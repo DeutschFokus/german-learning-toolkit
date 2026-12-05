@@ -15,7 +15,9 @@ Sources (see data/quran/SHA256SUMS):
 Excerpts are addressed as  "S:A"  or  "S:A/w3-5"  (words 3 to 5, 1-based; pause
 marks are attached to the preceding word and are never counted as words).
 Tanzil prefixes the basmalah to verse 1 of every surah except 1 and 9; this
-module removes that prefix, because the book prints the basmalah separately.
+module removes that prefix. In Hafs the basmalah is counted as a verse only in
+al-Fatihah (1:1); elsewhere the Madinah Mushaf prints it apart from verse 1, and
+so does the book (Lesson 1.5 prints it on its own).
 """
 from __future__ import annotations
 
