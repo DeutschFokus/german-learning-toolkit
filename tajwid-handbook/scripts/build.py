@@ -4,8 +4,12 @@
   python3 scripts/build.py              # all books
   python3 scripts/build.py student      # one book (student | teacher | quickref)
 
-Steps: figures -> Jinja templates -> HTML (build/) -> Chromium PDF (dist/)
--> PNG page previews (build/png/<book>/) -> validation report (build/).
+Steps: static font instances (fonts.py) -> SVG figures (figures.py) -> Jinja templates
+-> HTML and Qur'an log (build/<book>.html, build/<book>.qlog.json) -> Chromium PDF with
+page numbers, cross-references and bookmarks (render.js -> dist/, build/<book>.layout.json)
+-> bookmark titles and viewer settings (outline.py).
+
+Then run scripts/validate.py for the publication checks (build/validation-report.md).
 """
 from __future__ import annotations
 
@@ -21,6 +25,7 @@ from markupsafe import Markup
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+import outline  # noqa: E402
 import quran  # noqa: E402
 
 BOOKS = {
@@ -311,7 +316,9 @@ def main():
         (ROOT / "dist").mkdir(exist_ok=True)
         subprocess.run(["node", str(ROOT / "scripts" / "render.js"), str(h), str(pdf), BOOKS[k][1],
                         str(ROOT / "build" / f"{k}.layout.json")], check=True)
-        print(f"built {pdf.relative_to(ROOT)}")
+        lay = json.loads((ROOT / "build" / f"{k}.layout.json").read_text(encoding="utf-8"))
+        fixed = outline.finish(pdf, lay["headings"])
+        print(f"built {pdf.relative_to(ROOT)}" + (f" ({fixed} bookmark titles restored)" if fixed else ""))
 
 
 if __name__ == "__main__":

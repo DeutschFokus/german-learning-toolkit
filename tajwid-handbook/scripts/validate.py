@@ -17,6 +17,7 @@ ERRORS (block publication)
   F3  A Type 3 font in the PDF (Chromium writes variable fonts as Type 3; use the
       static instances from scripts/fonts.py).
   B1  A PDF without bookmarks.
+  B2  A bookmark title that is not the text of a heading (see scripts/outline.py).
 
 WARNINGS (reviewed by hand; accepted ones are listed with reasons in data/mark-review.json)
   M1  A rule mark that the mechanical analyser does not confirm for that word.
@@ -230,6 +231,13 @@ def check_layout(book, pdf, errors, warnings, stats):
         stats["bookmarks"] = count(r.outline) if r.outline else 0
         if not stats["bookmarks"]:
             errors.append("B1 the PDF has no bookmarks")
+        heads = set(lay.get("headings", []))
+        def titles(o):
+            for x in o:
+                yield from (titles(x) if isinstance(x, list) else [x.title])
+        for t in titles(r.outline or []):
+            if heads and t not in heads:
+                errors.append(f"B2 bookmark title is not a heading text: {t!r}")
         stats["links"] = sum(len([a for a in (p.get("/Annots") or []) if a.get_object().get("/Subtype") == "/Link"]) for p in r.pages)
     except Exception as ex:  # pragma: no cover
         warnings.append(f"PDF inspection failed: {ex}")

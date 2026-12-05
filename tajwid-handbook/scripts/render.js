@@ -2,7 +2,7 @@
 // usage: node render.js in.html out.pdf "Title" layout.json
 // - numbers pages, fills running heads and TOC page numbers
 // - detects overflowing page bodies / elements outside the frame
-// - writes a tagged PDF with bookmarks (outline from h1/h2)
+// - writes a tagged PDF with bookmarks (outline from h1/h2; titles fixed by outline.py)
 const { chromium } = require('playwright');
 const path = require('path');
 const fs = require('fs');
@@ -51,7 +51,10 @@ const fs = require('fs');
       p.dataset.fill = fill.toFixed(2);
     });
     const fills = pages.map((p, i) => ({ page: i + 1, title: p.dataset.title || '', fill: +p.dataset.fill || 0 }));
-    return { pages: pages.length, overflow, missing, fills };
+    // Chromium builds bookmark titles from the laid-out lines and drops the space at a line
+    // break ("Starting andSpecial"); scripts/outline.py restores the titles from these texts.
+    const headings = [...document.querySelectorAll('h1, h2')].map(h => h.textContent.replace(/\s+/g, ' ').trim());
+    return { pages: pages.length, overflow, missing, fills, headings };
   });
   await page.pdf({ path: out, width: '210mm', height: '297mm', printBackground: true, preferCSSPageSize: true,
                    outline: true, tagged: true });
