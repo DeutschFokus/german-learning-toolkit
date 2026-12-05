@@ -1,4 +1,5 @@
 {% import "macros.j2" as m %}
+{% import "shared/tables.j2" as R %}
 {% set P = "Part III · Ṣifāt" %}
 {{ m.opener("III", "Qualities of the Letters", "صِفَاتُ الحُرُوفِ",
    "Two letters can share a home and still sound different. Their qualities — breath or voice, closure or flow, heavy or light — complete each letter's identity.",
@@ -96,7 +97,7 @@
 <tr><td><b>Ṣafīr</b> <span class="ar">الصَّفِير</span><br>whistling</td><td class="letters">ص ز س</td><td>A sharp whistle as air passes between the tip of the tongue and the incisors.</td><td>Lisping (tip between the teeth).</td></tr>
 <tr><td><b>Qalqalah</b> <span class="ar">القَلْقَلَة</span><br>echo</td><td class="letters">ق ط ب ج د</td><td>A sākin letter is released with a small bounce so it is heard.</td><td>A swallowed letter, or an added vowel. Lesson 3.3.</td></tr>
 <tr><td><b>Līn</b> <span class="ar">اللِّين</span><br>softness</td><td class="letters">و ي</td><td>Wāw or yāʾ sākinah after a fatḥah glide softly: <i>aw</i>, <i>ay</i>.</td><td>Lengthening them in continuous reading.</td></tr>
-<tr><td><b>Inḥirāf</b> <span class="ar">الاِنْحِرَاف</span><br>deviation</td><td class="letters">ل ر</td><td>The sound leaves its makhraj and leans toward a neighbouring one (lām to the tongue's edge, rāʾ toward the back).</td><td>—</td></tr>
+<tr><td><b>Inḥirāf</b> <span class="ar">الاِنْحِرَاف</span><br>deviation</td><td class="letters">ل ر</td><td>The sound leans away from its makhraj: lām toward the tongue tip, rāʾ toward the top of the tongue and a little toward lām.</td><td>—</td></tr>
 <tr><td><b>Takrīr</b> <span class="ar">التَّكْرِير</span><br>repetition</td><td class="letters">ر</td><td>The tongue <i>could</i> trill. This quality is learned in order to <b>avoid</b> it: one firm tap only.</td><td>Rolling the rāʾ, especially with shaddah.</td></tr>
 <tr><td><b>Tafashshī</b> <span class="ar">التَّفَشِّي</span><br>spreading</td><td class="letters">ش</td><td>The air spreads across the mouth.</td><td>A thin “s”-like shīn.</td></tr>
 <tr><td><b>Istiṭālah</b> <span class="ar">الاِسْتِطَالَة</span><br>extension</td><td class="letters">ض</td><td>The sound stretches along the side of the tongue from back to front.</td><td>Turning ḍād into dāl or ẓāʾ.</td></tr>
@@ -125,11 +126,7 @@
 <div>
 <p class="lead">Five letters — <span class="ar">قُطْبُ جَدٍّ</span> — are both <b>closed</b> (shiddah) and <b>voiced</b> (jahr). When they are sākin the sound would vanish, so they are released with a small echo.</p>
 <div class="letters center" style="font-size:24pt">ق ط ب ج د</div>
-<table class="tbl-compact">
-<tr><th>Level</th><th>When</th><th>Strength</th></tr>
-<tr><td><b>Ṣughrā</b> (minor)</td><td>Sākin inside a word or at the end of a word in continuous reading</td><td>light, short</td></tr>
-<tr><td><b>Kubrā</b> (major)</td><td>Sākin because you <b>stop</b> on it</td><td>clearer, fuller</td></tr>
-</table>
+{{ R.qalqalah_table() }}
 {% call m.box("convention", "Levels of qalqalah") %}
 <p class="small">Many teachers add a third, strongest level when stopping on a <b>doubled</b> qalqalah letter, as in <span class="ar">ٱلْحَقِّ</span>. A voweled qalqalah letter has no qalqalah.</p>
 {% endcall %}
@@ -195,12 +192,7 @@
 <div class="kicker">Reference · Part III</div>
 <h2>The qualities of every letter</h2>
 <p class="small muted mt2">Generated from the classical letter groups (mnemonics on pages <span class="pn" data-target="sifat-intro"></span>–<span class="pn" data-target="sifat-2"></span>). Shaded rows are the seven always-heavy letters. The three madd letters are voiced, flowing, low and open.</p>
-<table class="tbl-compact sifat-table">
-<tr><th class="ar">Letter</th><th>Hams / Jahr</th><th>Closure</th><th>Raising</th><th>Covering</th><th>Fluency</th><th>Special</th></tr>
-{% for r in sifat_rows() %}
-<tr{% if r.heavy %} class="sub"{% endif %}><td class="letters">{{ r.l }}</td><td>{{ r.hams }}</td><td>{{ r.shiddah }}</td><td>{% if r.heavy %}<b>{{ r.isti }}</b>{% else %}{{ r.isti }}{% endif %}</td><td>{{ r.itbaq }}</td><td>{{ r.idhlaq }}</td><td>{{ r.other }}</td></tr>
-{% endfor %}
-</table>
+{{ R.sifat_table() }}
 {% endcall %}
 
 {# ------------------------------------------------------------ 3.5 #}

@@ -1,4 +1,5 @@
 {% import "macros.j2" as m %}
+{% import "shared/tables.j2" as R %}
 {# ============================ COVER ============================ #}
 <section class="page cover no-chrome" id="cover" data-title="Cover">
   <div class="page-body">
@@ -40,13 +41,7 @@
 <p>Tajwīd is learned by listening and reciting to a qualified teacher who corrects you in person. This handbook explains, illustrates and organises; it does not replace that correction. Wherever the book says <i>“check with your teacher”</i>, it means it.</p>
 {% endcall %}
 <div class="h4">How rulings are labelled</div>
-<table class="tbl-compact">
-<tr><td style="width:24mm"><span class="badge req">Required</span></td><td>What a reader of Ḥafṣ via al-Shāṭibiyyah must do. Leaving it is a recitation error.</td></tr>
-<tr><td><span class="badge opt">Permitted</span></td><td>Two or more ways are accepted. The book names them and, where it teaches one, says so.</td></tr>
-<tr><td><span class="badge">Convention</span></td><td>A teaching choice of this book (for example, a default length) — not the only valid practice.</td></tr>
-<tr><td><span class="badge adv">Advanced</span></td><td>A rare word or exception. Read it once; master it later.</td></tr>
-<tr><td><span class="badge tch">Teacher</span></td><td>A point where teachers and schools differ, or where only a teacher's ear can decide.</td></tr>
-</table>
+{{ R.labels_table() }}
 </div>
 <div>
 <div class="h4 mt0">The Qur'anic text</div>

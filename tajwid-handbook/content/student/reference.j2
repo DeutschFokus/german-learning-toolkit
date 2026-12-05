@@ -1,48 +1,7 @@
 {% import "macros.j2" as m %}
+{% import "shared/tables.j2" as R %}
 {% set P = "Reference" %}
-{% set GLOSSARY = [
- ("Badal", "بَدَل", "Madd where a hamzah comes before the long vowel: 2 counts.", "6.2"),
- ("Basmalah", "البَسْمَلَة", "Saying “bismi-llāhi-r-raḥmāni-r-raḥīm”.", "1.5"),
- ("Ghunnah", "غُنَّة", "Nasal sound from the nose, held 2 counts where it is full.", "4.7"),
- ("Ḥafṣ ʿan ʿĀṣim", "حَفْص عَن عَاصِم", "The reading of ʿĀṣim as transmitted by his student Ḥafṣ.", "1.1"),
- ("Ḥalq", "حَلْق", "The throat: three points of articulation.", "2.2"),
- ("Hamzat al-qaṭʿ", "هَمْزَة القَطْع", "A hamzah that is always pronounced.", "7.4"),
- ("Hamzat al-waṣl", "هَمْزَة الوَصْل", "A hamzah said only at the start of reading, silent when joined.", "7.4"),
- ("Ḥarakah", "حَرَكَة", "A short vowel: fatḥah (a), kasrah (i) or ḍammah (u).", "1.2"),
- ("Ibtidāʾ", "اِبْتِدَاء", "Starting or restarting recitation.", "7.1"),
- ("Idghām", "إِدْغَام", "Merging one letter into the next.", "4.3"),
- ("Ijāzah", "إِجَازَة", "A teacher's licence, with a chain of transmission.", "8.6"),
- ("Ikhfāʾ", "إِخْفَاء", "Hiding the nūn or mīm, with ghunnah.", "4.5"),
- ("Iqlāb", "إِقْلَاب", "Nūn sākinah or tanwīn turning into a hidden mīm before bāʾ.", "4.4"),
- ("Istiʿlāʾ", "اِسْتِعْلَاء", "Raising the back of the tongue: the heavy letters.", "3.1"),
- ("Iẓhār", "إِظْهَار", "Pronouncing the nūn or mīm clearly.", "4.2"),
- ("Jawf", "جَوْف", "The open space of mouth and throat: source of the long vowels.", "2.2"),
- ("Khayshūm", "خَيْشُوم", "The nasal passage: the place of ghunnah.", "2.5"),
- ("Laḥn jalī / khafī", "لَحْن جَلِيّ / خَفِيّ", "A clear error / a hidden error.", "1.1"),
- ("Lām qamariyyah", "لَام قَمَرِيَّة", "The lām of al- that is pronounced (moon letters).", "4.8"),
- ("Lām shamsiyyah", "لَام شَمْسِيَّة", "The lām of al- that merges (sun letters).", "4.8"),
- ("Madd", "مَدّ", "Lengthening a long vowel.", "6.1"),
- ("Madd ʿāriḍ", "مَدّ عَارِض", "Madd before a sukūn caused by stopping: 2, 4 or 6.", "6.3"),
- ("Madd lāzim", "مَدّ لَازِم", "Madd before a permanent sukūn: always 6.", "6.3"),
- ("Madd munfaṣil", "مَدّ مُنْفَصِل", "Long vowel at a word's end, hamzah in the next word.", "6.2"),
- ("Madd muttaṣil", "مَدّ مُتَّصِل", "Long vowel and hamzah in the same word.", "6.2"),
- ("Madd ṭabīʿī", "مَدّ طَبِيعِيّ", "The natural length of a long vowel: 2 counts.", "6.1"),
- ("Makhraj", "مَخْرَج", "The point where a letter is articulated (pl. makhārij).", "2.1"),
- ("Muṣḥaf", "مُصْحَف", "A written copy of the Qur'an.", "1.4"),
- ("Qalqalah", "قَلْقَلَة", "The echoing release of ق ط ب ج د when sākin.", "3.3"),
- ("Riwāyah", "رِوَايَة", "A transmitted version of a reading, e.g. Ḥafṣ.", "1.1"),
- ("Sakt", "سَكْت", "A short pause without breath.", "7.5"),
- ("Shaddah", "شَدَّة", "The sign of a doubled letter.", "1.2"),
- ("Ṣifah", "صِفَة", "A quality of a letter (pl. ṣifāt).", "3.1"),
- ("Ṣilah", "صِلَة", "Lengthening the pronoun hāʾ between two voweled letters.", "6.4"),
- ("Sukūn", "سُكُون", "The sign of a letter without a vowel.", "1.2"),
- ("Tafkhīm / tarqīq", "تَفْخِيم / تَرْقِيق", "Making a letter heavy / light.", "5.1"),
- ("Tajwīd", "تَجْوِيد", "Reciting every letter with its right and its due.", "1.1"),
- ("Tanwīn", "تَنْوِين", "A sounded nūn after a final vowel: -un, -an, -in.", "1.3"),
- ("Ṭarīq", "طَرِيق", "A line of transmission within a riwāyah: here al-Shāṭibiyyah.", "1.1"),
- ("Waqf", "وَقْف", "Stopping with a breath at a word's end.", "7.1"),
- ("Waṣl", "وَصْل", "Joining: continuing without a stop.", "7.1")
-] %}
+{% from "shared/data.j2" import GLOSSARY %}
 
 {% call m.page("Glossary", P, id="glossary") %}
 <div class="kicker">Reference</div>
@@ -59,12 +18,7 @@
 <h2>Transliteration key</h2>
 <div class="cols-21">
 <div>
-<table class="tbl-compact translit">
-<tr>{% for ar, tr in [("ء","ʾ"),("ب","b"),("ت","t"),("ث","th"),("ج","j"),("ح","ḥ"),("خ","kh")] %}<td class="ar">{{ ar }}</td><td>{{ tr }}</td>{% endfor %}</tr>
-<tr>{% for ar, tr in [("د","d"),("ذ","dh"),("ر","r"),("ز","z"),("س","s"),("ش","sh"),("ص","ṣ")] %}<td class="ar">{{ ar }}</td><td>{{ tr }}</td>{% endfor %}</tr>
-<tr>{% for ar, tr in [("ض","ḍ"),("ط","ṭ"),("ظ","ẓ"),("ع","ʿ"),("غ","gh"),("ف","f"),("ق","q")] %}<td class="ar">{{ ar }}</td><td>{{ tr }}</td>{% endfor %}</tr>
-<tr>{% for ar, tr in [("ك","k"),("ل","l"),("م","m"),("ن","n"),("ه","h"),("و","w / ū"),("ي","y / ī")] %}<td class="ar">{{ ar }}</td><td>{{ tr }}</td>{% endfor %}</tr>
-</table>
+{{ R.translit_table() }}
 </div>
 <div>
 <p class="small mb1"><b>Vowels:</b> a, i, u short; ā, ī, ū long. <b>Dots under a letter</b> (ṣ ḍ ṭ ẓ ḥ) mark a different Arabic sound, never an English one. <b>ʿ</b> is ʿayn, <b>ʾ</b> is hamzah.</p>

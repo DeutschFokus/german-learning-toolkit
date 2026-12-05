@@ -1,4 +1,5 @@
 {% import "macros.j2" as m %}
+{% import "shared/tables.j2" as R %}
 {% set P = "Part II · Makhārij" %}
 {{ m.opener("II", "Points of Articulation", "مَخَارِجُ الحُرُوفِ",
    "Where every letter is born. Five regions, seventeen points, twenty-nine letters — with diagrams of the throat, tongue, teeth and lips, and side-by-side comparisons of the letters learners most often confuse.",
@@ -39,18 +40,7 @@
 <h2>The seventeen points</h2>
 <p class="small muted mt2">Side view of the head, facing left. Numbers follow the order of Ibn al-Jazarī, from the deepest point to the lips and nose. The diagram is a teaching schematic, not an anatomical drawing.</p>
 {{ fig("makharij-map") }}
-<table class="tbl-compact">
-<tr><th style="width:6mm">#</th><th>Point</th><th style="width:22mm">Letters</th><th style="width:6mm">#</th><th>Point</th><th style="width:22mm">Letters</th></tr>
-<tr><td>1</td><td>Jawf — open space</td><td class="letters">ا و ي</td><td>10</td><td>Tip of tongue, gum just below lām</td><td class="letters">ن</td></tr>
-<tr><td>2</td><td>Deepest throat</td><td class="letters">ء ه</td><td>11</td><td>Tip and top of tongue, gum</td><td class="letters">ر</td></tr>
-<tr><td>3</td><td>Middle throat</td><td class="letters">ع ح</td><td>12</td><td>Tip of tongue, roots of upper incisors</td><td class="letters">ط د ت</td></tr>
-<tr><td>4</td><td>Nearest throat</td><td class="letters">غ خ</td><td>13</td><td>Tip of tongue, near lower incisors</td><td class="letters">ص ز س</td></tr>
-<tr><td>5</td><td>Back of tongue, soft palate</td><td class="letters">ق</td><td>14</td><td>Tip of tongue, edges of upper incisors</td><td class="letters">ظ ذ ث</td></tr>
-<tr><td>6</td><td>Back of tongue, a little forward</td><td class="letters">ك</td><td>15</td><td>Inner lower lip, upper incisors</td><td class="letters">ف</td></tr>
-<tr><td>7</td><td>Middle of tongue, hard palate</td><td class="letters">ج ش ي</td><td>16</td><td>Both lips</td><td class="letters">ب م و</td></tr>
-<tr><td>8</td><td>Side(s) of tongue, upper molars</td><td class="letters">ض</td><td>17</td><td>Nasal passage</td><td>ghunnah</td></tr>
-<tr><td>9</td><td>Front edges of tongue, gums</td><td class="letters">ل</td><td></td><td></td><td></td></tr>
-</table>
+{{ R.makharij_table() }}
 {% endcall %}
 
 {# ------------------------------------------------------------ 2.2 #}

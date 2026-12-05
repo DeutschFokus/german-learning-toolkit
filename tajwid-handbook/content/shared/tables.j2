@@ -1,0 +1,200 @@
+{# ===== Reference tables shared by the Student and Teacher Editions and the Quick Reference Guide.
+       One source for each table: edit here, and every book changes with it. ===== #}
+
+{# The seventeen points of articulation (Lesson 2.1). #}
+{% macro makharij_table(cls="tbl-compact") -%}
+<table class="{{ cls }}">
+<tr><th style="width:6mm">#</th><th>Point</th><th style="width:22mm">Letters</th><th style="width:6mm">#</th><th>Point</th><th style="width:22mm">Letters</th></tr>
+<tr><td>1</td><td>Jawf — open space</td><td class="letters">ا و ي</td><td>10</td><td>Tip of tongue, gum just below lām</td><td class="letters">ن</td></tr>
+<tr><td>2</td><td>Deepest throat</td><td class="letters">ء ه</td><td>11</td><td>Tip and top of tongue, gum</td><td class="letters">ر</td></tr>
+<tr><td>3</td><td>Middle throat</td><td class="letters">ع ح</td><td>12</td><td>Tip of tongue, roots of upper incisors</td><td class="letters">ط د ت</td></tr>
+<tr><td>4</td><td>Nearest throat</td><td class="letters">غ خ</td><td>13</td><td>Tip of tongue, near lower incisors</td><td class="letters">ص ز س</td></tr>
+<tr><td>5</td><td>Back of tongue, soft palate</td><td class="letters">ق</td><td>14</td><td>Tip of tongue, edges of upper incisors</td><td class="letters">ظ ذ ث</td></tr>
+<tr><td>6</td><td>Back of tongue, a little forward</td><td class="letters">ك</td><td>15</td><td>Inner lower lip, upper incisors</td><td class="letters">ف</td></tr>
+<tr><td>7</td><td>Middle of tongue, hard palate</td><td class="letters">ج ش ي</td><td>16</td><td>Both lips</td><td class="letters">ب م و</td></tr>
+<tr><td>8</td><td>Side(s) of tongue, upper molars</td><td class="letters">ض</td><td>17</td><td>Nasal passage</td><td>ghunnah</td></tr>
+<tr><td>9</td><td>Front edges of tongue, gums</td><td class="letters">ل</td><td></td><td></td><td></td></tr>
+</table>
+{%- endmacro %}
+
+{# Qualities of every letter, generated from data/rules/sifat.json (Part III). #}
+{% macro sifat_table(cls="tbl-compact sifat-table") -%}
+<table class="{{ cls }}">
+<tr><th class="ar">Letter</th><th>Hams / Jahr</th><th>Closure</th><th>Raising</th><th>Covering</th><th>Fluency</th><th>Special</th></tr>
+{% for r in sifat_rows() %}
+<tr{% if r.heavy %} class="sub"{% endif %}><td class="letters">{{ r.l }}</td><td>{{ r.hams }}</td><td>{{ r.shiddah }}</td><td>{% if r.heavy %}<b>{{ r.isti }}</b>{% else %}{{ r.isti }}{% endif %}</td><td>{{ r.itbaq }}</td><td>{{ r.idhlaq }}</td><td>{{ r.other }}</td></tr>
+{% endfor %}
+</table>
+{%- endmacro %}
+
+{# Nūn sākinah and tanwīn: the four rules and their letters (Lesson 4.1). #}
+{% macro nun_table(cls="tbl-compact mt2") -%}
+<table class="{{ cls }}">
+<tr><th>Rule</th><th>Letters</th><th>Count</th></tr>
+<tr><td><b>Iẓhār</b></td><td class="letters">ء ه ع ح غ خ</td><td>6</td></tr>
+<tr><td><b>Idghām</b></td><td class="letters">ي ر م ل و ن</td><td>6</td></tr>
+<tr><td><b>Iqlāb</b></td><td class="letters">ب</td><td>1</td></tr>
+<tr><td><b>Ikhfāʾ</b></td><td>all the rest</td><td>15</td></tr>
+</table>
+{%- endmacro %}
+
+{# The three kinds of idghām (Lesson 4.3). #}
+{% macro idgham_table(cls="tbl-compact") -%}
+<table class="{{ cls }}">
+<tr><th>Type</th><th>Letters</th><th>Ghunnah</th></tr>
+<tr><td><b>With ghunnah</b><br><span class="small muted">bi-ghunnah · incomplete (nāqiṣ): the nūn's ghunnah stays</span></td><td class="letters">ي و</td><td>2 counts</td></tr>
+<tr><td><b>With ghunnah</b><br><span class="small muted">bi-ghunnah · complete (kāmil)</span></td><td class="letters">ن م</td><td>2 counts</td></tr>
+<tr><td><b>Without ghunnah</b><br><span class="small muted">bi-lā ghunnah · complete (kāmil)</span></td><td class="letters">ل ر</td><td>none</td></tr>
+</table>
+{%- endmacro %}
+
+{# Mīm sākinah (Lesson 4.6). #}
+{% macro mim_table(cls="tbl-compact") -%}
+<table class="{{ cls }}">
+<tr><th>Next letter</th><th>Rule</th><th>What you do</th></tr>
+<tr><td class="letters">ب</td><td><b>Ikhfāʾ shafawī</b></td><td>light lip closure, ghunnah 2</td></tr>
+<tr><td class="letters">م</td><td><b>Idghām shafawī</b></td><td>one doubled mīm, ghunnah 2</td></tr>
+<tr><td>the other 26</td><td><b>Iẓhār shafawī</b></td><td>close the lips once, no hold</td></tr>
+</table>
+{%- endmacro %}
+
+{# Length of the ghunnah in each rule (Lesson 4.7). #}
+{% macro ghunnah_table(cls="tbl-compact mt2") -%}
+<table class="{{ cls }}">
+<tr><th>Where</th><th>Ghunnah</th></tr>
+<tr><td>نّ مّ (shaddah)</td><td>{{ dots(2) }} 2, fullest</td></tr>
+<tr><td>Idghām with ghunnah, idghām shafawī</td><td>{{ dots(2) }} 2</td></tr>
+<tr><td>Ikhfāʾ, iqlāb, ikhfāʾ shafawī</td><td>{{ dots(2) }} 2</td></tr>
+<tr><td>Iẓhār, iẓhār shafawī, voweled ن م</td><td>{{ dots(0, 2) }} natural, not held</td></tr>
+</table>
+{%- endmacro %}
+
+{# Sun and moon letters (Lesson 4.8). #}
+{% macro lam_al_table(cls="tbl-compact") -%}
+<table class="{{ cls }}">
+<tr><th style="width:38mm">Group</th><th style="width:42mm">The lām</th><th>Letters</th></tr>
+<tr><td><b>Moon letters</b><br><span class="small muted">al-lām al-qamariyyah</span></td><td>pronounced, with sukūn</td><td class="letters">ء ب غ ح ج ك و خ ف ع ق ي م ه</td></tr>
+<tr><td><b>Sun letters</b><br><span class="small muted">al-lām al-shamsiyyah</span></td><td>silent; next letter doubled</td><td class="letters">ط ث ص ر ت ض ذ ن د س ظ ز ش ل</td></tr>
+</table>
+{%- endmacro %}
+
+{# Heavy and light rāʾ (Lesson 5.2). #}
+{% macro ra_table(cls="tbl-compact") -%}
+<table class="{{ cls }}">
+<tr><th>Situation</th><th>Rāʾ is</th></tr>
+<tr><td>with fatḥah or ḍammah</td><td><b>heavy</b></td></tr>
+<tr><td>with kasrah</td><td><b>light</b></td></tr>
+<tr><td>sākin after fatḥah or ḍammah</td><td><b>heavy</b></td></tr>
+<tr><td>sākin after an <i>original</i> kasrah in the same word, no heavy letter following</td><td><b>light</b></td></tr>
+<tr><td>sākin after the kasrah of a hamzat al-waṣl, or before a heavy letter</td><td><b>heavy</b></td></tr>
+<tr><td>stopped on, after yāʾ sākinah</td><td><b>light</b></td></tr>
+</table>
+{%- endmacro %}
+
+{# The lām of Allah (Lesson 5.3). #}
+{% macro lam_allah_table(cls="tbl-compact") -%}
+<table class="{{ cls }}">
+<tr><th>Before the lām</th><th>Lām is</th></tr>
+<tr><td>fatḥah, ḍammah, or a fresh start</td><td><b>heavy</b></td></tr>
+<tr><td>kasrah — also a kasrah added to join a sukūn or tanwīn</td><td><b>light</b></td></tr>
+</table>
+{%- endmacro %}
+
+{# How a word ends at a stop (Lesson 7.2). #}
+{% macro endings_table(cls="tbl-compact") -%}
+<table class="{{ cls }}">
+<tr><th>Word ends in</th><th>At the stop</th></tr>
+<tr><td>a vowel (a, i, u)</td><td>sukūn</td></tr>
+<tr><td>tanwīn ḍamm or kasr</td><td>sukūn — the tanwīn is dropped</td></tr>
+<tr><td>tanwīn fatḥ <span class="ar">ـًا</span></td><td>alif, 2 counts (ʿiwaḍ)</td></tr>
+<tr><td>tāʾ marbūṭah <span class="ar">ـة</span></td><td>hāʾ sākinah</td></tr>
+<tr><td>pronoun hāʾ with ṣilah</td><td>hāʾ sākinah, no ṣilah</td></tr>
+<tr><td>a madd letter</td><td>unchanged</td></tr>
+</table>
+{%- endmacro %}
+
+{# Pause signs of the Madīnah Muṣḥaf with verified examples (Lesson 7.3). #}
+{% macro signs_table(cls="tbl-compact signs") -%}
+<table class="{{ cls }}">
+<tr><th style="width:22mm">Sign</th><th style="width:36mm">Name</th><th>What it advises</th><th style="width:44mm">Example</th></tr>
+<tr><td><span class="ar wsign">ـۘـ</span></td><td><b>Lāzim</b> · required</td><td>Stop here: joining could give a wrong meaning.</td><td>{{ qinline("36:76/w2-4", signs=True) }}</td></tr>
+<tr><td><span class="ar wsign">ـۚـ</span></td><td><b>Jāʾiz</b> · permitted</td><td>Stopping and joining are equally good.</td><td>{{ qinline("68:45/w1-3", signs=True) }}</td></tr>
+<tr><td><span class="ar wsign">ـۖـ</span></td><td><b>Ṣalā</b> · join preferred</td><td>You may stop, but joining is better.</td><td>{{ qinline("104:4/w1-2", signs=True) }}</td></tr>
+<tr><td><span class="ar wsign">ـۗـ</span></td><td><b>Qalā</b> · stop preferred</td><td>You may join, but stopping is better.</td><td>{{ qinline("16:17/w4-6", signs=True) }}</td></tr>
+<tr><td><span class="ar wsign">ـۙـ</span></td><td><b>Lā</b> · do not stop</td><td>Do not stop here. If you must, go back. At a verse end it is still permitted to stop.</td><td>{{ qinline("15:60/w2-4", signs=True) }}</td></tr>
+<tr><td><span class="ar wsign">ـۛـ  ـۛـ</span></td><td><b>Muʿānaqah</b> · embracing</td><td>Two sets of dots: stop at <b>one</b> of them, not both.</td><td>{{ qinline("2:2/w3-6", signs=True) }}</td></tr>
+<tr><td><span class="ar wsign">ـۜـ</span></td><td><b>Sakt</b></td><td>A short pause without breath (Lesson 7.5).</td><td>{{ qinline("75:27/w2-3", signs=True) }}</td></tr>
+</table>
+{%- endmacro %}
+
+{# Transliteration key (Reference). #}
+{% macro translit_table(cls="tbl-compact translit") -%}
+<table class="{{ cls }}">
+<tr>{% for ar, tr in [("ء","ʾ"),("ب","b"),("ت","t"),("ث","th"),("ج","j"),("ح","ḥ"),("خ","kh")] %}<td class="ar">{{ ar }}</td><td>{{ tr }}</td>{% endfor %}</tr>
+<tr>{% for ar, tr in [("د","d"),("ذ","dh"),("ر","r"),("ز","z"),("س","s"),("ش","sh"),("ص","ṣ")] %}<td class="ar">{{ ar }}</td><td>{{ tr }}</td>{% endfor %}</tr>
+<tr>{% for ar, tr in [("ض","ḍ"),("ط","ṭ"),("ظ","ẓ"),("ع","ʿ"),("غ","gh"),("ف","f"),("ق","q")] %}<td class="ar">{{ ar }}</td><td>{{ tr }}</td>{% endfor %}</tr>
+<tr>{% for ar, tr in [("ك","k"),("ل","l"),("م","m"),("ن","n"),("ه","h"),("و","w / ū"),("ي","y / ī")] %}<td class="ar">{{ ar }}</td><td>{{ tr }}</td>{% endfor %}</tr>
+</table>
+{%- endmacro %}
+
+{# The two levels of qalqalah (Lesson 3.3). #}
+{% macro qalqalah_table(cls="tbl-compact") -%}
+<table class="{{ cls }}">
+<tr><th>Level</th><th>When</th><th>Strength</th></tr>
+<tr><td><b>Ṣughrā</b> (minor)</td><td>Sākin inside a word or at the end of a word in continuous reading</td><td>light, short</td></tr>
+<tr><td><b>Kubrā</b> (major)</td><td>Sākin because you <b>stop</b> on it</td><td>clearer, fuller</td></tr>
+</table>
+{%- endmacro %}
+
+{# Kinds of chosen stop by meaning (Lesson 7.1). #}
+{% macro stop_quality_table(cls="tbl-compact") -%}
+<table class="{{ cls }}">
+<tr><th>Stop</th><th>The words before and after are…</th><th>Start again</th></tr>
+<tr><td><b>Complete</b> (tāmm)</td><td>unconnected in wording and meaning — usually a verse or story end</td><td>with the next word</td></tr>
+<tr><td><b>Sufficient</b> (kāfī)</td><td>connected in meaning only</td><td>with the next word</td></tr>
+<tr><td><b>Good</b> (ḥasan)</td><td>connected in wording — the meaning is complete but the sentence goes on</td><td>go back a little, unless at a verse end</td></tr>
+<tr><td><b>Poor</b> (qabīḥ)</td><td>so connected that stopping breaks or distorts the meaning</td><td>avoid; if forced, go back</td></tr>
+</table>
+{%- endmacro %}
+
+{# The five labels used on every ruling (front matter). #}
+{% macro labels_table(cls="tbl-compact") -%}
+<table class="{{ cls }}">
+<tr><td style="width:24mm"><span class="badge req">Required</span></td><td>What a reader of Ḥafṣ via al-Shāṭibiyyah must do. Leaving it is a recitation error.</td></tr>
+<tr><td><span class="badge opt">Permitted</span></td><td>Two or more ways are accepted. The book names them and, where it teaches one, says so.</td></tr>
+<tr><td><span class="badge">Convention</span></td><td>A teaching choice of this book (for example, a default length) — not the only valid practice.</td></tr>
+<tr><td><span class="badge adv">Advanced</span></td><td>A rare word or exception. Read it once; master it later.</td></tr>
+<tr><td><span class="badge tch">Teacher</span></td><td>A point where teachers and schools differ, or where only a teacher's ear can decide.</td></tr>
+</table>
+{%- endmacro %}
+
+{# Four permitted ways at the start of a sūrah (Lesson 1.5). #}
+{% macro ways_start_table(cls="tbl-compact") -%}
+<table class="{{ cls }}">
+<tr><td>1</td><td>Stop after each: taʿawwudh · basmalah · first verse</td><td><span class="badge opt">permitted</span></td></tr>
+<tr><td>2</td><td>Join all three in one breath</td><td><span class="badge opt">permitted</span></td></tr>
+<tr><td>3</td><td>Stop after taʿawwudh; join basmalah to the verse</td><td><span class="badge opt">permitted</span></td></tr>
+<tr><td>4</td><td>Join taʿawwudh to basmalah; stop; then the verse</td><td><span class="badge opt">permitted</span></td></tr>
+</table>
+{%- endmacro %}
+
+{# Ways between two sūrahs (Lesson 1.5). #}
+{% macro ways_between_table(cls="tbl-compact") -%}
+<table class="{{ cls }}">
+<tr><td>1</td><td>Stop at the end · stop after basmalah · begin</td><td><span class="badge opt">permitted</span></td></tr>
+<tr><td>2</td><td>Join end · basmalah · next verse</td><td><span class="badge opt">permitted</span></td></tr>
+<tr><td>3</td><td>Stop at the end · join basmalah to the next verse</td><td><span class="badge opt">permitted</span></td></tr>
+<tr style="background:var(--t-mistake)"><td><b>4</b></td><td>Join the end of the sūrah to the basmalah, then stop</td><td><b>not permitted</b></td></tr>
+</table>
+{%- endmacro %}
+
+{# The vowel for starting on hamzat al-waṣl (Lesson 7.4). #}
+{% macro wasl_start_table(cls="tbl-compact mt0") -%}
+<table class="{{ cls }}">
+<tr><th>Starting on…</th><th>Example</th><th>Begin with</th></tr>
+<tr><td>the article al-</td><td>{{ qinline("1:2/w1") }}</td><td><i>a</i></td></tr>
+<tr><td>verb, 3rd letter ḍammah</td><td>{{ qinline("16:125/w1") }}</td><td><i>u</i> — udʿu</td></tr>
+<tr><td>verb, 3rd letter fatḥah/kasrah</td><td>{{ qinline("79:17/w1") }}</td><td><i>i</i> — idhhab</td></tr>
+<tr><td>noun</td><td>{{ qinline("87:1/w2") }}</td><td><i>i</i> — isma</td></tr>
+</table>
+{%- endmacro %}

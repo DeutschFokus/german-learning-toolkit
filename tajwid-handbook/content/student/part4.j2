@@ -1,4 +1,5 @@
 {% import "macros.j2" as m %}
+{% import "shared/tables.j2" as R %}
 {% set P = "Part IV · Nūn, Mīm & Ghunnah" %}
 {{ m.opener("IV", "Nūn, Mīm and Ghunnah", "أَحْكَامُ النُّونِ وَالمِيمِ",
    "What happens to a silent nūn or mīm depends on the letter that follows. Five lessons, one decision tree — and the nasal sound that ties them together.",
@@ -21,13 +22,7 @@
 {% call m.box("info", "Look at the next letter") %}
 <p class="small">Long vowels and silent letters do not count. In <span class="ar">قُوَّةٍ عِندَ</span> the letter after the tanwīn is <span class="ar">ع</span>. A hamzat al-waṣl that is not pronounced is skipped too — you look at what you actually say next.</p>
 {% endcall %}
-<table class="tbl-compact mt2">
-<tr><th>Rule</th><th>Letters</th><th>Count</th></tr>
-<tr><td><b>Iẓhār</b></td><td class="letters">ء ه ع ح غ خ</td><td>6</td></tr>
-<tr><td><b>Idghām</b></td><td class="letters">ي ر م ل و ن</td><td>6</td></tr>
-<tr><td><b>Iqlāb</b></td><td class="letters">ب</td><td>1</td></tr>
-<tr><td><b>Ikhfāʾ</b></td><td>all the rest</td><td>15</td></tr>
-</table>
+{{ R.nun_table() }}
 <p class="small muted">6 + 6 + 1 + 15 = 28 letters. Alif is not counted: it never follows a nūn sākinah directly.</p>
 </div>
 </div>
@@ -117,12 +112,7 @@
 <p class="lead">In idghām the nūn disappears <b>into</b> the next letter, which is then pronounced doubled. It happens only <b>across two words</b>: the nūn ends one word, the idghām letter begins the next.</p>
 <div class="letters center" style="font-size:22pt">ي ر م ل و ن</div>
 <p class="small center muted">gathered in the word <span class="ar">يَرْمَلُونَ</span></p>
-<table class="tbl-compact">
-<tr><th>Type</th><th>Letters</th><th>Ghunnah</th></tr>
-<tr><td><b>With ghunnah</b><br><span class="small muted">bi-ghunnah · incomplete (nāqiṣ): the nūn's ghunnah stays</span></td><td class="letters">ي و</td><td>2 counts</td></tr>
-<tr><td><b>With ghunnah</b><br><span class="small muted">bi-ghunnah · complete (kāmil)</span></td><td class="letters">ن م</td><td>2 counts</td></tr>
-<tr><td><b>Without ghunnah</b><br><span class="small muted">bi-lā ghunnah · complete (kāmil)</span></td><td class="letters">ل ر</td><td>none</td></tr>
-</table>
+{{ R.idgham_table() }}
 </div>
 <div>
 {% call m.box("exception", "The exception inside one word") %}
@@ -256,12 +246,7 @@
 <div class="cols-2">
 <div>
 <p class="lead">A mīm with no vowel has only three possibilities, and they are all named <b>shafawī</b> — “of the lips” — because mīm is a lip letter.</p>
-<table class="tbl-compact">
-<tr><th>Next letter</th><th>Rule</th><th>What you do</th></tr>
-<tr><td class="letters">ب</td><td><b>Ikhfāʾ shafawī</b></td><td>light lip closure, ghunnah 2</td></tr>
-<tr><td class="letters">م</td><td><b>Idghām shafawī</b></td><td>one doubled mīm, ghunnah 2</td></tr>
-<tr><td>the other 26</td><td><b>Iẓhār shafawī</b></td><td>close the lips once, no hold</td></tr>
-</table>
+{{ R.mim_table() }}
 </div>
 <div>
 {% call m.box("info", "Special care before ف and و") %}
@@ -334,13 +319,7 @@
 </div>
 <div>
 {{ fig("ghunnah", "<b>Ghunnah</b> — the soft palate lowers, so air leaves through the nose while the mouth is closed.") }}
-<table class="tbl-compact mt2">
-<tr><th>Where</th><th>Ghunnah</th></tr>
-<tr><td>نّ مّ (shaddah)</td><td>{{ dots(2) }} 2, fullest</td></tr>
-<tr><td>Idghām with ghunnah, idghām shafawī</td><td>{{ dots(2) }} 2</td></tr>
-<tr><td>Ikhfāʾ, iqlāb, ikhfāʾ shafawī</td><td>{{ dots(2) }} 2</td></tr>
-<tr><td>Iẓhār, iẓhār shafawī, voweled ن م</td><td>{{ dots(0, 2) }} natural, not held</td></tr>
-</table>
+{{ R.ghunnah_table() }}
 <p class="small muted">Some books divide the held ghunnah further by strength. In practice: every held ghunnah is two counts; how full it sounds follows the letter after it (heavy or light).</p>
 </div>
 </div>
@@ -369,11 +348,7 @@
 {{ m.lesson("Lesson 4.8", "The lām of al- and of verbs", "اللَّامُ السَّاكِنَةُ", "al-lām al-sākinah", "the silent lām",
    "decide whether the lām of al- is pronounced (moon letters) or silent (sun letters), and read the lām sākinah of verbs correctly.", "Core") }}
 <p class="lead">The definite article <i>al-</i> has a lām that is sometimes said and sometimes silent. It depends on the first letter of the noun.</p>
-<table class="tbl-compact">
-<tr><th style="width:38mm">Group</th><th style="width:42mm">The lām</th><th>Letters</th></tr>
-<tr><td><b>Moon letters</b><br><span class="small muted">al-lām al-qamariyyah</span></td><td>pronounced, with sukūn</td><td class="letters">ء ب غ ح ج ك و خ ف ع ق ي م ه</td></tr>
-<tr><td><b>Sun letters</b><br><span class="small muted">al-lām al-shamsiyyah</span></td><td>silent; next letter doubled</td><td class="letters">ط ث ص ر ت ض ذ ن د س ظ ز ش ل</td></tr>
-</table>
+{{ R.lam_al_table() }}
 <div class="cols-2">
 <div>
 <p class="small">14 + 14 = 28. The moon letters are gathered in <span class="ar">ٱبْغِ حَجَّكَ وَخَفْ عَقِيمَهُ</span> (<i>Tuḥfat al-Aṭfāl</i>). The Muṣḥaf shows the difference too: a sukūn on the lām for moon letters, a shaddah on the next letter for sun letters.</p>
@@ -392,7 +367,7 @@
 <div class="cols-2">
 <div>
 <p>In verbs such as <span class="ar">قُلْ</span> and particles such as <span class="ar">بَلْ</span>, the lām sākinah is read <b>clearly</b> before almost every letter — including nūn: {{ qinline("37:18/w1-2") }}.</p>
-<p>The exception is <b>rāʾ</b>: there the lām merges completely into the rāʾ, which is doubled (Lesson 4.9).</p>
+<p>The exceptions are <b>lām</b> and <b>rāʾ</b>. Before a lām the two merge into one doubled lām, as in {{ qinline("6:50/w1-2") }}; before rāʾ the lām merges completely into the rāʾ, which is doubled (Lesson 4.9).</p>
 {{ qv("17:24/w7-8", "7:mutaqaribayn=Lām into rāʾ", size="sm") }}
 </div>
 <div>

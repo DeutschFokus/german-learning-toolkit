@@ -1,4 +1,5 @@
 {% import "macros.j2" as m %}
+{% import "shared/tables.j2" as R %}
 {% set P = "Part V · Tafkhīm & Tarqīq" %}
 {{ m.opener("V", "Heavy and Light Letters", "التَّفْخِيمُ وَالتَّرْقِيقُ",
    "Some letters are always heavy, most are always light — and three change with their surroundings. Learn which, and why.",
@@ -58,15 +59,7 @@
 <p class="lead">Rāʾ is heavy or light depending on its own vowel — or, when it has none, on the vowel before it. Ask the questions of the tree in order.</p>
 </div>
 <div>
-<table class="tbl-compact">
-<tr><th>Situation</th><th>Rāʾ is</th></tr>
-<tr><td>with fatḥah or ḍammah</td><td><b>heavy</b></td></tr>
-<tr><td>with kasrah</td><td><b>light</b></td></tr>
-<tr><td>sākin after fatḥah or ḍammah</td><td><b>heavy</b></td></tr>
-<tr><td>sākin after an <i>original</i> kasrah in the same word, no heavy letter following</td><td><b>light</b></td></tr>
-<tr><td>sākin after the kasrah of a hamzat al-waṣl, or before a heavy letter</td><td><b>heavy</b></td></tr>
-<tr><td>stopped on, after yāʾ sākinah</td><td><b>light</b></td></tr>
-</table>
+{{ R.ra_table() }}
 </div>
 </div>
 <div class="cols-2">
@@ -148,12 +141,8 @@
    "pronounce the lām of the name Allah heavy after fatḥah or ḍammah and at a fresh start, and light after kasrah.", "Core") }}
 <div class="cols-2">
 <div>
-<p class="lead">The lām is the only light letter that becomes heavy — and only in the name <span class="ar">ٱللَّه</span> (also in <span class="ar">ٱللَّهُمَّ</span>). What decides is the vowel <b>heard</b> just before it.</p>
-<table class="tbl-compact">
-<tr><th>Before the lām</th><th>Lām is</th></tr>
-<tr><td>fatḥah, ḍammah, or a fresh start</td><td><b>heavy</b></td></tr>
-<tr><td>kasrah — also a kasrah added to join a sukūn or tanwīn</td><td><b>light</b></td></tr>
-</table>
+<p class="lead">The lām is a light letter. It becomes heavy in one place only: the name <span class="ar">ٱللَّه</span> (also in <span class="ar">ٱللَّهُمَّ</span>). What decides is the vowel <b>heard</b> just before it.</p>
+{{ R.lam_allah_table() }}
 {% call m.box("info", "Kasrah added to join") %}
 <p class="small mb0">When a word ending in sukūn or tanwīn is joined to <span class="ar">ٱللَّه</span>, a kasrah is added to avoid two sākin letters. That kasrah makes the lām light: reading 112:1 into 112:2 gives <i>aḥaduni-llāhu</i>, with a light lām.</p>
 {% endcall %}

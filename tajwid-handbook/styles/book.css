@@ -379,3 +379,31 @@ table.diag td .ar, table.lplan td .ar, table.plan td .ar, table.remed td .ar, ta
 ul.cando { list-style: none; padding: 0; margin: 0 0 1.4mm; column-count: 2; column-gap: 8mm; }
 ul.cando li { break-inside: avoid; font-size: 8.6pt; line-height: 1.38; padding-left: 6mm; position: relative; margin-bottom: 1.2mm; }
 ul.cando .tick { position: absolute; left: 0; top: .5mm; width: 3.1mm; height: 3.1mm; border: .7pt solid var(--petrol); border-radius: .6mm; background: #fff; }
+
+/* ===================== Quick Reference Guide ===================== */
+.qr-band { background: var(--petrol); color: var(--ivory); padding: 9mm 9mm 8mm; margin: -1mm 0 0; border-bottom: 1.6pt solid var(--gold); position: relative; }
+.qr-band .qr-k { font: 700 7pt/1 var(--f-sans); letter-spacing: .16em; text-transform: uppercase; color: var(--gold-2); margin-bottom: 4mm; }
+.qr-band h1 { color: var(--white); font-size: 30pt; line-height: 1.05; margin: 0 0 3mm; }
+.qr-band .qr-sub { font-size: 10.5pt; line-height: 1.4; color: var(--gold-soft); max-width: 140mm; }
+h2.qr-h2 { font-size: 19pt; margin-bottom: 3mm; }
+.qr-key { display: grid; grid-template-columns: 1fr 1fr; gap: .6mm 6mm; background: var(--ivory-2); border-top: 1.2pt solid var(--petrol); padding: 2.4mm 4mm; margin-bottom: 2.5mm; }
+.qr-key span { line-height: 1.3; }
+.qr-rule { border-top: .8pt solid var(--gold-2); margin-bottom: 3mm; }
+.qr-ex { margin-bottom: 1.5mm; }
+.qr-ex .qv { margin: 0; }
+table.qr-nun td, table.qr-nun th { font-size: 8pt; vertical-align: middle; }
+table.qr-nun td.letters { font-size: 13pt; line-height: 1.35; }
+table.qr-nun .qinline { font-size: 14pt; }
+table.qr-mist td { font-size: 7.6pt; line-height: 1.28; padding-top: 1mm; padding-bottom: 1mm; vertical-align: top; }
+table.qr-mist td:first-child { text-align: right; }
+.qr-gloss { column-count: 3; column-gap: 5mm; }
+.qr-gloss .g { font-size: 7.3pt; line-height: 1.24; padding: .45mm 0 .5mm; }
+.qr-gloss .gt .ar { font-size: 11pt; }
+table.qr-check td { height: 7.6mm; vertical-align: middle; font-size: 8pt; }
+.qr-box { display: inline-block; width: 3.4mm; height: 3.4mm; border: .7pt solid var(--petrol); border-radius: .6mm; vertical-align: middle; }
+table.qr-labels td { font-size: 7.6pt; }
+table.qr-nun td.letters { white-space: normal; letter-spacing: .08em; }
+table.qr-heavy td.letters { font-size: 15pt; line-height: 1.3; }
+table.qr-sifat td, table.qr-sifat th { padding-top: .35mm; padding-bottom: .35mm; font-size: 7.4pt; }
+table.qr-sifat td.letters { font-size: 12.5pt; line-height: 1.12; }
+.qr-pad { padding-right: 7mm; }

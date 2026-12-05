@@ -1,4 +1,5 @@
 {% import "macros.j2" as m %}
+{% import "shared/tables.j2" as R %}
 {% set P = "Part I · Foundations" %}
 {{ m.opener("I", "Foundations", "أُسُسُ التِّلَاوَةِ",
    "What tajwīd is, why it matters, and the basic tools of reading: vowels, sukūn, shaddah, tanwīn, long vowels, the signs of the Muṣḥaf, and how to begin a recitation.",
@@ -202,23 +203,13 @@
 <p class="drill-cap center"><b>Formula</b> · not a Qur'anic verse · typeset in the book's Arabic text face</p>
 <p>The <b>basmalah</b> — {{ qinline("1:1") }} — is recited at the start of every sūrah except al-Tawbah (Sūrah 9). In the middle of a sūrah it is optional.</p>
 {% call m.box("rule", "Four ways at the start of a sūrah") %}
-<table class="tbl-compact">
-<tr><td>1</td><td>Stop after each: taʿawwudh · basmalah · first verse</td><td><span class="badge opt">permitted</span></td></tr>
-<tr><td>2</td><td>Join all three in one breath</td><td><span class="badge opt">permitted</span></td></tr>
-<tr><td>3</td><td>Stop after taʿawwudh; join basmalah to the verse</td><td><span class="badge opt">permitted</span></td></tr>
-<tr><td>4</td><td>Join taʿawwudh to basmalah; stop; then the verse</td><td><span class="badge opt">permitted</span></td></tr>
-</table>
+{{ R.ways_start_table() }}
 {% endcall %}
 </div>
 <div>
 {% call m.box("rule", "Between two sūrahs") %}
 <p class="small">Ending one sūrah and starting the next with the basmalah:</p>
-<table class="tbl-compact">
-<tr><td>1</td><td>Stop at the end · stop after basmalah · begin</td><td><span class="badge opt">permitted</span></td></tr>
-<tr><td>2</td><td>Join end · basmalah · next verse</td><td><span class="badge opt">permitted</span></td></tr>
-<tr><td>3</td><td>Stop at the end · join basmalah to the next verse</td><td><span class="badge opt">permitted</span></td></tr>
-<tr style="background:var(--t-mistake)"><td><b>4</b></td><td>Join the end of the sūrah to the basmalah, then stop</td><td><b>not permitted</b></td></tr>
-</table>
+{{ R.ways_between_table() }}
 <p class="small mb0">The fourth way is avoided because it makes the basmalah sound like the end of the previous sūrah.</p>
 {% endcall %}
 {% call m.box("exception", "Al-Anfāl → al-Tawbah") %}

@@ -1,0 +1,351 @@
+{% import "macros.j2" as m %}
+{% import "shared/tables.j2" as R %}
+{% from "shared/data.j2" import GLOSSARY, MISTAKES, PROGRESS %}
+{# ===== Tajwīd Quick Reference: one card per page, each printable on its own.
+   Tables and lists come from content/shared/, so the cards always agree with the handbook. ===== #}
+{% set CARDS = [
+ ("qr-makharij", "The seventeen points of articulation", "2.1–2.6"),
+ ("qr-sifat", "The qualities of every letter", "3.1–3.4"),
+ ("qr-heavy", "Heavy and light letters · qalqalah", "3.3, 5.1"),
+ ("qr-nun", "Nūn sākinah and tanwīn", "4.1–4.5"),
+ ("qr-mim", "Mīm sākinah and ghunnah", "4.6–4.7"),
+ ("qr-madd", "All the madds", "6.1–6.6"),
+ ("qr-ra", "The rāʾ: heavy or light", "5.2"),
+ ("qr-lam", "The lām: al-, verbs and the name of Allah", "4.8, 5.3"),
+ ("qr-stop", "Stopping: signs and word endings", "7.1–7.3"),
+ ("qr-start", "Starting, joining and sakt", "1.5, 7.4–7.5"),
+ ("qr-mistakes", "Twenty common mistakes", "all"),
+ ("qr-glossary", "Glossary and transliteration", "—"),
+ ("qr-checklist", "Revision checklist", "8.6"),
+] %}
+{% macro head(n, title, lessons) -%}
+<div class="kicker">Card {{ n }} · {{ "Lessons " ~ lessons if lessons not in ("—", "all") else ("All parts" if lessons == "all" else "Reference") }}</div>
+<h2 class="qr-h2">{{ title }}</h2>
+{%- endmacro %}
+
+{# ============================ TITLE PAGE ============================ #}
+{% call m.page("About these cards", "Ḥafṣ ʿan ʿĀṣim · ṭarīq al-Shāṭibiyyah", id="qr-title") %}
+<div class="qr-band">
+  <div class="qr-k">Companion to the Tajwīd Master Handbook</div>
+  <h1>Tajwīd Quick Reference</h1>
+  <div class="qr-sub">The rules of recitation for the reading of Ḥafṣ ʿan ʿĀṣim, by the way of al-Shāṭibiyyah — thirteen cards to print separately and keep beside your Muṣḥaf.</div>
+</div>
+<div class="cols-21 mt4">
+<div>
+<div class="h4 mt0">The cards</div>
+{% for id, title, lessons in CARDS %}{{ m.tocrow(id, "<b>" ~ loop.index ~ "</b>&ensp;" ~ title) }}{% endfor %}
+<div class="h4">How to use them</div>
+<p class="small">Each card stands on its own: print only the ones you need. The lesson numbers on each card — <i>(4.3)</i> — point to the Student Edition, where the rule is explained, shown in real verses and practised. Cards 11–13 are for revising before a lesson or a test.</p>
+</div>
+<div>
+{% call m.box("key", "A summary, not a teacher") %}
+<p class="small mb0">These cards remind you of rules you are learning with a teacher. They cannot teach a sound: tajwīd is learned by listening and reciting to a qualified teacher who corrects you in person. Nothing here replaces that.</p>
+{% endcall %}
+<div class="h4">Labels</div>
+{{ R.labels_table("tbl-compact qr-labels") }}
+<div class="h4">The Qur'anic text</div>
+<p class="small">Every Qur'anic word is taken from the Tanzil Quran Text (Uthmani, version 1.1, tanzil.net, CC BY 3.0) and reproduced verbatim; each build checks it against a second copy and the King Fahd Complex text. Rule labels are printed <i>under</i> words, never on them.</p>
+<p class="small mb0">These cards contain verses of the Qur'an. Please handle printed copies with respect, and never write on the Qur'anic text.</p>
+</div>
+</div>
+{% endcall %}
+
+{# ============================ 1 MAKHARIJ ============================ #}
+{% call m.page("Points of articulation", "Card 1 · Makhārij", id="qr-makharij") %}
+{{ head(1, "The seventeen points of articulation", "2.1–2.6") }}
+<div class="cols-21">
+<p class="small muted mb0">Side view of the head, facing left. Numbers follow Ibn al-Jazarī, from the deepest point to the lips and nose. A teaching schematic, not an anatomical drawing.</p>
+<div>{{ m.drill(["أَبْ", "أَقْ", "أَعْ"], "Find a makhraj", "hamzah + sākin letter", sm=True) }}</div>
+</div>
+{{ fig("makharij-map", width="168mm") }}
+{{ R.makharij_table() }}
+{% endcall %}
+
+{# ============================ 2 SIFAT ============================ #}
+{% call m.page("Qualities of the letters", "Card 2 · Ṣifāt", id="qr-sifat") %}
+{{ head(2, "The qualities of every letter", "3.1–3.4") }}
+<div class="qr-key small">
+<span><b>Hams</b> breath flows on with the letter · <b>Jahr</b> breath held back</span>
+<span><b>Shiddah</b> sound fully blocked · <b>Tawassuṭ</b> partly blocked · <b>Rikhwah</b> sound flows</span>
+<span><b>Istiʿlāʾ</b> back of the tongue raised: always heavy · <b>Istifāl</b> tongue low</span>
+<span><b>Iṭbāq</b> tongue covers the palate · <b>Infitāḥ</b> open</span>
+<span><b>Idhlāq</b> made easily at the lips or tongue edge · <b>Iṣmāt</b> all the others</span>
+</div>
+{{ R.sifat_table("tbl-compact sifat-table qr-sifat") }}
+<p class="small muted mt1 mb0">Shaded rows: the seven always-heavy letters. The three madd letters are voiced, flowing, low and open. Takrīr (rāʾ) is learned in order to avoid it: one firm tap only.</p>
+{% endcall %}
+
+{# ============================ 3 HEAVY / LIGHT, QALQALAH ============================ #}
+{% call m.page("Heavy and light letters; qalqalah", "Card 3 · Tafkhīm and qalqalah", id="qr-heavy") %}
+{{ head(3, "Heavy and light letters · qalqalah", "3.3, 5.1") }}
+<div class="h4 mt0">Heavy or light? <span class="small muted">(5.1)</span></div>
+<table class="tbl-compact qr-heavy">
+<tr><th style="width:42mm">Letters</th><th>Sound</th></tr>
+<tr class="sub"><td class="letters">خ ص ض غ ط ق ظ</td><td><b>Always heavy</b> — the back of the tongue rises, in every position and with every vowel. They are gathered in <span class="ar">خُصَّ ضَغْطٍ قِظْ</span>.</td></tr>
+<tr><td class="letters">ر</td><td>Heavy or light by its own vowel, or by the vowel before it — Card 7.</td></tr>
+<tr><td>the lām of <span class="ar">ٱللَّه</span></td><td>Heavy or light by the vowel heard just before it — Card 8.</td></tr>
+<tr><td class="letters">ا</td><td>Follows the letter before it: heavy after a heavy letter, light after a light one.</td></tr>
+<tr><td>all the other letters</td><td><b>Always light.</b></td></tr>
+</table>
+{{ fig("tafkhim-ladder", "<b>Degrees of heaviness</b> — one common teaching scheme; teachers also use a three-degree scheme <span class=\"badge tch\">Teacher</span>. Heaviness is made with the tongue, not the lips: <i>ṣa</i>, not <i>ṣo</i>.", width="150mm") }}
+<div class="qr-rule mt2"></div>
+<div class="cols-2">
+<div>
+<div class="h4 mt0">Qalqalah <span class="small muted">(3.3)</span></div>
+<p class="small">Five letters — <span class="ar">قُطْبُ جَدٍّ</span> — are closed and voiced. When they are <b>sākin</b> they are released with a small echo: a brief bounce of the same letter, never a new vowel.</p>
+<div class="letters center" style="font-size:22pt">ق ط ب ج د</div>
+{{ R.qalqalah_table() }}
+</div>
+<div>
+<div class="cols-2 mt3">
+<div>{{ qv("97:5/w4", "4:qalqalah_sughra=Ṣughrā", size="sm") }}</div>
+<div class="qr-pad">{{ qv("112:1/w4", "4:qalqalah_kubra=Kubrā (stop)", size="sm") }}</div>
+</div>
+{% call m.box("convention", "A third level") %}
+<p class="small mb0">Many teachers add a third, strongest level when stopping on a <b>doubled</b> qalqalah letter, as in <span class="ar">ٱلْحَقِّ</span>. A voweled qalqalah letter has no qalqalah.</p>
+{% endcall %}
+{% call m.box("mistake", "Two common mistakes") %}
+<p class="small mb0">Adding a vowel at a stop (<i>aḥada</i>), or swallowing the letter with no release.</p>
+{% endcall %}
+</div>
+</div>
+{% endcall %}
+
+{# ============================ 4 NUN ============================ #}
+{% call m.page("Nūn sākinah and tanwīn", "Card 4 · Nūn sākinah and tanwīn", id="qr-nun") %}
+{{ head(4, "Nūn sākinah and tanwīn", "4.1–4.5") }}
+<p class="small mb1">Look at the next <b>pronounced</b> letter — in the same word or the next. Tanwīn is a nūn: it follows the same rules.</p>
+<table class="tbl-compact qr-nun">
+<tr><th style="width:27mm">Rule</th><th style="width:33mm">Next letter</th><th>What you do</th><th style="width:15mm">Ghunnah</th><th style="width:30mm">Example</th></tr>
+<tr><td><b>Iẓhār</b> <span class="muted">4.2</span></td><td class="letters">ء ه ع ح غ خ</td><td>Say the nūn clearly and move straight on.</td><td>not held</td><td>{{ qinline("79:40/w2-3") }}</td></tr>
+<tr><td><b>Idghām</b> with ghunnah <span class="muted">4.3</span></td><td class="letters">ي ن م و</td><td>Merge the nūn into the next letter, which is doubled.</td><td>{{ dots(2) }} 2</td><td>{{ qinline("99:7/w1-2") }}</td></tr>
+<tr><td><b>Idghām</b> without ghunnah <span class="muted">4.3</span></td><td class="letters">ل ر</td><td>The nūn disappears completely; the lām or rāʾ is doubled.</td><td>none</td><td>{{ qinline("82:19/w4-5") }}</td></tr>
+<tr><td><b>Iqlāb</b> <span class="muted">4.4</span></td><td class="letters">ب</td><td>The nūn becomes a hidden mīm: light lip closure.</td><td>{{ dots(2) }} 2</td><td>{{ qinline("86:7/w2-3") }}</td></tr>
+<tr><td><b>Ikhfāʾ</b> <span class="muted">4.5</span></td><td class="letters">ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك</td><td>Hide the nūn: the tongue does not touch the gum; the nasal sound moves toward the next letter.</td><td>{{ dots(2) }} 2</td><td>{{ qinline("113:2/w1-2") }}</td></tr>
+</table>
+<p class="small muted mt1">6 + 6 + 1 + 15 = 28 letters. Into ي و the merge is incomplete (<i>nāqiṣ</i>: the nūn's ghunnah stays); into ن م it is complete (<i>kāmil</i>).</p>
+{{ fig("tree-nun", "<b>Decision tree.</b> Ask the questions in order; the first “yes” gives the rule.", width="152mm") }}
+<div class="cols-2">
+<div>
+{% call m.box("exception", "No idghām inside one word") %}
+<p class="small mb0">If the nūn and the idghām letter are in the same word, the nūn stays clear: {{ qinline("87:16/w4") }} · {{ qinline("13:4/w10") }} · {{ qinline("6:99/w23") }} · {{ qinline("61:4/w10") }}.</p>
+{% endcall %}
+</div>
+<div>
+{% call m.box("exception", "Two openings read with iẓhār") %}
+<p class="small mb0">The nūn at the end of the letter names <span class="ar">يسٓ</span> (36:1–2) and <span class="ar">نٓ</span> (68:1) is read clearly before the wāw that follows (6.5).</p>
+{% endcall %}
+</div>
+</div>
+{% endcall %}
+
+{# ============================ 5 MIM, GHUNNAH ============================ #}
+{% call m.page("Mīm sākinah and ghunnah", "Card 5 · Mīm sākinah and ghunnah", id="qr-mim") %}
+{{ head(5, "Mīm sākinah and ghunnah", "4.6–4.7") }}
+<div class="cols-21">
+<div>
+<div class="h4 mt0">Mīm sākinah <span class="small muted">(4.6)</span></div>
+<p class="small mb1">Three rules, all called <b>shafawī</b> — “of the lips”.</p>
+{{ R.mim_table() }}
+</div>
+<div>
+{% call m.box("info", "Special care before ف and و") %}
+<p class="small mb0">Fāʾ uses the lips too, and wāw rounds them. Close the lips cleanly and move on — no ghunnah, no pause.</p>
+{% endcall %}
+</div>
+</div>
+<div class="cols-3 mt1">
+<div>{{ qv("105:4/w1-2", "1:ikhfa_shafawi=Ikhfāʾ shafawī", size="sm") }}</div>
+<div>{{ qv("104:8/w2-3", "2:idgham_shafawi=Idghām shafawī", size="sm") }}</div>
+<div>{{ qv("105:2/w3-4", "3:izhar_shafawi=Iẓhār shafawī", size="sm") }}</div>
+</div>
+{{ fig("tree-mim", "<b>Mīm sākinah</b> in three questions.", width="165mm") }}
+<div class="qr-rule mt2"></div>
+<div class="cols-21">
+<div>
+<div class="h4 mt0">How long is the ghunnah? <span class="small muted">(4.7)</span></div>
+{{ R.ghunnah_table() }}
+<p class="small muted mb0">Every held ghunnah is two counts; how full it sounds follows the letter after it (heavy or light).</p>
+</div>
+<div>
+<div class="mt3 qr-pad">{{ qv("78:1/w1", "1:ghunnah=Doubled mīm", size="sm") }}</div>
+<div class="qr-pad">{{ qv("114:1/w4", "4:ghunnah=Doubled nūn", size="sm") }}</div>
+</div>
+</div>
+{% endcall %}
+
+{# ============================ 6 MADD ============================ #}
+{% call m.page("All the madds", "Card 6 · Madd", id="qr-madd") %}
+{{ head(6, "All the madds", "6.1–6.6") }}
+<p class="small mb1">Two questions decide every madd: <b>what follows</b> the madd letter — hamzah, sukūn or nothing — and is that sukūn <b>permanent</b>, or caused by stopping? One count is the length of one short vowel at your present pace.</p>
+{{ fig("tree-madd", "<b>Deciding a madd.</b> Check what comes after the madd letter first; only if nothing does, look before it.", width="160mm") }}
+{{ fig("madd-chart", "<b>Lengths</b> in the reading of Ḥafṣ by the way of al-Shāṭibiyyah. Solid bars: the length the handbook drills. Circles: other transmitted lengths, equally correct.", width="160mm") }}
+<div class="cols-2">
+<div>
+{% call m.box("convention", "Keep lengths in proportion") %}
+<p class="small mb0">Within one recitation keep this order: lāzim (6) ≥ muttaṣil ≥ munfaṣil ≥ natural (2). Keep one length for each kind of madd all the way through; ask your teacher which combination to use.</p>
+{% endcall %}
+</div>
+<div>
+{% call m.box("info", "The opening letters (6.5)") %}
+<p class="small mb0">Read by their names. A three-letter name with a madd letter in the middle: 6 counts (ʿayn: 4 or 6). A two-letter name: 2 counts. Alif: no madd.</p>
+{% endcall %}
+</div>
+</div>
+{% endcall %}
+
+{# ============================ 7 RA ============================ #}
+{% call m.page("The rāʾ", "Card 7 · The rāʾ", id="qr-ra") %}
+{{ head(7, "The rāʾ: heavy or light", "5.2") }}
+<div class="cols-2">
+<div>
+{{ R.ra_table() }}
+</div>
+<div>
+{% call m.box("info", "Stopping changes the question") %}
+<p class="small mb0">When you stop on a rāʾ its vowel disappears. Look backwards: skip one sākin letter if there is one, and judge by the vowel you reach. After a yāʾ sākinah the rāʾ is light.</p>
+{% endcall %}
+{% call m.box("tip", "Heavy and light") %}
+<p class="small mb0">Both are one firm tap of the tongue tip, never a trill. Heavy: the back of the tongue raised. Light: the tongue flat and low. The lips stay still.</p>
+{% endcall %}
+</div>
+</div>
+{{ fig("tree-ra", "<b>The rāʾ</b> — ask the questions from the top; the first answer that fits decides.", width="160mm") }}
+<div class="legend">{{ chip("ra_heavy") }}{{ chip("ra_light") }}</div>
+<div class="cols-3">
+<div>{{ qv("113:1/w3", "3:ra_heavy=Fatḥah", size="sm") }}</div>
+<div>{{ qv("106:2/w2", "2:ra_light=Kasrah", size="sm") }}</div>
+<div>{{ qv("94:1/w2", "2:ra_heavy=After fatḥah", size="sm") }}</div>
+<div>{{ qv("89:10/w1", "1:ra_light=After kasrah", size="sm") }}</div>
+<div>{{ qv("89:28/w1", "1:ra_heavy=Waṣl kasrah", size="sm") }}</div>
+<div>{{ qv("78:21/w4", "4:ra_heavy=Heavy letter next", size="sm") }}</div>
+</div>
+{% endcall %}
+
+{# ============================ 8 LAM ============================ #}
+{% call m.page("The lām", "Card 8 · The lām", id="qr-lam") %}
+{{ head(8, "The lām: al-, verbs and the name of Allah", "4.8, 5.3") }}
+<div class="h4 mt0">The lām of al- <span class="small muted">(4.8)</span></div>
+{{ R.lam_al_table() }}
+<div class="cols-2 mt1">
+<p class="small mb0">14 + 14 = 28. The moon letters are gathered in <span class="ar">ٱبْغِ حَجَّكَ وَخَفْ عَقِيمَهُ</span> (<i>Tuḥfat al-Aṭfāl</i>). The Muṣḥaf shows the difference: a sukūn on the lām before a moon letter, a shaddah on a sun letter.</p>
+<div class="cols-2">
+<div>{{ qv("113:1/w4", "4:lam_qamariyyah=Moon", size="sm") }}</div>
+<div>{{ qv("114:1/w4", "4:lam_shamsiyyah=Sun", size="sm") }}</div>
+</div>
+</div>
+<div class="h4">The lām sākinah of verbs and particles <span class="small muted">(4.8–4.9)</span></div>
+<div class="cols-21">
+<p class="small mb0">Read clearly before almost every letter, even nūn: {{ qinline("37:18/w1-2") }}. Before a <b>lām</b> the two merge into one doubled lām: {{ qinline("6:50/w1-2") }}. Before a <b>rāʾ</b> the lām merges completely into the rāʾ. Exception: the sakt in 83:14 (Card 10).</p>
+<div>{{ qv("17:24/w7-8", "7:mutaqaribayn=Lām into rāʾ", size="sm") }}</div>
+</div>
+<div class="qr-rule mt2"></div>
+<div class="h4 mt0">The lām of Allah <span class="small muted">(5.3)</span></div>
+<div class="cols-2">
+<div>
+{{ R.lam_allah_table() }}
+</div>
+<div>
+<p class="small mb0">A kasrah added to join a sukūn or tanwīn counts too: joining 112:1 to 112:2 gives <i>aḥaduni-llāhu</i>, with a light lām. The lām is a light letter everywhere else.</p>
+</div>
+</div>
+{{ fig("tree-lam", "<b>The lām of Allah</b> — decided by the vowel heard just before it.", width="132mm") }}
+<div class="legend">{{ chip("allah_heavy") }}{{ chip("allah_light") }}</div>
+<div class="cols-3">
+<div>{{ qv("112:1/w2-3", "3:allah_heavy=After fatḥah", size="sm") }}</div>
+<div>{{ qv("112:2/w1", "1:allah_heavy=Fresh start", size="sm") }}</div>
+<div>{{ qv("110:2/w5-6", "6:allah_light=After kasrah", size="sm") }}</div>
+</div>
+{% endcall %}
+
+{# ============================ 9 STOP ============================ #}
+{% call m.page("Stopping", "Card 9 · Stopping", id="qr-stop") %}
+{{ head(9, "Stopping: signs and word endings", "7.1–7.3") }}
+<p class="small mb1"><b>Waqf</b> is cutting the sound at the end of a word and taking a breath, intending to continue. The signs are a guide printed in the Madīnah Muṣḥaf by scholars who studied the meaning; they are not part of the revealed text. The verse-end circle is a place to stop in its own right.</p>
+{{ R.signs_table() }}
+<div class="cols-2 mt2">
+<div>
+<div class="h4 mt0">How a word ends at a stop <span class="small muted">(7.2)</span></div>
+{{ R.endings_table() }}
+</div>
+<div>
+<div class="h4 mt0">How good is the stop? <span class="small muted">(7.1)</span></div>
+{{ R.stop_quality_table() }}
+</div>
+</div>
+{% endcall %}
+
+{# ============================ 10 START ============================ #}
+{% call m.page("Starting, joining and sakt", "Card 10 · Starting and sakt", id="qr-start") %}
+{{ head(10, "Starting, joining and sakt", "1.5, 7.4–7.5") }}
+<div class="cols-2">
+<div>
+<div class="h4 mt0">At the start of a sūrah <span class="small muted">(1.5)</span></div>
+<p class="small mb1">Taʿawwudh, basmalah and first verse — four permitted ways:</p>
+{{ R.ways_start_table() }}
+</div>
+<div>
+<div class="h4 mt0">Between two sūrahs <span class="small muted">(1.5)</span></div>
+{{ R.ways_between_table() }}
+<p class="small mb0">Al-Tawbah has no basmalah: from al-Anfāl into al-Tawbah you may stop, make sakt, or join.</p>
+</div>
+</div>
+<div class="cols-2 mt2">
+<div>
+<div class="h4 mt0">Starting on hamzat al-waṣl <span class="small muted">(7.4)</span></div>
+{{ R.wasl_start_table() }}
+<p class="small mb0">When you <b>join</b>, the waṣl hamzah is silent: {{ qinline("64:1/w7-8") }} is <i>fi-l-arḍ</i>.</p>
+</div>
+<div>
+<div class="h4 mt0">The four sakts <span class="small muted">(7.5)</span></div>
+<p class="small mb1">A short silence of about two counts <b>without breath</b>, marked <span class="ar wsign sm">ـۜـ</span>, required in four places:</p>
+<table class="tbl-compact">
+<tr><td style="width:14mm">18:1–2</td><td>{{ qinline("18:1/w11", signs=True) }} · then {{ qinline("18:2/w1") }}</td></tr>
+<tr><td>36:52</td><td>{{ qinline("36:52/w5-7", signs=True) }}</td></tr>
+<tr><td>75:27</td><td>{{ qinline("75:27/w2-3", signs=True) }} <span class="small muted">no idghām</span></td></tr>
+<tr><td>83:14</td><td>{{ qinline("83:14/w2-3", signs=True) }} <span class="small muted">no idghām</span></td></tr>
+</table>
+<p class="small mt1 mb0"><span class="badge opt">Permitted</span> At {{ qinline("69:28/w4", signs=True) }} joined to the next verse, sakt or idghām.</p>
+</div>
+</div>
+{{ fig("tree-wasl", "<b>Starting on hamzat al-waṣl.</b> Every Arabic word in the figure is taken from the verified text; the Latin shows how it is said.", width="150mm") }}
+{% endcall %}
+
+{# ============================ 11 MISTAKES ============================ #}
+{% call m.page("Twenty common mistakes", "Card 11 · Common mistakes", id="qr-mistakes") %}
+{{ head(11, "Twenty common mistakes", "all") }}
+<p class="small mb1">The mistakes teachers hear most often, with what to do instead. Ask your teacher to listen for them — you cannot always hear them yourself.</p>
+<table class="tbl-compact qr-mist">
+<tr><th style="width:5mm"></th><th style="width:52mm">Mistake</th><th>What to do instead</th><th style="width:15mm">Lesson</th></tr>
+{% for t, l, hear, cause, corr, retry, ok in MISTAKES %}
+<tr><td class="muted">{{ loop.index }}</td><td><b>{{ t }}</b></td><td>{{ corr }}</td><td>{{ l|replace("Lessons ", "")|replace("Lesson ", "") }}</td></tr>
+{% endfor %}
+</table>
+{% endcall %}
+
+{# ============================ 12 GLOSSARY ============================ #}
+{% call m.page("Glossary and transliteration", "Card 12 · Glossary", id="qr-glossary") %}
+{{ head(12, "Glossary and transliteration", "—") }}
+<div class="gloss qr-gloss">
+{% for t, ar, d, l in GLOSSARY %}<div class="g"><div class="gt"><b>{{ t }}</b> <span class="ar">{{ ar }}</span></div><div class="gd">{{ d }} <span class="gl">{{ l }}</span></div></div>
+{% endfor %}
+</div>
+<div class="cols-21 mt2">
+<div>{{ R.translit_table() }}</div>
+<p class="small mb0"><b>Vowels:</b> a, i, u short; ā, ī, ū long. Dots under a letter (ṣ ḍ ṭ ẓ ḥ) mark a different Arabic sound. <b>ʿ</b> is ʿayn, <b>ʾ</b> is hamzah. Transliteration only points to the sound: learn each sound from your teacher.</p>
+</div>
+{% endcall %}
+
+{# ============================ 13 CHECKLIST ============================ #}
+{% call m.page("Revision checklist", "Card 13 · Revision checklist", id="qr-checklist") %}
+{{ head(13, "Revision checklist", "8.6") }}
+<p class="small mb1">Before a lesson or a test, read down the list. Tick <b>Secure</b> only when you do the skill correctly in recitation, not only in a drill. Anything not secure: go back to its lesson and its card, then ask your teacher to listen.</p>
+<table class="tbl-compact qr-check">
+<tr><th style="width:6mm"></th><th>Skill</th><th style="width:15mm">Lesson</th><th style="width:11mm">Card</th><th style="width:15mm">Secure</th><th style="width:17mm">Practise</th><th style="width:20mm">Teacher</th></tr>
+{% set CARD_OF = {1:"1", 2:"3", 3:"3", 4:"4", 5:"5", 6:"5", 7:"8", 8:"7", 9:"8", 10:"6", 11:"6", 12:"6", 13:"6", 14:"6", 15:"9", 16:"10", 17:"10", 18:"—", 19:"11", 20:"11", 21:"11"} %}
+{% for n, sk, ls in PROGRESS %}
+<tr><td class="muted">{{ n }}</td><td>{{ sk }}</td><td>{{ ls }}</td><td>{{ CARD_OF[n] }}</td><td><span class="qr-box"></span></td><td><span class="qr-box"></span></td><td></td></tr>
+{% endfor %}
+</table>
+<p class="small muted mt1 mb0">Skills 19–21 are whole sūrahs: use Card 11 to check the common mistakes as you recite them. The same list, with space for your teacher's signature, is the progress record of the Student Edition (Lesson 8.6). Completing it is not an ijāzah.</p>
+{% endcall %}

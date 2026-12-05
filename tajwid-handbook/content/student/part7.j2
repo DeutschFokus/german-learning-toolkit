@@ -1,4 +1,5 @@
 {% import "macros.j2" as m %}
+{% import "shared/tables.j2" as R %}
 {% set P = "Part VII · Waqf, Ibtidāʾ & Special Cases" %}
 {{ m.opener("VII", "Stopping, Starting and Special Cases", "الوَقْفُ وَالِابْتِدَاءُ",
    "Where you stop and where you start again shapes the meaning. This part covers stopping, the pause signs, the hamzah you only say at a start, and the handful of words the reading of Ḥafṣ treats in its own way.",
@@ -22,13 +23,7 @@
 </div>
 <div>
 <div class="h4 mt0">How good is the stop?</div>
-<table class="tbl-compact">
-<tr><th>Stop</th><th>The words before and after are…</th><th>Start again</th></tr>
-<tr><td><b>Complete</b> (tāmm)</td><td>unconnected in wording and meaning — usually a verse or story end</td><td>with the next word</td></tr>
-<tr><td><b>Sufficient</b> (kāfī)</td><td>connected in meaning only</td><td>with the next word</td></tr>
-<tr><td><b>Good</b> (ḥasan)</td><td>connected in wording — the meaning is complete but the sentence goes on</td><td>go back a little, unless at a verse end</td></tr>
-<tr><td><b>Poor</b> (qabīḥ)</td><td>so connected that stopping breaks or distorts the meaning</td><td>avoid; if forced, go back</td></tr>
-</table>
+{{ R.stop_quality_table() }}
 {% call m.box("info", "Stopping at verse ends") %}
 <p class="small mb0">Stopping at the end of each verse is reported as the practice of the Prophet ﷺ in a ḥadīth of Umm Salamah (Abū Dāwūd, al-Tirmidhī), and most teachers encourage it even where the meaning continues. The rules above matter most <b>inside</b> long verses.</p>
 {% endcall %}
@@ -60,15 +55,7 @@
 <div class="cols-2">
 <div>
 <p class="lead">You never stop on a vowel. The last vowel is dropped, and some endings change shape. Then apply the rules that the new sukūn brings: ʿāriḍ, qalqalah, rāʾ.</p>
-<table class="tbl-compact">
-<tr><th>Word ends in</th><th>At the stop</th></tr>
-<tr><td>a vowel (a, i, u)</td><td>sukūn</td></tr>
-<tr><td>tanwīn ḍamm or kasr</td><td>sukūn — the tanwīn is dropped</td></tr>
-<tr><td>tanwīn fatḥ <span class="ar">ـًا</span></td><td>alif, 2 counts (ʿiwaḍ)</td></tr>
-<tr><td>tāʾ marbūṭah <span class="ar">ـة</span></td><td>hāʾ sākinah</td></tr>
-<tr><td>pronoun hāʾ with ṣilah</td><td>hāʾ sākinah, no ṣilah</td></tr>
-<tr><td>a madd letter</td><td>unchanged</td></tr>
-</table>
+{{ R.endings_table() }}
 </div>
 <div>
 {{ qv("78:6/w3-4", "4:madd_iwad=-an → ā", size="sm") }}
@@ -107,16 +94,7 @@
 {{ m.lesson("Lesson 7.3", "The pause signs of the Muṣḥaf", "عَلَامَاتُ الوَقْفِ", "ʿalāmāt al-waqf", "signs of stopping",
    "read the six pause signs of the Madīnah Muṣḥaf and the sakt sign, and use them to plan your stops.", "Core") }}
 <p class="lead">The signs above the text are the work of scholars who studied the meaning. They are a <b>guide</b> printed in this Muṣḥaf, not part of the revealed text — other printings use other systems.</p>
-<table class="tbl-compact signs">
-<tr><th style="width:22mm">Sign</th><th style="width:36mm">Name</th><th>What it advises</th><th style="width:44mm">Example</th></tr>
-<tr><td><span class="ar wsign">ـۘـ</span></td><td><b>Lāzim</b> · required</td><td>Stop here: joining could give a wrong meaning.</td><td>{{ qinline("36:76/w2-4", signs=True) }}</td></tr>
-<tr><td><span class="ar wsign">ـۚـ</span></td><td><b>Jāʾiz</b> · permitted</td><td>Stopping and joining are equally good.</td><td>{{ qinline("68:45/w1-3", signs=True) }}</td></tr>
-<tr><td><span class="ar wsign">ـۖـ</span></td><td><b>Ṣalā</b> · join preferred</td><td>You may stop, but joining is better.</td><td>{{ qinline("104:4/w1-2", signs=True) }}</td></tr>
-<tr><td><span class="ar wsign">ـۗـ</span></td><td><b>Qalā</b> · stop preferred</td><td>You may join, but stopping is better.</td><td>{{ qinline("16:17/w4-6", signs=True) }}</td></tr>
-<tr><td><span class="ar wsign">ـۙـ</span></td><td><b>Lā</b> · do not stop</td><td>Do not stop here. If you must, go back. At a verse end it is still permitted to stop.</td><td>{{ qinline("15:60/w2-4", signs=True) }}</td></tr>
-<tr><td><span class="ar wsign">ـۛـ  ـۛـ</span></td><td><b>Muʿānaqah</b> · embracing</td><td>Two sets of dots: stop at <b>one</b> of them, not both.</td><td>{{ qinline("2:2/w3-6", signs=True) }}</td></tr>
-<tr><td><span class="ar wsign">ـۜـ</span></td><td><b>Sakt</b></td><td>A short pause without breath (Lesson 7.5).</td><td>{{ qinline("75:27/w2-3", signs=True) }}</td></tr>
-</table>
+{{ R.signs_table() }}
 <div class="cols-2 mt2">
 <div>
 {% call m.box("info", "Signs and verse ends") %}
@@ -153,13 +131,7 @@
 </ul>
 </div>
 <div>
-<table class="tbl-compact mt0">
-<tr><th>Starting on…</th><th>Example</th><th>Begin with</th></tr>
-<tr><td>the article al-</td><td>{{ qinline("1:2/w1") }}</td><td><i>a</i></td></tr>
-<tr><td>verb, 3rd letter ḍammah</td><td>{{ qinline("16:125/w1") }}</td><td><i>u</i> — udʿu</td></tr>
-<tr><td>verb, 3rd letter fatḥah/kasrah</td><td>{{ qinline("79:17/w1") }}</td><td><i>i</i> — idhhab</td></tr>
-<tr><td>noun</td><td>{{ qinline("87:1/w2") }}</td><td><i>i</i> — isma</td></tr>
-</table>
+{{ R.wasl_start_table() }}
 </div>
 </div>
 {{ fig("tree-wasl", "<b>Starting on hamzat al-waṣl.</b> Every Arabic word in the figure is taken from the verified text; the Latin shows how it is said.", width="160mm") }}
