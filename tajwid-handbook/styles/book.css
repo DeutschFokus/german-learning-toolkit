@@ -374,3 +374,8 @@ table.tracker .nm { width: 40mm; text-align: left; padding-left: 1.6mm; }
 table.diag td .ar, table.lplan td .ar, table.plan td .ar, table.remed td .ar, table.review td .ar, .adv .ar, ol.tight .ar, ul.dash .ar { font-size: 1.32em; line-height: 1.1; }
 .ar.nw { white-space: nowrap; }
 .skill-key div { padding-left: 5mm; text-indent: -5mm; }
+.tn.tw { min-width: 13mm; }
+/* end-of-part self-check */
+ul.cando { list-style: none; padding: 0; margin: 0 0 1.4mm; column-count: 2; column-gap: 8mm; }
+ul.cando li { break-inside: avoid; font-size: 8.6pt; line-height: 1.38; padding-left: 6mm; position: relative; margin-bottom: 1.2mm; }
+ul.cando .tick { position: absolute; left: 0; top: .5mm; width: 3.1mm; height: 3.1mm; border: .7pt solid var(--petrol); border-radius: .6mm; background: #fff; }

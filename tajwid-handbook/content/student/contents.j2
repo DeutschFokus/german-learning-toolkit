@@ -14,6 +14,11 @@
 <div class="kicker">Contents</div>
 <h2 class="mb2">What this book covers</h2>
 <div class="toc-cols">
+{% if T %}<div class="toc-part">
+<a class="tp" href="#teacher"><span><span class="tpn">T</span>Teacher's Companion</span><span class="pn" data-target="teacher"></span></a>
+{% for n, t, id in [("T1–T3","Using the edition, method, course plan","t-using"),("T4–T6","Lesson plans, diagnostic, mistakes","t-plans")] %}<a class="toc-row" href="#{{ id }}"><span><span class="tn tw">{{ n }}</span>{{ t }}</span><span class="pn" data-target="{{ id }}"></span></a>
+{% endfor %}
+</div>{% endif %}
 {% for num, title, ar, pid, items in TOC %}
 <div class="toc-part">
 <a class="tp" href="#{{ pid }}"><span><span class="tpn">{{ num }}</span>{{ title }}</span><span class="pn" data-target="{{ pid }}"></span></a>
@@ -21,6 +26,11 @@
 {% endfor %}
 </div>
 {% endfor %}
+{% if T %}<div class="toc-part">
+<a class="tp" href="#t-assessment"><span><span class="tpn">A</span>Teaching Appendices</span><span class="pn" data-target="t-assessment"></span></a>
+{% for n, t, id in [("A1–A3","Assessment, remediation, class tracker","t-assessment"),("A4–A6","Advanced notes, verse analyses, review","t-advanced")] %}<a class="toc-row" href="#{{ id }}"><span><span class="tn tw">{{ n }}</span>{{ t }}</span><span class="pn" data-target="{{ id }}"></span></a>
+{% endfor %}
+</div>{% endif %}
 <div class="toc-part">
 <a class="tp" href="#glossary"><span><span class="tpn">·</span>Reference</span><span class="pn" data-target="glossary"></span></a>
 <a class="toc-row" href="#glossary"><span><span class="tn"></span>Glossary of terms</span><span class="pn" data-target="glossary"></span></a>

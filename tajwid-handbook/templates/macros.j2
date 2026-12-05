@@ -118,3 +118,10 @@
 {% macro it(n, a="", blank=True) -%}
 <div class="ex-item"><span class="n">{{ n }}</span><div>{{ caller() }}{% if T and a %}<div class="answer">{{ a|arwrap }}</div>{% elif blank and not T %}<div class="blank"></div>{% endif %}</div></div>
 {%- endmacro %}
+
+{# ---- end-of-part self-check ---- #}
+{% macro cando(items) -%}
+<div class="panel cando mt2"><div class="h4 mt0">Before you move on · I can …</div>
+<ul class="cando">{% for i in items %}<li><span class="tick"></span>{{ i }}</li>{% endfor %}</ul>
+<p class="small muted mb0">Tick each line yourself. If you cannot tick a line yet, go back to its lesson before you start the next part — and ask your teacher to listen.</p></div>
+{%- endmacro %}

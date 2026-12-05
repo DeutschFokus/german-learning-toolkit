@@ -463,10 +463,12 @@
 {% endcall %}
 {% call m.ex("R4.2", 2, "True or false?") %}
 <table class="tbl-compact">
-<tr><td>1</td><td>Idghām can happen inside one word.</td><td style="width:30mm">{{ m.ans("False — across two words only") }}</td></tr>
+<tr><td>1</td><td>A nūn sākinah can merge (idghām) inside one word.</td><td style="width:30mm">{{ m.ans("False — across two words only (4.3)") }}</td></tr>
 <tr><td>2</td><td>Iẓhār shafawī applies before 26 letters.</td><td>{{ m.ans("True") }}</td></tr>
 <tr><td>3</td><td>The lām of al- is silent before ق.</td><td>{{ m.ans("False — ق is a moon letter") }}</td></tr>
 <tr><td>4</td><td>Every نّ is held for two counts.</td><td>{{ m.ans("True") }}</td></tr>
+<tr><td>5</td><td>Mīm sākinah is hidden with a ghunnah before ب.</td><td>{{ m.ans("True — ikhfāʾ shafawī (4.6)") }}</td></tr>
+<tr><td>6</td><td>Iqlāb also happens before م.</td><td>{{ m.ans("False — before ب only (4.4)") }}</td></tr>
 </table>
 {% endcall %}
 </div>
@@ -477,6 +479,9 @@
 {% call m.it("1", "Tanwīn before ق: ikhfāʾ — tongue off the gum ridge, moving back toward qāf; heavy ghunnah, 2 counts") %}{{ qv("78:40/w3-4", size="sm", cls="mini") }}{% endcall %}
 {% call m.it("2", "Nūn before ب: iqlāb — light lip closure, ghunnah 2") %}{{ qv("91:12/w2", size="sm", cls="mini") }}{% endcall %}
 {% call m.it("3", "Tanwīn before ل: idghām without ghunnah — no nūn, no nasal sound, doubled lām") %}{{ qv("82:19/w4-5", size="sm", cls="mini") }}{% endcall %}
+{% call m.it("4", "Mīm sākinah before ب: ikhfāʾ shafawī — light lip closure, ghunnah 2") %}{{ qv("84:24/w1-2", size="sm", cls="mini") }}{% endcall %}
+{% call m.it("5", "Mīm sākinah before م: idghām shafawī — one doubled mīm, ghunnah 2") %}{{ qv("83:4/w4-5", size="sm", cls="mini") }}{% endcall %}
+{% call m.it("6", "Mīm sākinah before غ: iẓhār shafawī — close the lips once, briefly; no nasal hold") %}{{ qv("1:7/w4-5", size="sm", cls="mini") }}{% endcall %}
 </div>
 {% endcall %}
 </div>
@@ -487,7 +492,7 @@
 {% call m.ex("R4.4", 4, "Analyse a whole sūrah") %}
 <p class="small">Read Sūrat al-Masad (111) below without writing on it. In the table, list every nūn sākinah, tanwīn and mīm sākinah, its next letter and its rule. (Ignore the last word of each verse: you stop there.)</p>
 <div class="panel reading">
-{% for a in range(1, 6) %}{{ qv("111:%d" % a, size="sm", cap=False, center=True, ayah_no=True) }}{% endfor %}
+{{ qflow(111, 1, 5) }}
 </div>
 <table class="tbl-compact mt2">
 <tr><th style="width:8mm">Verse</th><th>Word</th><th>Next letter</th><th>Rule</th></tr>
@@ -495,18 +500,19 @@
 <tr><td>1</td><td><span class="ar">لَهَبٍ وَتَبَّ</span></td><td class="letters">و</td><td>idghām with ghunnah</td></tr>
 <tr><td>2</td><td><span class="ar">عَنْهُ</span></td><td class="letters">ه</td><td>iẓhār</td></tr>
 <tr><td>3</td><td><span class="ar">نَارًا ذَاتَ</span></td><td class="letters">ذ</td><td>ikhfāʾ</td></tr>
+<tr><td>4</td><td><span class="ar">وَٱمْرَأَتُهُۥ</span></td><td class="letters">ر</td><td>iẓhār shafawī (mīm sākinah)</td></tr>
 <tr><td>5</td><td><span class="ar">حَبْلٌ مِّن</span></td><td class="letters">م</td><td>idghām with ghunnah</td></tr>
 <tr><td>5</td><td><span class="ar">مِّن مَّسَدٍۭ</span></td><td class="letters">م</td><td>idghām with ghunnah</td></tr>
-<tr><td>4</td><td><span class="ar">وَٱمْرَأَتُهُۥ</span></td><td class="letters">ر</td><td>iẓhār shafawī (mīm sākinah)</td></tr>
-<tr><td colspan="4" class="small">Verse-final tanwīn (<span class="ar">لَهَبٍ</span>, <span class="ar">مَّسَدٍۭ</span>) has no rule when you stop. The small mīm on <span class="ar">مَّسَدٍۭ</span> applies only if you join the end of the sūrah to the basmalah of the next one (iqlāb before bāʾ).</td></tr>
+<tr><td colspan="4" class="small">Verse-final tanwīn (<span class="ar">لَهَبٍ</span>, <span class="ar">مَّسَدٍۭ</span>) has no rule when you stop. The small mīm on <span class="ar">مَّسَدٍۭ</span> applies only if you join the end of the sūrah to the basmalah of the next one (iqlāb before bāʾ). If a student lists the doubled mīm of <span class="ar">حَمَّالَةَ</span>, accept it as a ghunnah of two counts (4.7).</td></tr>
 {% else %}
 {% for i in range(7) %}<tr><td style="height:8mm"></td><td></td><td></td><td></td></tr>{% endfor %}
 {% endif %}
 </table>
 {% endcall %}
 {% call m.ex("R4.5", 5, "Recite to your teacher") %}
-<p class="small">Recite Sūrat al-Masad and Sūrat al-Nāṣir (110). Your teacher checks: every ghunnah two counts, no nasal sound before ل and ر, clear mīm before ف and و.</p>
+<p class="small">Recite Sūrat al-Masad and Sūrat al-Naṣr (110). Your teacher checks: every ghunnah two counts — in the merges and the ikhfāʾ of al-Masad, and on the doubled nūn of {{ qinline("110:2/w2") }} and {{ qinline("110:3/w5") }}; a short, clear nūn in {{ qinline("111:2/w3") }}; a clear mīm in {{ qinline("111:4/w1") }} and {{ qinline("110:3/w2") }}.</p>
 <div class="score-line">Teacher's comment <span class="l"></span></div>
 <div class="score-line">Date <span class="l" style="max-width:30mm"></span> Signature <span class="l"></span></div>
 {% endcall %}
+{{ m.cando(["choose the right rule for any nūn sākinah or tanwīn (4.1–4.5)", "keep the nūn clear before the throat letters (4.2)", "merge with or without ghunnah, and only across two words (4.3)", "keep the mīm clear before fāʾ and wāw (4.6)", "hold every ghunnah on نّ and مّ for two counts (4.7)", "tell sun letters from moon letters (4.8)"]) }}
 {% endcall %}
