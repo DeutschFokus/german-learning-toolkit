@@ -188,148 +188,8 @@ def marker_defs(*cols):
         f'<path d="M0,0 L10,5 L0,10 z" fill="{c}"/></marker>' for c in cols) + "</defs>"
 
 
-# 17 articulation points: (num, x, y, letters, short label, label side)
-POINTS = [
-    (1, 180, 222, "ا و ي", "Jawf · open space: long vowels"),
-    (2, 302, 334, "ء ه", "Deepest throat"),
-    (3, 302, 262, "ع ح", "Middle throat"),
-    (4, 304, 212, "غ خ", "Nearest throat"),
-    (5, 262, 176, "ق", "Back of tongue · soft palate"),
-    (6, 238, 165, "ك", "Back of tongue, a little forward"),
-    (7, 176, 158, "ج ش ي", "Middle of tongue · hard palate"),
-    (8, 146, 178, "ض", "Side(s) of tongue · upper molars"),
-    (9, 121, 167, "ل", "Front edges of tongue · gums"),
-    (10, 105, 170, "ن", "Tip · gums (just below lām)"),
-    (11, 100, 183, "ر", "Tip and its top · gums"),
-    (12, 86, 191, "ط د ت", "Tip · roots of upper incisors"),
-    (13, 84, 217, "ص س ز", "Tip · near the lower incisors"),
-    (14, 71, 201, "ظ ذ ث", "Tip · edges of upper incisors"),
-    (15, 58, 213, "ف", "Inner lower lip · upper incisors"),
-    (16, 30, 209, "ب م و", "Both lips"),
-    (17, 130, 108, "ن م", "Khayshūm · nasal passage (ghunnah)"),
-]
-REGION_COL = {1: "#A6823F", 2: "#2F67B1", 3: "#2F67B1", 4: "#2F67B1", 16: "#C2185B", 15: "#C2185B", 17: "#0E8790"}
-
-
-def region_col(n):
-    return REGION_COL.get(n, "#1C5A4B")
-
-
-def fig_makharij_map():
-    # diagram at x offset 150, labels left (front points) and right (throat)
-    ox, oy = 150, -40
-    marks = [(x, y, region_col(n), n, n == 8) for (n, x, y, _, _) in POINTS]
-    body = [f'<g transform="translate({ox},{oy})">{tract(marks=marks)}</g>']
-    # label columns: rows sorted by the height of their point to avoid crossings
-    left = [17, 7, 9, 10, 8, 11, 12, 14, 16, 15, 13]
-    right = [6, 5, 4, 1, 3, 2]
-    W = 760
-    for i, n in enumerate(left):
-        _, x, y, letters, lab = POINTS[n - 1]
-        ly = 26 + i * 35
-        col = region_col(n)
-        body.append(f'<path d="M150,{ly - 4} L{ox + x - 6},{oy + y}" stroke="{col}" stroke-width=".55" fill="none" opacity=".75"/>')
-        body.append(f'<circle cx="8" cy="{ly - 4}" r="7.5" fill="{col}"/>')
-        body.append(text(8, ly - 0.6, n, 8.4, "#fff", "middle", 700))
-        body.append(artext(20, ly + 3, letters, 19, PETROL, "start"))
-        body.append(text(20, ly + 19, lab, 9.4, MUTED))
-    for i, n in enumerate(right):
-        _, x, y, letters, lab = POINTS[n - 1]
-        ly = 40 + i * 58
-        col = region_col(n)
-        body.append(f'<path d="M540,{ly - 4} L{ox + x + 6},{oy + y}" stroke="{col}" stroke-width=".55" fill="none" opacity=".75"/>')
-        body.append(f'<circle cx="549" cy="{ly - 4}" r="7.5" fill="{col}"/>')
-        body.append(text(549, ly - 0.6, n, 8.4, "#fff", "middle", 700))
-        body.append(artext(562, ly + 3, letters, 19, PETROL, "start"))
-        body.append(text(562, ly + 19, lab, 9.4, MUTED))
-    legend = [("#A6823F", "Al-Jawf · 1 point"), ("#2F67B1", "Al-Ḥalq · 3 points"), ("#1C5A4B", "Al-Lisān · 10 points"),
-              ("#C2185B", "Al-Shafatān · 2 points"), ("#0E8790", "Al-Khayshūm · 1 point")]
-    for i, (col, lab) in enumerate(legend):
-        x = 20 + i * 136
-        body.append(f'<circle cx="{x}" cy="428" r="6" fill="{col}"/>')
-        body.append(text(x + 10, 431.5, lab, 9.6, INK, "start", 600))
-    body.append(text(20, 450, "Point 8 (ḍād) lies on the sides of the tongue, which a mid-line section cannot show: see the tongue map.", 9.4, MUTED))
-    save("makharij-map", svg(W, 458, "".join(body), "The seventeen articulation points on a cross-section of the vocal tract"))
-
-
-def fig_regions():
-    tint = (f'<clipPath id="airclip"><path d="{AIR_PATH}"/></clipPath>'
-            f'<g clip-path="url(#airclip)"><rect x="0" y="140" width="350" height="240" fill="{GOLD}" fill-opacity=".20"/>'
-            f'<rect x="0" y="60" width="350" height="88" fill="#0E8790" fill-opacity=".24"/>'
-            f'<rect x="268" y="196" width="80" height="150" fill="#2F67B1" fill-opacity=".26"/></g>')
-    body = [f'<g transform="translate(10,-50)">{tract(tint=tint)}'
-            f'<path d="{TONGUES["neutral"]}" fill="none" stroke="#1C5A4B" stroke-width="3"/>'
-            f'<path d="{UPPER_LIP}" fill="none" stroke="#C2185B" stroke-width="2.6"/><path d="{LOWER_LIP}" fill="none" stroke="#C2185B" stroke-width="2.6"/></g>']
-    items = [("#0E8790", "الخَيْشُوم", "Al-Khayshūm", "Nasal passage: the ghunnah", 1),
-             ("#A6823F", "الجَوْف", "Al-Jawf", "Open space: the long vowels", 1),
-             ("#2F67B1", "الحَلْق", "Al-Ḥalq", "Throat: six letters", 3),
-             ("#1C5A4B", "اللِّسَان", "Al-Lisān", "Tongue: eighteen letters", 10),
-             ("#C2185B", "الشَّفَتَان", "Al-Shafatān", "Lips: four letters", 2)]
-    for i, (col, ar, tr, desc, n) in enumerate(items):
-        y = 26 + i * 64
-        body.append(f'<rect x="372" y="{y - 14}" width="5" height="46" fill="{col}"/>')
-        body.append(artext(386, y + 4, ar, 20, col, "start"))
-        body.append(text(386, y + 21, tr, 13, PETROL, "start", 650, SERIF))
-        body.append(text(386, y + 36, desc, 11, MUTED))
-        body.append(text(640, y + 8, f"{n}", 22, col, "end", 300, SERIF))
-        body.append(text(640, y + 22, "point" + ("s" if n > 1 else ""), 9.5, MUTED, "end"))
-    save("makharij-regions", svg(650, 340, "".join(body), "The five articulation regions"))
-
-
-def fig_throat():
-    body = []
-    # schematic column of the throat
-    body.append(f'<rect x="60" y="20" width="90" height="250" rx="10" fill="{TISSUE}" stroke="{TISSUE_LINE}"/>')
-    body.append(f'<rect x="80" y="20" width="50" height="250" fill="#fff"/>')
-    body.append(arrow_path("M105,262 L105,30", PETROL3, 1.6, True, "4 3"))
-    body.append(text(105, 13, "towards the mouth", 11, MUTED, "middle"))
-    levels = [(70, "أَدْنَى الحَلْقِ", "Adnā al-ḥalq · nearest the mouth", "غ  خ", "Friction high in the throat, near the uvula. Ghayn voiced, khāʾ voiceless."),
-              (145, "وَسَطُ الحَلْقِ", "Wasaṭ al-ḥalq · middle throat", "ع  ح", "The throat narrows in the middle. ʿAyn voiced and tight; ḥāʾ an airy, voiceless friction."),
-              (222, "أَقْصَى الحَلْقِ", "Aqṣā al-ḥalq · deepest", "ء  ه", "At the vocal folds. Hamzah a clean closure and release; hāʾ open breath.")]
-    cols = ["#5B8FCB", "#2F67B1", "#1B4A86"]
-    for (y, ar, lab, letters, desc), col in zip(levels, cols):
-        body.append(f'<rect x="80" y="{y - 22}" width="50" height="44" fill="{col}" fill-opacity=".18"/>')
-        body.append(f'<line x1="80" y1="{y}" x2="130" y2="{y}" stroke="{col}" stroke-width="2"/>')
-        body.append(artext(36, y + 9, letters, 26, col, "middle"))
-        body.append(f'<line x1="150" y1="{y}" x2="170" y2="{y}" stroke="{col}" stroke-width=".8"/>')
-        body.append(artext(178, y - 8, ar, 20, col, "start"))  # room for the kasrah above the English label
-        body.append(text(178, y + 21, lab.split(" · ")[1].capitalize(), 15, PETROL, "start", 650))
-    save("throat-levels", svg(330, 280, "".join(body), "The three levels of the throat"))
-
-
-def fig_tongue_map():
-    body = []
-    # tongue seen from above, tip at top
-    tongue = ("M170,30 C200,30 222,50 228,84 C236,130 240,190 236,240 C232,286 210,320 170,326 "
-              "C130,320 108,286 104,240 C100,190 104,130 112,84 C118,50 140,30 170,30 Z")
-    body.append(f'<path d="{tongue}" fill="#F6E3DA" stroke="{TONGUE_LINE}" stroke-width="1.4"/>')
-    body.append('<clipPath id="tclip"><path d="' + tongue + '"/></clipPath>')
-    zones = [  # (path, colour, opacity)
-        ("M90,252 L250,252 L250,340 L90,340 Z", "#6B4226", .22),   # back (root region) qaf/kaf
-        ("M90,170 L250,170 L250,246 L90,246 Z", "#1C5A4B", .18),   # middle
-        ("M90,0 L250,0 L250,82 L90,82 Z", "#2F67B1", .20),          # tip
-    ]
-    for d, col, op in zones:
-        body.append(f'<path d="{d}" fill="{col}" fill-opacity="{op}" clip-path="url(#tclip)"/>')
-    # sides band for dad (rear sides) and lam (front edges)
-    body.append(f'<path d="M112,96 C106,140 104,190 106,232" fill="none" stroke="#C2185B" stroke-width="7" stroke-opacity=".55" stroke-linecap="round"/>')
-    body.append(f'<path d="M228,96 C234,140 236,190 234,232" fill="none" stroke="#C2185B" stroke-width="7" stroke-opacity=".55" stroke-linecap="round"/>')
-    body.append(f'<path d="M118,70 C124,48 146,34 170,34 C194,34 216,48 222,70" fill="none" stroke="#D4761F" stroke-width="6" stroke-opacity=".65" stroke-linecap="round"/>')
-    body.append(f'<line x1="170" y1="40" x2="170" y2="318" stroke="{TONGUE_LINE}" stroke-width=".6" stroke-dasharray="3 3"/>')
-    # labels
-    rows = [
-        (300, "ق  ك", "Back: qāf, then kāf just forward", "#6B4226"),
-        (222, "ج  ش  ي", "Middle, against the hard palate", "#1C5A4B"),
-        (150, "ض", "Side(s), against the upper molars", "#C2185B"),
-        (82, "ل", "Front edges, against the gums", "#D4761F"),
-        (22, "ن  ر  ط  د  ت  ص  س  ز  ظ  ذ  ث", "Tip: eleven letters, four points", "#2F67B1"),
-    ]
-    for y, letters, lab, col in rows:
-        body.append(f'<line x1="244" y1="{y}" x2="272" y2="{y}" stroke="{col}" stroke-width=".8"/>')
-        body.append(artext(280, y + 6, letters, 19, col, "start"))
-        body.append(text(280, y + 24, lab, 12, MUTED))
-    body.append(label_caps(104, 352, "tip at top · back of the tongue at bottom", 9.5, MUTED, "start"))
-    save("tongue-map", svg(560, 360, "".join(body), "Regions of the tongue seen from above"))
+# The figures of Lessons 2.1-2.3 (regions, the seventeen points, throat, tongue, qāf and kāf) are drawn on the
+# master section in figures_makharij.py and anatomy.py; tract() below still serves the comparison panels.
 
 
 def fig_teeth():
@@ -345,7 +205,6 @@ def fig_teeth():
              ("النَّوَاجِذ", "Nawājidh", "back molars", "#6B4226")]
     seq = [0, 1, 2, 3, 4, 4, 4, 5]
     widths = [30, 24, 24, 24, 28, 28, 28, 26]
-    ang = -90.0 + 1.2
     for side in (-1, 1):
         a = -90.0 + side * 1.5
         for k, t in enumerate(seq):
@@ -415,11 +274,6 @@ def pair_figure(name, title, left, right, crop=(30, 120, 300, 200)):
 
 def fig_pairs():
     R, B = "#B0313F", "#2F67B1"
-    pair_figure("pair-qaf-kaf", "Qāf and kāf",
-                {"tongue": "kaf", "marks": [(240, 160, B, None, False)], "letter": "ك", "name": "Kāf", "col": B,
-                 "desc": ["Contact a little further forward, where", "hard and soft palate meet. Lighter, with", "a slight breath (hams) on release."]},
-                {"tongue": "qaf", "marks": [(262, 172, R, None, False)], "letter": "ق", "name": "Qāf", "col": R,
-                 "desc": ["The deepest part of the tongue meets", "the soft palate. Back of tongue raised:", "full (heavy), no breath escapes."]})
     pair_figure("pair-ta-taa", "Ṭāʾ and tāʾ",
                 {"tongue": "ta", "marks": [(87, 184, B, None, False)], "letter": "ت", "name": "Tāʾ", "col": B,
                  "desc": ["Tip at the roots of the upper incisors.", "Tongue body low and flat: light.", "A little breath follows the release."]},
@@ -822,10 +676,12 @@ def fig_course_map():
 
 
 def main():
-    fig_makharij_map()
-    fig_regions()
-    fig_throat()
-    fig_tongue_map()
+    import figures_makharij as M  # imported here: it builds on this module's helpers
+    M.fig_regions()
+    M.fig_map()
+    M.fig_throat()
+    M.fig_tongue_map()
+    M.fig_qaf_kaf()
     fig_teeth()
     fig_pairs()
     fig_ghunnah()

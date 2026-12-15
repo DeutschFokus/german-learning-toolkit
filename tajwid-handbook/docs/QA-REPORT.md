@@ -61,7 +61,7 @@ Its lessons were clear and practical. This edition keeps that approach and exten
 | Area | Original | This edition |
 |---|---|---|
 | Scope | Foundations and connected-recitation rules in 19 lessons. The 17 makhārij appeared as a reference table. | 8 parts and 49 numbered units: 40 lessons (the last two are the progress record and the final assessment), 4 reviews and 5 masterclasses. Topics added or completed: the 17 makhārij taught region by region; all ṣifāt, with a per-letter table generated from the classical groups; qalqalah levels; the full rules of rāʾ; the lām of verbs; idghām kāmil and nāqiṣ; mithlayn, mutajānisayn and mutaqāribayn; madd lāzim in words and in the opening letters; ṣilah; rawm and ishmām; sakt; hamzat al-waṣl in nouns; the special words of Ḥafṣ. After the coverage review (5.4): tartīl, the rulings on laḥn, taṭrīb, idghām ṣaghīr and kabīr, ḥarfī muthaqqal and mukhaffaf, aṣlī and farʿī madd, a Qur'anic example of each kind of stop, the sign of prostration and its places, and a page on the ten readers and their transmitters |
-| Diagrams | None. The PDF contains no images or drawings. | 29 vector figures: an articulation map and regions; the throat, tongue and teeth; ghunnah through the nasal passage; 9 diagrams of letters often confused; sound flow; a heaviness ladder; qalqalah timing; the nūn spectrum; 7 decision trees; a madd timeline and chart; a course map |
+| Diagrams | None. The PDF contains no images or drawings. | 29 vector figures: the seventeen points and their regions on one section of the head; the throat from the side; the tongue from above, under the upper teeth; the teeth; ghunnah through the nasal passage; 9 diagrams of letters often confused; sound flow; a heaviness ladder; qalqalah timing; the nūn spectrum; 7 decision trees; a madd timeline and chart; a course map |
 | Practice | Oral work in every lesson: demonstration, listening, oral check, home practice | The same oral work. Added: 60 written exercises at five levels (recognition 13, understanding 19, guided application 9, independent application 11, mastery 8); 17 constructed drills; 26 common-mistake boxes; 7 end-of-part self-checks; a progress record; a final assessment |
 | Teacher support | Teacher notes in the lessons and a 5-page key | A 111-page edition. It adds 155 printed answers, a lesson cycle with demonstration, a course plan and lesson plans, a placement diagnostic, and 20 diagnostic cards. Each card gives what the teacher hears, the likely cause, the correction, a retry drill and a success indicator. Also added: an assessment rubric, a remediation table, a class tracker, and notes on where teachers differ. |
 | Kinds of ruling | The madd lengths used are marked as "this edition's practice measures"; alternatives appear in teacher notes | One system throughout. A point that is not an obligatory rule is marked Permitted, Convention, Advanced or Teacher. A rule printed without a label is Required. The key is on page 2. |
@@ -135,6 +135,8 @@ The other differences from the original are coverage and labelling (section 3).
 Teaching content:
 
 - **Nūn-spectrum figure.** It said that ikhfāʾ and iqlāb "merge". It now shows what remains of the nūn in each rule.
+- **Tongue map.** Its label for the tip read "eleven letters, four points". The tip serves five points (10–14), and the
+  redrawn map says so. The old map also coloured the ḍād band in the colour of the lips; the bands now use their own colours.
 - **Decision trees.** Lesson 4.8 used the wrong tree. A duplicated hamzat al-waṣl tree was removed.
 - **Idghām kāmil and nāqiṣ.** Nāqiṣ with ي و; kāmil with ghunnah with ن م; kāmil without ghunnah with ل ر.
 - **Lām of a verb.** It also merges into a following lām, as in قُل لَّآ (6:50).
@@ -236,7 +238,7 @@ and no ruling of fiqh.
 | B1: bookmarks / B2: titles equal to heading texts | 71, all match | 86, all match | 14, all match |
 | Internal links | 66 | 72 | 13 |
 | Tagged PDF, language set, opens with bookmarks, shows document title | yes | yes | yes |
-| File size | 3.2 MB | 4.0 MB | 0.7 MB |
+| File size | 3.4 MB | 4.2 MB | 0.7 MB |
 
 **Visual review.** During production, every page of all three books was rendered with PDFium and reviewed on contact
 sheets for layout, Arabic shaping and mark position. Sample pages were also rendered with Poppler, as a check that
@@ -250,6 +252,14 @@ Poppler and checked again, with close-ups of the inline Arabic:
 Three defects found in that check were fixed: Arabic marks touching a gloss line in the new stop table (7.1), the kasrah
 of an inline excerpt touching the next line in Review IV, and an oversized sign glyph in a lesson-plan cell. The three
 sūrah captions that still used Tanzil's spellings (37, 61, 64) now use the book's transliteration.
+
+**Redrawn makhārij figures.** The five figures of Lessons 2.1–2.3 (Student pages 14–18) were redrawn on one anatomical
+section of the head (`scripts/anatomy.py`), with landmarks in centimetres and adult proportions, seen through a frame
+so that no face is drawn. The articulation map enlarges the front of the mouth and places point 15 (ف) between the
+upper incisors and the lower lip, the throat is seen from the side with its three depths, the tongue map is seen from above under the upper teeth, and the
+qāf and kāf panel shows the tongue moving against a ghost of its resting position. The numbers in the makhārij table
+carry their region colours. The changed pages were rendered and checked: Student 14–19, Teacher 27–31 and Quick
+Reference 2. V1 is still 0, as the figures use gradients and clipping but no patterns or filters.
 
 **Technical defects found and fixed during production.** The validator gained a check for each new class of defect.
 
@@ -265,12 +275,14 @@ sūrah captions that still used Tanzil's spellings (37, 61, 64) now use the book
   are removed (check F2).
 - **Numbered notes.** Verse 1:3 of the Fātiḥah masterclass had numbered marks without numbered notes (check N1).
 - **Unused figure.** One figure was generated but never placed. It is now the sound-flow strip of Lesson 3.1.
+- **Verse captions.** A caption could break a sūrah name at its hyphen, as in "Al- / Fātiḥah". Names in captions no longer break.
 - **Arabic in the documentation.** Four runs in a draft of this report did not match the text: three crossed a verse
   boundary, and one word was misspelt. They are corrected, and check D1 now guards the documentation.
 
 **Constraints of the brief.**
 
-- **No portraits, faces or living creatures.** The anatomical figures are labelled schematic sections of the mouth and throat.
+- **No portraits, faces or living creatures.** The anatomical figures are labelled sections of the mouth and throat, cut
+  off by a frame: no face or outline of a head is drawn.
 - **No AI-generated Arabic lettering or calligraphy.** All Arabic is live text in the OFL fonts Amiri Quran and Amiri by Khaled Hosny.
 - **No writing over Qur'anic text.** Answers go on lines beside or below the text, and page 2 says so.
 - **No claim to replace a teacher.** See the statement on page 2 and the Teacher labels throughout.
@@ -281,7 +293,7 @@ sūrah captions that still used Tanzil's spellings (37, 61, 64) now use the book
 |---|---|---|---|
 | Scholarly and Qur'anic accuracy | 35 | All Qur'anic text verified by machine against two witnesses (section 4). Rulings checked against the classical position, with corrections logged (section 5). Coverage checked against a second handbook and completed (5.4). Differences of opinion labelled. No invented quotation, reference or verse number. **Not yet reviewed by a qualified teacher.** | 33 |
 | Educational methodology | 25 | A stated objective for each lesson. A sequence from sound to letter to rule to verse. Worked verse examples. 60 exercises at five levels. Reviews with self-checks and 26 mistake boxes. Masterclasses on six sūrahs. A final assessment with a progress record. For the teacher: plans, a placement diagnostic and a rubric. **No audio, and not yet tried in class.** | 23 |
-| Visual teaching quality | 20 | 29 figures, all vector. One colour code for rules, always with a label under the word: a rule name, or a number keyed to a note. Seven decision trees for the rules with several outcomes. **Anatomy is schematic, and the figures have not yet been tested with learners.** | 18 |
+| Visual teaching quality | 20 | 29 figures, all vector. The figures of Lessons 2.1–2.3 share one anatomical section; the panels of Lesson 2.6 and the ghunnah figure still use the older schematic. One colour code for rules, always with a label under the word: a rule name, or a number keyed to a note. Seven decision trees for the rules with several outcomes. **The anatomy is simplified for teaching, and the figures have not yet been tested with learners.** | 18 |
 | Typography and design | 15 | One design system (petrol, emerald, ivory, muted gold, charcoal). Amiri Quran for the Qur'an, with optical sizes for the English text. No overflow, no fallback fonts, vector only, clickable navigation. **No printed proof yet.** | 14 |
 | Technical quality and maintainability | 5 | A reproducible build, 15 publication checks, documented editing rules, and provenance and checksums for all data | 5 |
 | **Total** | 100 | | **93** |

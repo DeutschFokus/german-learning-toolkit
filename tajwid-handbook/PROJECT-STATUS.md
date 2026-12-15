@@ -39,10 +39,12 @@ The Quick Reference has 13 cards.
 verses. 297, 366 and 48 printed elements are checked at every build: 183 distinct verses from 73 sūrahs. Rule marks are
 confirmed by an analyser, or reviewed by hand with reasons.
 
-**Figures.** 29 vector figures, generated from `scripts/figures.py`:
+**Figures.** 29 vector figures, generated from `scripts/figures.py`. The five figures of Lessons 2.1–2.3 come from
+`scripts/figures_makharij.py` and are drawn on one master section of the mouth and throat (`scripts/anatomy.py`):
 
-- the articulation map and regions;
-- the throat, tongue and teeth;
+- the five regions and the seventeen points, with the front of the mouth enlarged;
+- the throat from the side, the tongue from above under the upper teeth, and qāf and kāf with the tongue moving;
+- the teeth;
 - ghunnah;
 - 9 pairs of letters that are often confused;
 - sound flow, a heaviness ladder, qalqalah timing and the nūn spectrum;
@@ -84,7 +86,7 @@ confirmed by an analyser, or reviewed by hand with reasons.
 | Static font instances, named Handbook Serif | Chromium embeds variable fonts as Type 3. The Source Serif 4 binaries reserve the name "Source" (`fonts/README.md`). |
 | The output is vector only | Sharp at any print resolution, with smaller files |
 | Classical works are cited without line, page or ḥadīth numbers; no web articles are cited | No reference is given that cannot be checked against a named edition (the brief forbids fabricated references) |
-| Figures are schematic sections and diagrams, with no faces or figures of people | Required by the brief |
+| Anatomical figures are sections of the mouth and throat seen through a window, drawn from landmarks with adult proportions. No face, head outline or figure of a person is drawn. | Required by the brief. One master drawing keeps the figures consistent with each other. |
 | tanzil.net was not reached directly, and network access was not requested | The text agrees with two independent witnesses. A direct checksum comparison is listed as a review step. |
 | The book text is licensed under the repository's MIT licence until the owner decides otherwise | The licence of the book text is the owner's decision |
 | After a coverage review against *al-Durr al-naḍīd* (QA report 5.4), only gaps within Ḥafṣ by al-Shāṭibiyyah were added. Other readings appear only as contrasts, and the prostration of recitation is given as a sign and its places, without fiqh rulings. | The book teaches one riwāyah. The schools differ on the prostration, so it is a matter for the teacher. |
@@ -103,7 +105,10 @@ These need a person. The details are in section 8 of `docs/QA-REPORT.md`.
 3. **Printed proof.** Check the colours, the hairline lattice of the openers, the legibility of the mark colours and
    the size of the Arabic on the chosen paper.
 4. **Licence.** Decide the licence of the book text.
-5. **Optional work:**
+5. **Redraw of the remaining anatomy, after approval.** Pages 14–18 (Lessons 2.1–2.3) are redrawn on the master
+   section. The comparison panels of Lesson 2.6 (pages 20–23) and the ghunnah figure still use the older schematic.
+   They are to be redrawn the same way once the owner approves the new look.
+6. **Optional work:**
    - validation against PDF/UA, if the books must meet an accessibility standard;
    - a classroom trial with learners;
    - audio models recorded by a qualified reciter, to go with the lessons.

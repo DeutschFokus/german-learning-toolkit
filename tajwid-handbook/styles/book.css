@@ -79,7 +79,8 @@ ul.dash li::before { content: "–"; color: var(--gold); position: absolute; mar
 .qv.s-md .qtext { font-size: 20pt; line-height: 2.0; }
 .qv.s-sm .qtext { font-size: 16.5pt; line-height: 2.0; }
 .qv.marked .qtext { line-height: 2.6; padding: 0 4mm 2.2mm; }
-.qv .cap { font: 400 7pt/1.35 var(--f-sans); color: var(--muted); display: flex; gap: 2mm; justify-content: flex-start; margin-top: -.4mm; }
+.qv .cap { font: 400 7pt/1.35 var(--f-sans); color: var(--muted); display: flex; flex-wrap: wrap; column-gap: 2mm; justify-content: flex-start; margin-top: -.4mm; }
+.qv .cap > b, .qv .cap > span:not(.inst) { white-space: nowrap; } /* a surah name never breaks at its hyphen */
 .qv.center .cap { justify-content: center; }
 .qv .cap b { color: var(--petrol); font-weight: 650; }
 .qv .cap .inst { color: var(--ink); }
@@ -152,6 +153,11 @@ td .ar, td.ar { font-size: 15pt; line-height: 1.5; }
 .qinline { font-family: var(--f-quran); direction: rtl; unicode-bidi: isolate; font-size: 1.25em; line-height: 1.3; }
 td .qinline { font-family: var(--f-quran); font-size: 15pt; line-height: 1.7; direction: rtl; unicode-bidi: isolate; }
 .tbl-compact td { padding: 1.1mm 1.6mm; }
+/* point numbers of the makhārij table in the colours of their region, as in the figures of Lesson 2.1 */
+.rn { display: inline-block; min-width: 4.1mm; height: 4.1mm; padding: 0 .5mm; border-radius: 2.05mm; box-sizing: border-box;
+      font: 700 6.6pt/4.1mm var(--f-sans); color: #fff; text-align: center; vertical-align: middle; }
+.rn-jawf { background: #A6823F; } .rn-halq { background: #2F67B1; } .rn-lisan { background: #1C5A4B; }
+.rn-shafatan { background: #C2185B; } .rn-khayshum { background: #0E8790; }
 table.readers td { vertical-align: middle; }
 table.readers td.n { width: 6mm; color: var(--muted); font: 700 7.4pt/1 var(--f-sans); }
 table.readers td.ar { font-size: 14pt; line-height: 1.35; padding-top: .9mm; padding-bottom: .9mm; }
