@@ -1,6 +1,6 @@
 # Quality Assurance Report
 
-**Tajwīd Master Handbook, Edition 1.0** · Ḥafṣ ʿan ʿĀṣim, ṭarīq al-Shāṭibiyyah · report date 5 December 2026
+**Tajwīd Master Handbook, Edition 1.0** · Ḥafṣ ʿan ʿĀṣim, ṭarīq al-Shāṭibiyyah · report date 15 December 2026
 
 This report covers the three PDFs in `release/`, built from this repository's branch
 `claude/exciting-tesla-x4cjo6`. Every figure in it can be regenerated:
@@ -13,8 +13,8 @@ python3 scripts/build.py && python3 scripts/validate.py && python3 scripts/stats
 
 | Book | Pages | Validation | Qur'anic elements | Verses (sūrahs) | Figures | Exercises |
 |---|---|---|---|---|---|---|
-| Student Edition | 87 | 0 errors, 0 warnings | 286 | 167 (69) | 29 | 60 (73 items) |
-| Teacher Edition | 110 | 0 errors, 0 warnings | 355 | 177 (71) | 29 | 60, with 154 answers |
+| Student Edition | 88 | 0 errors, 0 warnings | 297 | 173 (72) | 29 | 60 (73 items) |
+| Teacher Edition | 111 | 0 errors, 0 warnings | 366 | 183 (73) | 29 | 60, with 155 answers |
 | Quick Reference Guide | 14 | 0 errors, 0 warnings | 48 | 44 (32) | 9 | none |
 
 What a machine can prove is proved at every build:
@@ -28,7 +28,8 @@ What a machine can prove is proved at every build:
 
 What a machine cannot prove are the rulings and how they are taught.
 
-- **Section 5** lists what was checked against the classical position, and what was corrected.
+- **Section 5** lists what was checked against the classical position, what was corrected, and what was added after a
+  coverage review against a second handbook (5.4).
 - **Section 8** lists the points a qualified teacher should confirm before the books are used in class.
 
 The self-assessment (section 7) is **93 / 100**, below the target of 95. The missing points depend on that review, a
@@ -38,8 +39,8 @@ classroom trial and a printed proof. None of these can be done inside this proje
 
 | Deliverable | Location | Status |
 |---|---|---|
-| Student Edition, 60–85 pages or more if beneficial | `release/Tajwid-Master-Handbook-Student-Edition.pdf`, 87 pages | Done. 73 pages are teaching pages: lessons, reviews, masterclasses, the progress record and the final assessment. The other 14 are the cover, 3 pages of front matter, 8 part openers and 2 reference pages. |
-| Teacher Edition | `release/Tajwid-Master-Handbook-Teacher-Edition.pdf`, 110 pages | Done. It contains the full student text with answers, plus: a 12-page companion (pp. 6–17: methodology, lesson cycle, course plan, lesson plans, placement diagnostic and 20 diagnostic cards), and 10 pages of appendices A1–A6 (pp. 99–108: assessment, remediation, class tracker, advanced notes, verse analyses and points for review). |
+| Student Edition, 60–85 pages or more if beneficial | `release/Tajwid-Master-Handbook-Student-Edition.pdf`, 88 pages | Done. 73 pages are teaching pages: lessons, reviews, masterclasses, the progress record and the final assessment. The other 15 are the cover, 3 pages of front matter, 8 part openers and 3 reference pages (the ten readers, the glossary, transliteration and sources). |
+| Teacher Edition | `release/Tajwid-Master-Handbook-Teacher-Edition.pdf`, 111 pages | Done. It contains the full student text with answers, plus: a 12-page companion (pp. 6–17: methodology, lesson cycle, course plan, lesson plans, placement diagnostic and 20 diagnostic cards), and 10 pages of appendices A1–A6 (pp. 99–108: assessment, remediation, class tracker, advanced notes, verse analyses and points for review). |
 | Quick Reference Guide | `release/Tajwid-Quick-Reference-Guide.pdf`, 14 pages | Done: a title page and 13 cards |
 | Editable source project | this directory; see `README.md` | Done. It holds the text, templates, styles, figure code and SVGs, fonts with their licences, the Qur'anic data with provenance, the build, the validator and the proofing tools. |
 | QA report | this file and `docs/verified-references.md` | Done |
@@ -59,15 +60,15 @@ Its lessons were clear and practical. This edition keeps that approach and exten
 
 | Area | Original | This edition |
 |---|---|---|
-| Scope | Foundations and connected-recitation rules in 19 lessons. The 17 makhārij appeared as a reference table. | 8 parts and 49 numbered units: 40 lessons (the last two are the progress record and the final assessment), 4 reviews and 5 masterclasses. Topics added or completed: the 17 makhārij taught region by region; all ṣifāt, with a per-letter table generated from the classical groups; qalqalah levels; the full rules of rāʾ; the lām of verbs; idghām kāmil and nāqiṣ; mithlayn, mutajānisayn and mutaqāribayn; madd lāzim in words and in the opening letters; ṣilah; rawm and ishmām; sakt; hamzat al-waṣl in nouns; the special words of Ḥafṣ |
+| Scope | Foundations and connected-recitation rules in 19 lessons. The 17 makhārij appeared as a reference table. | 8 parts and 49 numbered units: 40 lessons (the last two are the progress record and the final assessment), 4 reviews and 5 masterclasses. Topics added or completed: the 17 makhārij taught region by region; all ṣifāt, with a per-letter table generated from the classical groups; qalqalah levels; the full rules of rāʾ; the lām of verbs; idghām kāmil and nāqiṣ; mithlayn, mutajānisayn and mutaqāribayn; madd lāzim in words and in the opening letters; ṣilah; rawm and ishmām; sakt; hamzat al-waṣl in nouns; the special words of Ḥafṣ. After the coverage review (5.4): tartīl, the rulings on laḥn, taṭrīb, idghām ṣaghīr and kabīr, ḥarfī muthaqqal and mukhaffaf, aṣlī and farʿī madd, a Qur'anic example of each kind of stop, the sign of prostration and its places, and a page on the ten readers and their transmitters |
 | Diagrams | None. The PDF contains no images or drawings. | 29 vector figures: an articulation map and regions; the throat, tongue and teeth; ghunnah through the nasal passage; 9 diagrams of letters often confused; sound flow; a heaviness ladder; qalqalah timing; the nūn spectrum; 7 decision trees; a madd timeline and chart; a course map |
-| Practice | Oral work in every lesson: demonstration, listening, oral check, home practice | The same oral work. Added: 60 written exercises at five levels (recognition 13, understanding 19, guided application 9, independent application 11, mastery 8); 17 constructed drills; 25 common-mistake boxes; 7 end-of-part self-checks; a progress record; a final assessment |
-| Teacher support | Teacher notes in the lessons and a 5-page key | A 110-page edition. It adds 154 printed answers, a lesson cycle with demonstration, a course plan and lesson plans, a placement diagnostic, and 20 diagnostic cards. Each card gives what the teacher hears, the likely cause, the correction, a retry drill and a success indicator. Also added: an assessment rubric, a remediation table, a class tracker, and notes on where teachers differ. |
+| Practice | Oral work in every lesson: demonstration, listening, oral check, home practice | The same oral work. Added: 60 written exercises at five levels (recognition 13, understanding 19, guided application 9, independent application 11, mastery 8); 17 constructed drills; 26 common-mistake boxes; 7 end-of-part self-checks; a progress record; a final assessment |
+| Teacher support | Teacher notes in the lessons and a 5-page key | A 111-page edition. It adds 155 printed answers, a lesson cycle with demonstration, a course plan and lesson plans, a placement diagnostic, and 20 diagnostic cards. Each card gives what the teacher hears, the likely cause, the correction, a retry drill and a success indicator. Also added: an assessment rubric, a remediation table, a class tracker, and notes on where teachers differ. |
 | Kinds of ruling | The madd lengths used are marked as "this edition's practice measures"; alternatives appear in teacher notes | One system throughout. A point that is not an obligatory rule is marked Permitted, Convention, Advanced or Teacher. A rule printed without a label is Required. The key is on page 2. |
 | Madd lengths | One practice length per type in the lessons, with alternatives in teacher notes ("Five for both is another taught measure"; "two, four or six are transmitted") | A chart in the student text of the lengths permitted for each type in Ḥafṣ by al-Shāṭibiyyah. The book's 4 counts is labelled Convention, with the rule of keeping lengths consistent. Muttaṣil 6 at a stop is shown. Shortening the munfaṣil is marked as coming from outside al-Shāṭibiyyah. |
-| Qur'anic examples | 56 distinct references in 87 captions | 167 verses from 69 sūrahs (Student), 177 from 71 (Teacher). Every printed element is checked at every build (section 4). |
+| Qur'anic examples | 56 distinct references in 87 captions | 173 verses from 72 sūrahs (Student), 183 from 73 (Teacher). Every printed element is checked at every build (section 4). |
 | Fonts | Times New Roman embedded beside the four design fonts, probably as a fallback | No fallback: every Arabic text node is checked to be set in Amiri or Amiri Quran (F2). No Type 3 fonts. |
-| Navigation | Linked contents, 12 bookmarks, 55 links | Bookmarks for every part and lesson (70, 85 and 14), with 66, 72 and 13 internal links |
+| Navigation | Linked contents, 12 bookmarks, 55 links | Bookmarks for every part and lesson (71, 86 and 14), with 66, 72 and 13 internal links |
 | Sources | Line ranges of two poems with no edition named; web articles without URLs | Classical works named without unverifiable line numbers (section 5.1) |
 
 ## 4. Verified Qur'anic text
@@ -80,7 +81,7 @@ Its lessons were clear and practical. This edition keeps that approach and exten
 |---|---|
 | Q1: primary = witness 1, an independent copy of the Tanzil text, compared after removing pause marks and the tatweel option | 0 of 6236 verses differ |
 | Q1: primary = witness 2, the KFGQPC Ḥafṣ text from Qur'anpedia (dump version 2026-09-30), compared by consonant skeleton | 0 of 6236 verses differ |
-| Q2: every printed element equals the excerpt it names | 286 + 355 + 48 elements, 0 differences |
+| Q2: every printed element equals the excerpt it names | 297 + 366 + 48 elements, 0 differences |
 | Q3: hand-set Arabic outside those elements | 0 unverified runs (breakdown below) |
 | D1: Arabic quoted in the documentation, this report included | 0 unverified runs |
 | Words with a rule mark under them | 178 (Student), 243 (Teacher), 19 (Quick Reference). Each mark has a label under the word: the rule's name, or in the masterclasses a number keyed to a note (70 in the Student Edition, 135 in the Teacher Edition). |
@@ -90,11 +91,11 @@ Q3 breakdown of the hand-set Arabic, in distinct runs:
 
 | | Qur'anic words found verbatim | Approved terms | Single letters | Letter groups | Drill syllables |
 |---|---|---|---|---|---|
-| Student | 101 | 147 | 99 | 35 | 61 |
-| Teacher | 170 | 148 | 115 | 44 | 61 |
-| Quick Reference | 23 | 46 | 59 | 14 | 3 |
+| Student | 101 | 160 | 99 | 35 | 61 |
+| Teacher | 170 | 161 | 115 | 44 | 61 |
+| Quick Reference | 23 | 49 | 59 | 14 | 3 |
 
-**Verified references.** `docs/verified-references.md` lists all 177 verses: the words printed, their rule marks, and the
+**Verified references.** `docs/verified-references.md` lists all 183 verses: the words printed, their rule marks, and the
 books each appears in. These analyser disagreements were reviewed by hand:
 
 | Ref | Mark | Why the analyser cannot decide | Ruling checked |
@@ -195,6 +196,34 @@ Attributions:
 - the verse-by-verse stop as a ḥadīth of Umm Salamah (Abū Dāwūd, al-Tirmidhī);
 - the Muqaddimah half-line on the obligation of tajwīd.
 
+### 5.4 Coverage review against al-Durr al-naḍīd
+
+The owner asked whether the books cover the topics of *al-Durr al-naḍīd fī aḥkām al-tajwīd* by ʿAbdullāh al-Hararī,
+from a summary of its thirteen chapters and its appendix on the ten readers. Eleven chapters were already covered.
+The gaps that belong to Ḥafṣ by al-Shāṭibiyyah were added, each checked against the source named:
+
+| Added | Where | Checked against |
+|---|---|---|
+| Tartīl as the Qur'an's own word (73:4), with the views of three and of four paces | 1.1 | Tajwīd manuals and lectures, which differ on the count |
+| The rulings on laḥn: a clear error forbidden by consensus, with allowances for learners and for a tongue that cannot make the sound; a hidden error forbidden or disliked, by different views | 1.1, A6 | A summary of the manuals at alitkaan.com; islamweb fatwa no. 240469 |
+| The warning against taṭrīb, singing that adds or stretches a madd | 1.1 | Ibn al-Jazarī, *al-Tamhīd*; al-Suyūṭī, *al-Itqān* |
+| The sign ۩ and the fifteen places of prostration, with the five that the schools count differently | 1.4, 7.5, Quick Reference card 9, A6 | The places are read from the text by `quran.sajdah_refs()`. The agreed ten and the disputed five: *al-Mawsūʿah al-fiqhiyyah* (dorar.net), al-Jazīrī, *al-Fiqh ʿalā al-madhāhib al-arbaʿah* |
+| The strength of ṣafīr (ṣ, then z, then s), and tafashshī for ش alone with the other views | 3.2, A6 | A tajwīd manual at hodaalquran.com; *Nihāyat al-qawl al-mufīd* for the views on tafashshī |
+| Idghām ṣaghīr and kabīr. Al-Sūsī's merge in لِبَعْضِ شَأْنِهِمْ (24:62) is the kabīr example, from another riwāyah. Two pairs that other readers merge and Ḥafṣ reads clearly: 58:1 (in 4.9) and 7:163 (Review IV, item 7) | 4.9, Review IV | al-Shāṭibiyyah and its commentaries (al-Jaʿbarī, *al-Wāfī*); al-Dānī, *Jāmiʿ al-bayān* |
+| Ḥarfī muthaqqal and mukhaffaf in the opening letters | 6.5 | The standard division of madd lāzim |
+| Aṣlī and farʿī madd | 6.6 | The standard division |
+| A Qur'anic example of each kind of stop: 1:4, 2:3, 1:2 and 6:36 | 7.1 | Ibn al-Jazarī, *al-Nashr* (quoted at jamharah.net); al-Suyūṭī, *al-Itqān* |
+| The ten readers with their cities and transmitters, and the terms qirāʾah, riwāyah and ṭarīq | Reference page, 1.1, glossary | al-Qāḍī, *al-Budūr al-zāhirah* (quoted at islamweb) |
+
+Two traps were avoided. In 24:62 the ḍād is voweled, so the merge is idghām kabīr and not a meeting of a sākin letter;
+the book presents it that way. And the death dates of the readers differ between sources (ʿĀṣim 127 or 128, Abū Jaʿfar
+128 or 130), so the table gives none.
+
+Left out on purpose, because they belong to other readings: other readers' madd lengths, Warsh's long badal, imālah
+outside 11:41, the sākin yāʾ of maḥyāy (6:162) and other readers' merges. The readers page names some of them as
+examples of what would be an error in Ḥafṣ. On the prostration of recitation the book gives the sign and its places,
+and no ruling of fiqh.
+
 ## 6. Technical checks
 
 | Check | Student | Teacher | Quick Ref |
@@ -204,18 +233,23 @@ Attributions:
 | F2: Arabic text nodes set in a fallback font (checked in Chromium) | 0 | 0 | 0 |
 | V1: raster images | 0 | 0 | 0 |
 | N1: numbered marks without a note | 0 | 0 | 0 |
-| B1: bookmarks / B2: titles equal to heading texts | 70, all match | 85, all match | 14, all match |
+| B1: bookmarks / B2: titles equal to heading texts | 71, all match | 86, all match | 14, all match |
 | Internal links | 66 | 72 | 13 |
 | Tagged PDF, language set, opens with bookmarks, shows document title | yes | yes | yes |
-| File size | 3.1 MB | 3.9 MB | 0.7 MB |
+| File size | 3.2 MB | 4.0 MB | 0.7 MB |
 
 **Visual review.** During production, every page of all three books was rendered with PDFium and reviewed on contact
 sheets for layout, Arabic shaping and mark position. Sample pages were also rendered with Poppler, as a check that
-the marks are not an artefact of one renderer. After the last changes, these pages were rendered and checked again:
+the marks are not an artefact of one renderer. After the coverage additions (5.4), every changed page was rendered with
+Poppler and checked again, with close-ups of the inline Arabic:
 
-- Student Edition: 1, 2, 5, 10, 11, 16, 26, 77, 81 and 87;
-- Teacher Edition: 1, 2, 90, 94 and 104;
-- Quick Reference: 1 and 11.
+- Student Edition: 3, 6, 7, 10, 28, 46, 47, 64, 65, 68, 73, 86 and 87;
+- Teacher Edition: 3, 10, 11 and 108;
+- Quick Reference: 10 and 13.
+
+Three defects found in that check were fixed: Arabic marks touching a gloss line in the new stop table (7.1), the kasrah
+of an inline excerpt touching the next line in Review IV, and an oversized sign glyph in a lesson-plan cell. The three
+sūrah captions that still used Tanzil's spellings (37, 61, 64) now use the book's transliteration.
 
 **Technical defects found and fixed during production.** The validator gained a check for each new class of defect.
 
@@ -245,8 +279,8 @@ the marks are not an artefact of one renderer. After the last changes, these pag
 
 | Criterion | Weight | Evidence | Score |
 |---|---|---|---|
-| Scholarly and Qur'anic accuracy | 35 | All Qur'anic text verified by machine against two witnesses (section 4). Rulings checked against the classical position, with corrections logged (section 5). Differences of opinion labelled. No invented quotation, reference or verse number. **Not yet reviewed by a qualified teacher.** | 33 |
-| Educational methodology | 25 | A stated objective for each lesson. A sequence from sound to letter to rule to verse. Worked verse examples. 60 exercises at five levels. Reviews with self-checks and 25 mistake boxes. Masterclasses on six sūrahs. A final assessment with a progress record. For the teacher: plans, a placement diagnostic and a rubric. **No audio, and not yet tried in class.** | 23 |
+| Scholarly and Qur'anic accuracy | 35 | All Qur'anic text verified by machine against two witnesses (section 4). Rulings checked against the classical position, with corrections logged (section 5). Coverage checked against a second handbook and completed (5.4). Differences of opinion labelled. No invented quotation, reference or verse number. **Not yet reviewed by a qualified teacher.** | 33 |
+| Educational methodology | 25 | A stated objective for each lesson. A sequence from sound to letter to rule to verse. Worked verse examples. 60 exercises at five levels. Reviews with self-checks and 26 mistake boxes. Masterclasses on six sūrahs. A final assessment with a progress record. For the teacher: plans, a placement diagnostic and a rubric. **No audio, and not yet tried in class.** | 23 |
 | Visual teaching quality | 20 | 29 figures, all vector. One colour code for rules, always with a label under the word: a rule name, or a number keyed to a note. Seven decision trees for the rules with several outcomes. **Anatomy is schematic, and the figures have not yet been tested with learners.** | 18 |
 | Typography and design | 15 | One design system (petrol, emerald, ivory, muted gold, charcoal). Amiri Quran for the Qur'an, with optical sizes for the English text. No overflow, no fallback fonts, vector only, clickable navigation. **No printed proof yet.** | 14 |
 | Technical quality and maintainability | 5 | A reproducible build, 15 publication checks, documented editing rules, and provenance and checksums for all data | 5 |
@@ -270,8 +304,12 @@ section 8, and a printed proof has been checked. Neither can be done inside this
 | Special words of Ḥafṣ | Several have two reported ways. They are listed without preference except where stated. | 7.6 |
 | Madd combinations; muttaṣil 6 at a stop; the book's 4-count convention | Choices within al-Shāṭibiyyah | 6.2–6.6, A4 |
 | The pause before Āmīn | Practice described briefly | 8.1 |
-| The scope of the obligation of tajwīd | A short summary of a question of fiqh, labelled Teacher | 1.1 |
+| The scope of the obligation of tajwīd, and the rulings on laḥn | Short summaries of questions of fiqh, labelled Teacher: clear errors forbidden by consensus, hidden ones forbidden or disliked, with allowances for learners | 1.1, A6 |
 | The ḥadīth of Umm Salamah on stopping at verse ends | Attributed to Abū Dāwūd and al-Tirmidhī without ḥadīth numbers | 7.1 |
+| The examples of the four kinds of stop | Taken from al-Nashr; scholars sometimes grade the same stop differently | 7.1 |
+| The prostration of recitation | The fifteen places come from the text. The five places the schools count differently, the ruling and the manner are matters of fiqh: the book gives no ruling and refers the learner to the teacher. | 1.4, 7.5, A6 |
+| Ṣafīr and tafashshī | The order ṣ, z, s is the common teaching; authors differ on the letters of tafashshī | 3.2 |
+| The ten readers | Names, cities and transmitters follow al-Budūr al-zāhirah; the readers' Arabic names are vowelled by hand; no dates are given because sources differ | Reference |
 | The Muqaddimah half-line | Wording and translation ("Taking up tajwīd is a firm obligation") | 1.1 |
 | The 17 constructed drills | Check that each models its target sound as you teach it | Parts I–V; one in the Quick Reference |
 | Transliteration of spoken forms | Latin only points to a sound | throughout |

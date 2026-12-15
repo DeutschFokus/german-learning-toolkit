@@ -20,13 +20,21 @@
 <tr><td><b>Test</b> (ikhtibārī)</td><td>a teacher asks you to stop on a word to check how you would stop</td></tr>
 <tr><td><b>Waiting</b> (intiẓārī)</td><td>used when collecting several readings; not needed for Ḥafṣ alone</td></tr>
 </table>
+{% call m.box("info", "Stopping at verse ends") %}
+<p class="small mb0">Stopping at the end of each verse is reported as the practice of the Prophet ﷺ in a ḥadīth of Umm Salamah (Abū Dāwūd, al-Tirmidhī), and most teachers encourage it even where the meaning continues. The rules on this page matter most <b>inside</b> long verses.</p>
+{% endcall %}
 </div>
 <div>
 <div class="h4 mt0">How good is the stop?</div>
 {{ R.stop_quality_table() }}
-{% call m.box("info", "Stopping at verse ends") %}
-<p class="small mb0">Stopping at the end of each verse is reported as the practice of the Prophet ﷺ in a ḥadīth of Umm Salamah (Abū Dāwūd, al-Tirmidhī), and most teachers encourage it even where the meaning continues. The rules above matter most <b>inside</b> long verses.</p>
-{% endcall %}
+<div class="h4">The four kinds in the Qur'an</div>
+<table class="tbl-compact stop-ex">
+<tr><td><b>Complete</b></td><td>{{ qinline("1:4") }}<div class="gl">Nothing after it depends on it: start at 1:5.</div></td></tr>
+<tr><td><b>Sufficient</b></td><td>{{ qinline("2:3/w6-8") }}<div class="gl">Only the meaning runs on: start at 2:4.</div></td></tr>
+<tr><td><b>Good</b></td><td>{{ qinline("1:2/w1-2") }}<div class="gl">The words after it describe Allah: go back.</div></td></tr>
+<tr><td><b>Poor</b></td><td>{{ qinline("6:36/w1-5", signs=True) }}<div class="gl">Makes “the dead” respond too: stop at the sign.</div></td></tr>
+</table>
+<p class="small muted mb0">Each excerpt ends where you stop. Examples after Ibn al-Jazarī, <i>al-Nashr</i>; signs in Lesson 7.3.</p>
 </div>
 </div>
 <div class="cols-2">
@@ -212,6 +220,10 @@
 {% endcall %}
 </div>
 </div>
+{% call m.box("teacher", "Another sign: ۩ and the prostration of recitation", label="Teacher") %}
+<p class="small">Fifteen verses end with the sign <span class="ar">۩</span>. It marks a place of <b>prostration of recitation</b> (<i>sajdat al-tilāwah</i>); the words themselves are read as usual. The schools of fiqh agree on ten of them. The second place in al-Ḥajj (22:77), Ṣād (38:24) and the three in al-Najm, al-Inshiqāq and al-ʿAlaq (53:62, 84:21, 96:19) they count differently, and they also differ on the ruling and on how the prostration is made. Learn these from your teacher.</p>
+<p class="small mb0"><b>The places:</b> {% for s, a in SAJDAH_REFS %}{{ s }}:{{ a }}{% if not loop.last %} · {% endif %}{% endfor %}.</p>
+{% endcall %}
 {{ m.takeaway("Sakt: a two-count silence with no breath, required in four places — 18:1, 36:52, 75:27, 83:14.") }}
 {% endcall %}
 

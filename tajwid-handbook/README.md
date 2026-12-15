@@ -10,8 +10,8 @@ The handbook supports learning with a qualified teacher. It does not replace one
 
 | Deliverable | File | Pages |
 |---|---|---|
-| Student Edition | `release/Tajwid-Master-Handbook-Student-Edition.pdf` | 87 |
-| Teacher Edition: the student text with answers, plus methodology, lesson plans, diagnostics, assessment and advanced notes | `release/Tajwid-Master-Handbook-Teacher-Edition.pdf` | 110 |
+| Student Edition | `release/Tajwid-Master-Handbook-Student-Edition.pdf` | 88 |
+| Teacher Edition: the student text with answers, plus methodology, lesson plans, diagnostics, assessment and advanced notes | `release/Tajwid-Master-Handbook-Teacher-Edition.pdf` | 111 |
 | Quick Reference Guide: 13 cards | `release/Tajwid-Quick-Reference-Guide.pdf` | 14 |
 | Quality assurance report | `docs/QA-REPORT.md`, with `docs/verified-references.md` | |
 | Project status, decisions and open tasks | `PROJECT-STATUS.md` | |

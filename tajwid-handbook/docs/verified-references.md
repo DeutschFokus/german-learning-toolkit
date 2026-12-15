@@ -5,7 +5,7 @@ from the Tanzil text through scripts/quran.py, and validate.py compares each pri
 it at every build (check Q2). Books: S = Student Edition, T = Teacher Edition, Q = Quick Reference.
 Words are counted from 1 in the Tanzil text, without the basmalah that Tanzil prefixes to verse 1.
 
-177 verses from 71 sūrahs.
+183 verses from 73 sūrahs.
 
 | Ref | Sūrah | Words printed | Rule marks | Books |
 |---|---|---|---|---|
@@ -18,7 +18,7 @@ Words are counted from 1 in the Tanzil text, without the basmalah that Tanzil pr
 | 1:7 | Al-Fātiḥah | whole verse (9) | w2 note, w3 izhar, w4 izhar_shafawi, w6 heavy, w6 note, w7 izhar_shafawi, w9 madd_lazim, w9 note | S T |
 | 2:1 | Al-Baqarah | whole verse (1) | w1 madd_lazim | S T |
 | 2:2 | Al-Baqarah | whole verse (7) | — | S T Q |
-| 2:3 | Al-Baqarah | 8 of 8 | w8 ikhfa | S T |
+| 2:3 | Al-Baqarah | 6–8 of 8 | w8 ikhfa | S T |
 | 2:16 | Al-Baqarah | 7–8 of 11 | w7 mithlayn | S T |
 | 2:20 | Al-Baqarah | 25 of 25 | — | T |
 | 2:28 | Al-Baqarah | 9 of 13 | — | T |
@@ -32,18 +32,20 @@ Words are counted from 1 in the Tanzil text, without the basmalah that Tanzil pr
 | 4:158 | Al-Nisāʾ | 1–2 of 8 | w1 mutaqaribayn | S T |
 | 5:28 | Al-Māʾidah | 2 of 16 | — | S T |
 | 6:11 | Al-Anʿām | 6 of 10 | — | S T |
+| 6:36 | Al-Anʿām | 1–5 of 10 | — | S T |
 | 6:50 | Al-Anʿām | 1–2 of 28 | — | S T Q |
 | 6:99 | Al-Anʿām | 23 of 44 | — | S T Q |
 | 6:143 | Al-Anʿām | 10 of 23 | — | S T |
 | 7:69 | Al-Aʿrāf | 22 of 27 | — | S T |
 | 7:111 | Al-Aʿrāf | 2 of 7 | — | T |
+| 7:163 | Al-Aʿrāf | 12–13 of 27 | — | S T |
 | 9:118 | Al-Tawbah | 27–28 of 31 | — | S T |
 | 10:51 | Yūnus | 7 of 11 | w7 madd_lazim | S T |
 | 10:59 | Yūnus | 14 of 20 | — | S T |
 | 11:41 | Hūd | 6 of 11 | — | S T |
 | 11:42 | Hūd | 8–9, 14–15 of 19 | w14 mutajanisayn | S T |
 | 12:11 | Yūsuf | 6 of 11 | — | S T |
-| 13:4 | Ar-Ra'd | 10 of 27 | — | S T Q |
+| 13:4 | Al-Raʿd | 10 of 27 | — | S T Q |
 | 15:60 | Al-Hijr | 2–4 of 6 | — | S T Q |
 | 16:17 | Al-Naḥl | 4–6 of 7 | — | S T Q |
 | 16:57 | Al-Naḥl | 4–6 of 7 | — | S T |
@@ -54,7 +56,8 @@ Words are counted from 1 in the Tanzil text, without the basmalah that Tanzil pr
 | 18:38 | Al-Kahf | 1 of 8 | — | S T |
 | 19:1 | Maryam | whole verse (1) | w1 madd_lazim | S T |
 | 20:1 | Ṭā Hā | whole verse (1) | w1 madd_tabii | S T |
-| 24:52 | An-Noor | 7 of 10 | — | T |
+| 24:52 | Al-Nūr | 7 of 10 | — | T |
+| 24:62 | Al-Nūr | 27–28 of 39 | — | S T |
 | 25:69 | Al-Furqān | 7 of 8 | — | S T |
 | 26:63 | Al-Shuʿarāʾ | 11 of 13 | — | S T |
 | 26:96 | Al-Shuʿarāʾ | 1–2 of 4 | — | S T |
@@ -63,17 +66,19 @@ Words are counted from 1 in the Tanzil text, without the basmalah that Tanzil pr
 | 36:1 | Yā Sīn | whole verse (1) | w1 madd_lazim | S T |
 | 36:52 | Yā Sīn | 5–7 of 12 | w6 sakt | S T Q |
 | 36:76 | Yā Sīn | 2–4 of 9 | — | S T Q |
-| 37:18 | As-Saaffaat | 1–2 of 4 | — | S T Q |
+| 37:18 | Al-Ṣāffāt | 1–2 of 4 | — | S T Q |
 | 39:7 | Al-Zumar | 13 of 31 | — | S T |
 | 41:44 | Fuṣṣilat | 9 of 30 | — | S T |
 | 49:11 | Al-Ḥujurāt | 29–30 of 39 | — | S T |
 | 52:37 | Al-Ṭūr | 7 of 7 | — | S T |
 | 54:6 | Al-Qamar | 1–3 of 8 | — | S T |
-| 61:4 | As-Saff | 10 of 11 | — | S T Q |
-| 64:1 | At-Taghaabun | 7–8 of 17 | — | S T Q |
+| 58:1 | Al-Mujādilah | 1–2 of 18 | — | S T |
+| 61:4 | Al-Ṣaff | 10 of 11 | — | S T Q |
+| 64:1 | Al-Taghābun | 7–8 of 17 | — | S T Q |
 | 67:1 | Al-Mulk | 7–9 of 9 | w9 ra_light | S T |
 | 68:45 | Al-Qalam | 1–3 of 5 | — | S T Q |
 | 69:28 | Al-Ḥāqqah | 4 of 4 | — | S T Q |
+| 73:4 | Al-Muzzammil | 4–6 of 6 | — | S T |
 | 75:27 | Al-Qiyāmah | 2–3 of 3 | w2 sakt | S T Q |
 | 76:4 | Al-Insān | 4 of 6 | — | S T |
 | 77:20 | Al-Mursalāt | 1–2 of 5 | w2 mutaqaribayn | S T |
@@ -136,6 +141,7 @@ Words are counted from 1 in the Tanzil text, without the basmalah that Tanzil pr
 | 94:1 | Al-Sharḥ | 2 of 4 | w2 ra_heavy | S T Q |
 | 96:1 | Al-ʿAlaq | whole verse (5) | — | S T |
 | 96:15 | Al-ʿAlaq | 5 of 6 | — | S T |
+| 96:19 | Al-ʿAlaq | 5 of 5 | — | S T |
 | 97:1 | Al-Qadr | whole verse (5) | w1 ghunnah, w1 madd_munfasil, w2 ikhfa, w5 qalqalah_sughra, w5 ra_heavy | S T |
 | 97:2 | Al-Qadr | whole verse (5) | w1 madd_munfasil, w2 qalqalah_sughra, w2 ra_heavy, w5 qalqalah_sughra, w5 ra_heavy | T |
 | 97:3 | Al-Qadr | whole verse (6) | w2 qalqalah_sughra, w2 ra_light, w3 idgham_g, w3 ra_heavy, w4 izhar, w6 ra_heavy | T |

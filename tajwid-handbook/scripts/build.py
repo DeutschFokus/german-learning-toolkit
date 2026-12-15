@@ -214,10 +214,11 @@ def to_ar_digits(n: int) -> str:
 
 
 SURAH_EN = {1: "Al-Fātiḥah", 2: "Al-Baqarah", 3: "Āl ʿImrān", 4: "Al-Nisāʾ", 5: "Al-Māʾidah", 6: "Al-Anʿām",
-            7: "Al-Aʿrāf", 9: "Al-Tawbah", 10: "Yūnus", 11: "Hūd", 12: "Yūsuf", 16: "Al-Naḥl", 17: "Al-Isrāʾ",
-            18: "Al-Kahf", 19: "Maryam", 20: "Ṭā Hā", 23: "Al-Muʾminūn", 25: "Al-Furqān", 26: "Al-Shuʿarāʾ",
-            27: "Al-Naml", 30: "Al-Rūm", 33: "Al-Aḥzāb", 36: "Yā Sīn", 38: "Ṣād", 39: "Al-Zumar", 41: "Fuṣṣilat",
-            49: "Al-Ḥujurāt", 50: "Qāf", 52: "Al-Ṭūr", 55: "Al-Raḥmān", 56: "Al-Wāqiʿah", 67: "Al-Mulk",
+            7: "Al-Aʿrāf", 9: "Al-Tawbah", 10: "Yūnus", 11: "Hūd", 12: "Yūsuf", 13: "Al-Raʿd", 16: "Al-Naḥl",
+            17: "Al-Isrāʾ", 18: "Al-Kahf", 19: "Maryam", 20: "Ṭā Hā", 22: "Al-Ḥajj", 23: "Al-Muʾminūn", 24: "Al-Nūr",
+            25: "Al-Furqān", 26: "Al-Shuʿarāʾ", 27: "Al-Naml", 30: "Al-Rūm", 32: "Al-Sajdah", 33: "Al-Aḥzāb",
+            36: "Yā Sīn", 37: "Al-Ṣāffāt", 38: "Ṣād", 39: "Al-Zumar", 41: "Fuṣṣilat", 49: "Al-Ḥujurāt", 50: "Qāf", 52: "Al-Ṭūr",
+            53: "Al-Najm", 55: "Al-Raḥmān", 56: "Al-Wāqiʿah", 58: "Al-Mujādilah", 61: "Al-Ṣaff", 64: "Al-Taghābun", 67: "Al-Mulk",
             68: "Al-Qalam", 69: "Al-Ḥāqqah", 70: "Al-Maʿārij", 73: "Al-Muzzammil", 74: "Al-Muddaththir",
             75: "Al-Qiyāmah", 76: "Al-Insān", 77: "Al-Mursalāt", 78: "Al-Nabaʾ", 79: "Al-Nāziʿāt", 80: "ʿAbasa",
             81: "Al-Takwīr", 82: "Al-Infiṭār", 83: "Al-Muṭaffifīn", 84: "Al-Inshiqāq", 85: "Al-Burūj",
@@ -304,7 +305,7 @@ def build_env():
                       undefined=StrictUndefined, autoescape=False, trim_blocks=True, lstrip_blocks=True)
     env.filters['arwrap'] = arwrap
     env.globals.update(lattice=lattice, sifat_rows=sifat_rows, qref=qref, qv=qv, qflow=qflow, qinline=qinline, qtext=qtext, fig=fig, mark_word=mark_word, dots=dots, chip=chip,
-                       ar_digits=to_ar_digits, LABELS=LABELS)
+                       ar_digits=to_ar_digits, LABELS=LABELS, SAJDAH_REFS=quran.sajdah_refs(), SURAH_EN=SURAH_EN)
     return env
 
 

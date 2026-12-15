@@ -3,10 +3,42 @@
 {% set P = "Reference" %}
 {% from "shared/data.j2" import GLOSSARY %}
 
+{% call m.page("The ten readers", P, id="readers") %}
+<div class="kicker">Reference</div>
+<h2>The ten readers and their transmitters</h2>
+<p class="lead">This book teaches one way of reading the Qur'an: the riwāyah of <b>Ḥafṣ from ʿĀṣim</b>, by the ṭarīq of <b>al-Shāṭibiyyah</b>. It is one of twenty riwāyahs passed on from ten readers, all of them accepted.</p>
+<table class="readers">
+<tr><th></th><th colspan="2">Reader</th><th>City</th><th>His two transmitters</th><th>Set out in</th></tr>
+{% for n, name, ar, city, tr, poem in [
+ (1, "Nāfiʿ", "نَافِع", "Madinah", "Qālūn · Warsh", "al-Shāṭibiyyah"),
+ (2, "Ibn Kathīr", "ابْن كَثِير", "Makkah", "al-Bazzī · Qunbul", "al-Shāṭibiyyah"),
+ (3, "Abū ʿAmr", "أَبُو عَمْرو", "Basra", "al-Dūrī · al-Sūsī", "al-Shāṭibiyyah"),
+ (4, "Ibn ʿĀmir", "ابْن عَامِر", "Damascus", "Hishām · Ibn Dhakwān", "al-Shāṭibiyyah"),
+ (5, "ʿĀṣim", "عَاصِم", "Kufa", "Shuʿbah · <b>Ḥafṣ</b>", "al-Shāṭibiyyah"),
+ (6, "Ḥamzah", "حَمْزَة", "Kufa", "Khalaf · Khallād", "al-Shāṭibiyyah"),
+ (7, "al-Kisāʾī", "الكِسَائِيّ", "Kufa", "Abū al-Ḥārith · al-Dūrī", "al-Shāṭibiyyah"),
+ (8, "Abū Jaʿfar", "أَبُو جَعْفَر", "Madinah", "Ibn Wardān · Ibn Jammāz", "al-Durrah"),
+ (9, "Yaʿqūb", "يَعْقُوب", "Basra", "Ruways · Rawḥ", "al-Durrah"),
+ (10, "Khalaf", "خَلَف", "Baghdad", "Isḥāq · Idrīs", "al-Durrah")] %}
+<tr{% if n == 5 %} class="ours"{% endif %}><td class="n">{{ n }}</td><td><b>{{ name }}</b></td><td class="ar">{{ ar }}</td><td>{{ city }}</td><td>{{ tr }}</td><td><i>{{ poem }}</i></td></tr>
+{% endfor %}
+</table>
+<p class="small muted">The same al-Dūrī transmits from both Abū ʿAmr and al-Kisāʾī, and Khalaf, the tenth reader, is also a transmitter of Ḥamzah. Al-Shāṭibī's <i>Ḥirz al-amānī</i> (al-Shāṭibiyyah) sets out the first seven; Ibn al-Jazarī's <i>al-Durrah al-muḍiyyah</i> adds the last three on its pattern, and his <i>Ṭayyibat al-Nashr</i> gives all ten by many more ṭuruq. Order and transmitters as in al-Qāḍī, <i>al-Budūr al-zāhirah</i>.</p>
+<div class="h4">Reading, riwāyah, ṭarīq</div>
+<div class="cols-3">
+<div class="card"><div class="ct"><span>Qirāʾah</span> <span class="ar">قِرَاءَة</span></div><p class="small mb0">What is reported from one of the ten readers, agreed on by all who transmit from him: <i>the reading of ʿĀṣim</i>.</p></div>
+<div class="card"><div class="ct"><span>Riwāyah</span> <span class="ar">رِوَايَة</span></div><p class="small mb0">What is reported from one transmitter of a reader: <i>the riwāyah of Ḥafṣ from ʿĀṣim</i>.</p></div>
+<div class="card"><div class="ct"><span>Ṭarīq</span> <span class="ar">طَرِيق</span></div><p class="small mb0">What is reported from those who took from a transmitter, however far below him: <i>Ḥafṣ by the ṭarīq of al-Shāṭibiyyah</i>, which reaches Ḥafṣ through his student ʿUbayd ibn al-Ṣabbāḥ.</p></div>
+</div>
+{% call m.box("info", "One riwāyah at a time") %}
+<p class="small mb0">What is correct in one riwāyah can be an error in another. Warsh may lengthen a madd after a hamzah (badal) to four or six counts; Ḥamzah and al-Kisāʾī tilt many alifs toward yāʾ (imālah); several readers merge the dāl of {{ qinline("58:1/w1-2") }}. In Ḥafṣ the badal has two counts, imālah occurs in one word only (11:41, Lesson 7.6), and that dāl is read clearly. Learn one riwāyah at a time, from a teacher who teaches it and a copy printed for it.</p>
+{% endcall %}
+{% endcall %}
+
 {% call m.page("Glossary", P, id="glossary") %}
 <div class="kicker">Reference</div>
 <h2>Glossary of terms</h2>
-<p class="small muted mb1">The number after each entry is the lesson where the term is taught. Arabic terms are given as dictionary forms, not Qur'anic text.</p>
+<p class="small muted mb1">The number after each entry is the lesson that teaches it. Arabic terms are dictionary forms, not Qur'anic text.</p>
 <div class="gloss">
 {% for t, ar, d, l in GLOSSARY %}<div class="g"><div class="gt"><b>{{ t }}</b> <span class="ar">{{ ar }}</span></div><div class="gd">{{ d }} <span class="gl">{{ l }}</span></div></div>
 {% endfor %}

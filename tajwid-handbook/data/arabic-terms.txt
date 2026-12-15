@@ -154,3 +154,17 @@
 أَدْنَى الحَلْقِ
 وَسَطُ الحَلْقِ
 أَقْصَى الحَلْقِ
+# Added with the coverage review against al-Durr al-Naḍīd: glossary terms and the names of the ten readers (dictionary forms).
+قِرَاءَة
+سَجْدَة التِّلَاوَة
+تَرْتِيل
+نَافِع
+ابْن كَثِير
+أَبُو عَمْرو
+ابْن عَامِر
+عَاصِم
+حَمْزَة
+الكِسَائِيّ
+أَبُو جَعْفَر
+يَعْقُوب
+خَلَف

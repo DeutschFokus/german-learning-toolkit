@@ -142,6 +142,11 @@ def is_full_verse(ref: str) -> bool:
     return w1 is None or (w1 == 1 and w2 == len(tokens(s, a)))
 
 
+def sajdah_refs() -> list[tuple[int, int]]:
+    """Verses that carry the sign of prostration (۩) in the primary text, in Muṣḥaf order."""
+    return sorted(k for k, t in primary().items() if SAJDAH in t)
+
+
 def label(ref: str) -> str:
     s, a, w1, w2 = parse_ref(ref)
     return f"{s}:{a}"
