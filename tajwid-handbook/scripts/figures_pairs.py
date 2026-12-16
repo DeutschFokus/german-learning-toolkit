@@ -167,8 +167,11 @@ def tongue_pair(name, alt, left, right):
             body.append(italic(x, y, "sides press", 10.5, ON_TONGUE, "middle")
                         + italic(x, y + 13, "the upper molars", 10.5, ON_TONGUE, "middle"))
         else:
-            mx, my = v(*p["at"])
-            body.append(badge(mx, my, str(p["n"]), p["col"], 7.4))
+            mx, my = v(*p["at"])                        # the contact point itself stays visible:
+            bx, by = mx + 26, my + 24                    # the badge sits below and behind it, on a leader
+            body.append(f'<circle cx="{mx}" cy="{my}" r="2.2" fill="{p["col"]}"/>'
+                        + leader([(mx + 2, my + 2), (bx - 5, by - 5)], p["col"], .9, 1)
+                        + badge(bx, by, str(p["n"]), p["col"], 7.4))
         body.append(title(v.bx, p["letter"], p["name"], f"· point {p['n']}", p["col"]))
         txt, last = describe(v.bx, ty0 + v.bh + 20, p["desc"], pw - 4)
         body.append(txt)
@@ -312,7 +315,7 @@ def nasal_panels(name, alt, panels, key, crop=GHUNNAH_CROP, flow_pts=NASAL_FLOW,
     key: the second item of the key line, as (sample, label). whole: the crop shows the soft palate, so it is
     labelled and its raised position is dashed. narrow: set for a column (no Arabic letter in the titles, the
     key on two lines)."""
-    fid = {"ghunnah": "gh", "ikhfa": "ik"}[name]
+    fid = {"ghunnah": "gh", "ikhfa": "ik", "ghunnah-col": "gc"}[name]
     ty0 = 32 if narrow else 44
     teal = REG["khayshum"]
     body = [f"<defs>{glow_defs(fid, [teal, REG['lisan'], REG['shafatan']])}</defs>"]
@@ -352,8 +355,11 @@ def nasal_panels(name, alt, panels, key, crop=GHUNNAH_CROP, flow_pts=NASAL_FLOW,
     # the key, under the panels
     y = H + 18
     body.append(wave_sample(2, y - 4, teal) + text(34, y, "voice, out through the nose", 11, MUTED))
-    kx, y2 = (2, y + 17) if narrow else (232, y)
-    body.append(key[0](kx, y2 - 4) + text(kx + 30, y2, key[1], 11, MUTED))
+    if key:
+        kx, y2 = (2, y + 17) if narrow else (232, y)
+        body.append(key[0](kx, y2 - 4) + text(kx + 30, y2, key[1], 11, MUTED))
+    else:
+        y2 = y
     save(name, svg(2 * pw + gap, round(y2 + 6), "".join(body), alt))
 
 
@@ -371,6 +377,15 @@ def fig_ghunnah():
         (("نّ", "Nūn", "· tip at the gum", "nun", "open", [(10, REG["lisan"], (1.0, -1.08))], []),
          ("مّ", "Mīm", "· lips closed", "rest", "closed", [(16, REG["shafatan"], (-0.95, 0.255))], [])),
         (_dashed_sample, "soft palate raised, as for other letters"))
+
+
+def fig_ghunnah_col():
+    """The ghunnah figure sized for a column (Lesson 4.7): front of the mouth and the nose, as in fig_ikhfa."""
+    nasal_panels(
+        "ghunnah-col", "Ghunnah: nūn and mīm, the voice leaving through the nose",
+        (("نّ", "Nūn", "· tip at the gum", "nun", "open", [(10, REG["lisan"], (1.0, -1.08))], []),
+         ("مّ", "Mīm", "· lips closed", "rest", "closed", [(16, REG["shafatan"], (-0.95, 0.255))], [])),
+        None, crop=IKHFA_CROP, flow_pts=IKHFA_FLOW, whole=False, pw=155, gap=20, narrow=True)
 
 
 IKHFA_CROP = cm_crop(-1.25, -4.5, 3.35, 0.6)        # the front of the mouth and the nose, close enough to see the tip

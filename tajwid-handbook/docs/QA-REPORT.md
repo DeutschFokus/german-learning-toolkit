@@ -228,6 +228,22 @@ ruling or a wrong answer.
   and م sat out of line in the mīm table, and the bottom edge of one box in the mīm tree was cut off. All seven
   decision trees now have a margin, so that no box can touch the edge.
 
+### 5.2c Legibility of the figures
+
+Every label in every figure was measured at its printed size. Several were too small for paper, and are fixed:
+
+- the decision trees: their Arabic example words printed at 4½–6½ pt, too small for the vowel marks. They now print at
+  about 10–12 pt, the English lines at 6 pt or more, and every tree runs the full text width;
+- the ghunnah figure in Lesson 4.7 was the full figure squeezed into a column (labels about 3 pt). It is replaced by a
+  column version, as was done for ikhfāʾ;
+- the notes in the heaviness ladder rose from about 4 pt to 6 pt;
+- in the letter pairs the numbered marker sat on the tongue tip and hid the contact; a dot now marks the contact and the
+  marker stands beside it on a short leader;
+- the small mīm of iqlāb, printed on its own, showed as a stray mark; it is now shown on a nūn.
+
+What remains under 6 pt is the bold figure inside the round point markers (about 5 pt), the subtitles of the course
+map and the count ticks of the madd chart.
+
 ### 5.3 Rulings re-checked in the final review
 
 The following were checked against the established position for Ḥafṣ by al-Shāṭibiyyah. All were found to be stated
@@ -389,7 +405,7 @@ fixed. Other errors may remain, and no one trained in tajwīd has yet read the b
 | Scholarly and Qur'anic accuracy | 35 | All Qur'anic text verified by machine against two witnesses at every build (section 4): the strongest part of the project. The rulings are the established position for Ḥafṣ by al-Shāṭibiyyah, with differences of opinion labelled and corrections logged (section 5). No invented quotation, reference or verse number. **But the rulings were checked mostly against secondary sources and summaries published online, not against the classical works themselves, and no qualified teacher has reviewed them.** | 31 |
 | Educational methodology | 25 | A stated objective for each lesson. A sequence from sound to letter to rule to verse. Worked verse examples. 60 exercises at five levels. Reviews with self-checks and 26 mistake boxes. Masterclasses on six sūrahs. A final assessment with a progress record. For the teacher: plans, a placement diagnostic and a rubric. **Tajwīd is learned by ear, and there is no audio, so on its own, for self-study, the book is weak. It works as a classroom book with a teacher, as it says, but it has not been tried with learners.** | 21 |
 | Visual teaching quality | 20 | 30 figures, all vector, in one style: the anatomy on one section of the head and one arch of teeth, the letter pairs in one visual key with heavy and light in the colours of the marked text, and seven decision trees. **The diagrams are drawn by code, not by a professional anatomical illustrator. Some details of the throat panels are small at print size, the key (a wave for voice, arrowheads for narrowing) has to be learned, and no learner has tested the figures.** | 16 |
-| Typography and design | 15 | One design system (petrol, emerald, ivory, muted gold, charcoal). Amiri Quran for the Qur'an, with optical sizes for the English text. No overflow, no fallback fonts, vector only, clickable navigation. **No printed proof yet. Some captions are about 7 pt, and a few pages end with a quarter of the page blank.** | 13 |
+| Typography and design | 15 | One design system (petrol, emerald, ivory, muted gold, charcoal). Amiri Quran for the Qur'an, with optical sizes for the English text. No overflow, no fallback fonts, vector only, clickable navigation. **No printed proof yet. Every figure label was measured at print size and the small ones enlarged (5.2c); captions are about 7 pt, and a few pages end with a quarter of the page blank.** | 13 |
 | Technical quality and maintainability | 5 | A reproducible build, 15 publication checks at every build, documented editing rules, and provenance and checksums for all data. | 5 |
 | **Total** | 100 | | **86** |
 

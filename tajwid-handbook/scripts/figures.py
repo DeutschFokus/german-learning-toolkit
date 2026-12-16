@@ -209,10 +209,10 @@ def tree(name, title, nodes, edges, W, H):
             lx, ly = (sx + ex) / 2 if abs(sx - ex) > 4 else sx + 4, my - 3.5
         body.append(f'<path d="{d}" fill="none" stroke="{PETROL3}" stroke-width="1.1" marker-end="url(#ah-{PETROL3.strip("#")})"/>')
         if lab:
-            tw = len(lab) * 4.1 + 8
+            tw = len(lab) * 4.7 + 8
             anchor_x = lx if abs(sx - ex) > 4 else sx + 4 + tw / 2
-            body.append(f'<rect x="{anchor_x - tw / 2}" y="{ly - 7.5}" width="{tw}" height="10.5" rx="5" fill="#fff" stroke="{PETROL3}" stroke-width=".6"/>')
-            body.append(text(anchor_x, ly + .6, lab, 6.6, PETROL3, "middle", 700))
+            body.append(f'<rect x="{anchor_x - tw / 2}" y="{ly - 7.5}" width="{tw}" height="11.5" rx="5.5" fill="#fff" stroke="{PETROL3}" stroke-width=".6"/>')
+            body.append(text(anchor_x, ly + 1, lab, 7.6, PETROL3, "middle", 700))
     for nid, (x, y, w, h, lines, kind) in nodes.items():
         if kind == "s":
             body.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{h / 2}" fill="{PETROL}"/>')
@@ -225,14 +225,15 @@ def tree(name, title, nodes, edges, W, H):
             body.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4" fill="{col}" fill-opacity=".10" stroke="{col}" stroke-width="1.3"/>')
             body.append(f'<rect x="{x}" y="{y}" width="4" height="{h}" fill="{col}"/>')
             fc = col
-        gaps = [15 if has_ar(ln) else 10.5 for ln in lines]
+        gaps = [18.5 if has_ar(ln) else 10.8 for ln in lines]
+        gaps = [g + (4 if k and has_ar(lines[k - 1]) else 0) for k, g in enumerate(gaps)]  # room under the vowels
         total = sum(gaps)
         ty = y + h / 2 - total / 2
         for k, ln in enumerate(lines):
             ty += gaps[k]
             first = k == 0
             col = fc if first else (INK if kind != "s" else "#E8EEEC")
-            body.append(mixed(x + w / 2, ty - 3.2, ln, 7.6 if first else 6.9, col, "middle", 700 if first else 400))
+            body.append(mixed(x + w / 2, ty - 3.2, ln, 8.2 if first else 7.4, col, "middle", 700 if first else 400, ar_scale=1.75))
     save(name, svg(W, H, "".join(body), title, pad=2))
 
 
@@ -281,12 +282,12 @@ def fig_trees():
         "a4": (0, 196, 180, 34, ["HEAVY", "after fatḥah or ḍammah"], "heavy"),
         "q6": (220, 252, 200, 46, ["Original kasrah, in the same", "word, and no heavy letter", "after the rāʾ in that word?"], "q"),
         "a5": (440, 256, 160, 38, ["LIGHT", W("2:49/w5") + " · " + W("11:17/w29")], "light"),
-        "a6": (0, 252, 180, 46, ["HEAVY", W("89:28/w1") + " · " + W("6:7/w6"), "kasrah of hamzat al-waṣl, or a", "heavy letter follows"], "heavy"),
+        "a6": (0, 248, 180, 62, ["HEAVY", W("89:28/w1") + " · " + W("6:7/w6"), "kasrah of hamzat al-waṣl, or a", "heavy letter follows"], "heavy"),
     }
     REdges = [("s", "q1", ""), ("q1", "q1a", "yes"), ("q1a", "a1", "yes"), ("q1a", "a2", "kasrah"), ("q1", "q2", "no"),
               ("q2", "q4", ""), ("q4", "a3", "yes"), ("q4", "q5", "no"),
               ("q5", "a4", "no"), ("q5", "q6", "yes"), ("q6", "a5", "yes"), ("q6", "a6", "no")]
-    tree("tree-ra", "Decision tree for heavy and light rāʾ", RA, REdges, 600, 300)
+    tree("tree-ra", "Decision tree for heavy and light rāʾ", RA, REdges, 600, 312)
     # ---- lam of Allah
     L = {
         "s": (140, 0, 220, 24, ["The name " + W("2:15/w1") + " / " + W("3:26/w2")], "s"),
@@ -304,12 +305,12 @@ def fig_trees():
         "q3": (170, 130, 220, 38, ["Look at the 3rd letter, counting ٱ.", "Does it have an original ḍammah?"], "q"),
         "a2": (430, 130, 150, 38, ["Begin with u", W("16:125/w1") + "  →  udʿu"], "ikhfa"),
         "a3": (170, 186, 220, 30, ["Begin with i", "3rd letter has fatḥah or kasrah"], "madd"),
-        "a4": (0, 80, 150, 44, ["NOUN: begin with i", W("6:118/w4") + " · " + W("4:157/w6") + " · " + W("4:12/w56"), W("5:106/w12") + " · " + W("4:176/w8")], "madd"),
-        "x": (420, 182, 160, 40, ["ḍammah not original: begin with i", W("38:6/w5") + " · " + W("18:21/w19"), W("10:71/w30") + " · " + W("20:64/w4")], "q"),
+        "a4": (0, 76, 150, 54, ["NOUN: begin with i", W("6:118/w4") + " · " + W("4:157/w6") + " · " + W("4:12/w56"), W("5:106/w12") + " · " + W("4:176/w8")], "madd"),
+        "x": (420, 180, 160, 54, ["ḍammah not original: begin with i", W("38:6/w5") + " · " + W("18:21/w19"), W("10:71/w30") + " · " + W("20:64/w4")], "q"),
     }
     tree("tree-wasl", "Which vowel begins a hamzat al-waṣl", H,
          [("s", "q1", ""), ("q1", "a1", "yes"), ("q1", "q2", "no"), ("q2", "a4", "no"), ("q2", "q3", "yes"),
-          ("q3", "a2", "yes"), ("q3", "a3", "no"), ("a3", "x", "")], 580, 226)
+          ("q3", "a2", "yes"), ("q3", "a3", "no"), ("a3", "x", "")], 580, 236)
     # ---- madd identification
     MD = {
         "s": (180, 0, 240, 30, ["A madd letter  ا و ي  (or a small one)", "with its matching vowel before it"], "s"),
@@ -329,14 +330,14 @@ def fig_trees():
     S = {
         "s": (190, 0, 220, 24, ["Stopping on the last letter of a word"], "s"),
         "q1": (190, 40, 220, 24, ["How does the word end?"], "q"),
-        "a1": (0, 86, 140, 44, ["TĀʾ MARBŪṬAH  ة", "becomes a quiet hāʾ", W("101:1/w1") + "  →  al-qāriʿah"], "ikhfa"),
-        "a2": (150, 86, 140, 44, ["FATḤATĀN (not on ة)", "becomes ā, 2 counts (ʿiwaḍ)", W("13:38/w8") + "  →  azwājā"], "madd"),
-        "a3": (300, 86, 140, 44, ["OTHER VOWEL OR TANWĪN", "becomes sukūn", W("112:1/w4") + "  →  aḥad"], "izhar"),
-        "a4": (450, 86, 150, 44, ["PRONOUN HĀʾ WITH ṢILAH", "the ṣilah is dropped", W("2:107/w5") + "  →  lah"], "iqlab"),
-        "n": (110, 148, 380, 30, ["Then check: madd before the last letter? → ʿāriḍ 2/4/6.", "Qalqalah letter? → clear release. Rāʾ? → apply the rāʾ tree."], "q"),
+        "a1": (0, 86, 140, 50, ["TĀʾ MARBŪṬAH  ة", "becomes a quiet hāʾ", W("101:1/w1") + "  →  al-qāriʿah"], "ikhfa"),
+        "a2": (150, 86, 140, 50, ["FATḤATĀN (not on ة)", "becomes ā, 2 counts (ʿiwaḍ)", W("13:38/w8") + "  →  azwājā"], "madd"),
+        "a3": (300, 86, 140, 50, ["OTHER VOWEL OR TANWĪN", "becomes sukūn", W("112:1/w4") + "  →  aḥad"], "izhar"),
+        "a4": (450, 86, 150, 50, ["PRONOUN HĀʾ WITH ṢILAH", "the ṣilah is dropped", W("2:107/w5") + "  →  lah"], "iqlab"),
+        "n": (110, 154, 380, 30, ["Then check: madd before the last letter? → ʿāriḍ 2/4/6.", "Qalqalah letter? → clear release. Rāʾ? → apply the rāʾ tree."], "q"),
     }
     tree("tree-stop", "What happens to a word ending at a stop", S,
-         [("s", "q1", ""), ("q1", "a1", ""), ("q1", "a2", ""), ("q1", "a3", ""), ("q1", "a4", "")], 600, 180)
+         [("s", "q1", ""), ("q1", "a1", ""), ("q1", "a2", ""), ("q1", "a3", ""), ("q1", "a4", "")], 600, 186)
 
 
 def fig_nun_spectrum():
@@ -408,10 +409,11 @@ def fig_tafkhim_ladder():
         y = 10 + i * 30
         w = 260 * f
         body.append(f'<rect x="0" y="{y}" width="{w}" height="20" rx="3" fill="#6B4226" fill-opacity="{0.25 + 0.6 * f:.2f}"/>')
-        body.append(text(8, y + 13.5, f"{n} · {lab}", 7.8, "#fff" if f > .6 else INK, "start", 650))
+        body.append(text(8, y + 14, f"{n} · {lab}", 10.5, "#fff" if f > .6 else INK, "start", 650))
         body.append(artext(280, y + 15, ex, 15, PETROL, "start"))
-    body.append(text(0, 166, "Even at its lowest degree (with kasrah) a heavy letter is never as thin as a light letter.", 7.2, MUTED))
-    save("tafkhim-ladder", svg(420, 172, "".join(body), "Degrees of heaviness"))
+    body.append(text(0, 168, "Even at its lowest degree (with kasrah) a heavy letter", 10.5, MUTED))
+    body.append(text(0, 182, "is never as thin as a light letter.", 10.5, MUTED))
+    save("tafkhim-ladder", svg(420, 188, "".join(body), "Degrees of heaviness"))
 
 
 def fig_course_map():
@@ -443,6 +445,7 @@ def main():
     import figures_pairs as PR
     PR.fig_ghunnah()
     PR.fig_ikhfa()
+    PR.fig_ghunnah_col()
     PR.fig_pairs()
     M.fig_teeth_arch()
     fig_qalqalah()
