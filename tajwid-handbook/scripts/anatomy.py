@@ -183,6 +183,9 @@ TONGUE.update({
     # nūn: the tip against the gum behind the upper incisors (point 10); the body stays low
     "nun": [(0.84, -0.86), (0.9, -1.0), (1.1, -1.12), (1.45, -1.25), (1.9, -1.3), (2.6, -1.35), (3.4, -1.38),
             (4.2, -1.37)] + _LOW + _FLOOR + [(1.25, 0.75), (1.18, 0.3), (1.04, -0.12), (0.9, -0.5)],
+    # ikhfāʾ: the tip held just off the gum (no contact) while the ghunnah sounds
+    "nun_ikhfa": [(0.9, -0.62), (0.98, -0.78), (1.15, -0.9), (1.5, -1.04), (1.95, -1.16), (2.6, -1.27), (3.4, -1.33),
+                  (4.2, -1.35)] + _LOW + _FLOOR + [(1.25, 0.75), (1.2, 0.3), (1.08, -0.1), (0.95, -0.42)],
     # tāʾ: the tip against the roots of the upper incisors (point 12); body low and flat
     "ta": [(0.74, -0.74), (0.8, -0.9), (0.98, -1.02), (1.35, -1.12), (1.9, -1.2), (2.6, -1.27), (3.4, -1.32),
            (4.2, -1.33)] + _LOW + _FLOOR + [(1.25, 0.75), (1.16, 0.3), (1.0, -0.1), (0.82, -0.42)],

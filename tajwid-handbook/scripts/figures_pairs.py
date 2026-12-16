@@ -11,7 +11,8 @@ What the panels show, the same way in every pair:
   a dashed arrow       breath without voice; a wavy arrow: voice
   the vocal folds      drawn apart for breath, together for voice and for the catch of hamzah
 
-The descriptions under the panels are the verified texts of the earlier pair figures, unchanged.
+The descriptions under the panels are the verified texts of the earlier pair figures; the ṭāʾ text
+was reworded in the proofread (QA report 5.2a) to say that the palate closes over the raised tongue.
 Called from figures.main(). Arabic is set from Unicode text in Amiri; nothing is drawn as artwork.
 """
 from __future__ import annotations
@@ -245,7 +246,7 @@ def fig_pairs():
          "desc": "Tip at the roots of the upper incisors. Tongue body low and flat: light. A little breath follows the release."},
         {"letter": "ط", "name": "Ṭāʾ", "n": 12, "col": QUALITY["Ṭāʾ"], "pose": "ta_heavy", "at": (0.82, -0.9), "raised": True,
          "ghost": "ta", "ghost_label": "tongue of tāʾ",
-         "desc": "Same tip contact as tāʾ, but the back and middle rise and cover the tongue (iṭbāq): the heaviest letter."})
+         "desc": "Same tip contact as tāʾ, but the middle and back of the tongue rise and the palate closes over them (iṭbāq): the heaviest letter."})
     tongue_pair(
         "pair-sad-sin", "Ṣād and sīn: the same tip and whistle; for ṣād the body of the tongue is raised",
         {"letter": "س", "name": "Sīn", "n": 13, "col": QUALITY["Sīn"], "pose": "sin", "at": (0.62, 0.06), "low": True,
@@ -303,40 +304,86 @@ NASAL_FLOW = [(7.0, 1.55), (7.05, 0.9), (7.2, 0.2), (7.32, -0.6), (7.33, -1.5), 
               (4.0, -3.63), (2.5, -3.63), (1.0, -3.6), (-0.3, -3.55), (-1.4, -3.5)]
 
 
-def fig_ghunnah():
-    fid = "gh"
-    pw, gap, ty0 = 330, 40, 44
+def nasal_panels(name, alt, panels, key, crop=GHUNNAH_CROP, flow_pts=NASAL_FLOW, whole=True, pw=330, gap=40,
+                 narrow=False):
+    """Two sections with the soft palate lowered and the voice leaving through the nose.
+
+    Each panel: letter, name, tag, tongue pose, lips, badges [(n, colour, cm)], rings [(colour, cm, label)].
+    key: the second item of the key line, as (sample, label). whole: the crop shows the soft palate, so it is
+    labelled and its raised position is dashed. narrow: set for a column (no Arabic letter in the titles, the
+    key on two lines)."""
+    fid = {"ghunnah": "gh", "ikhfa": "ik"}[name]
+    ty0 = 32 if narrow else 44
     teal = REG["khayshum"]
     body = [f"<defs>{glow_defs(fid, [teal, REG['lisan'], REG['shafatan']])}</defs>"]
-    panels = (("نّ", "Nūn", "· tip at the gum", "nun", "open", 10, REG["lisan"], (1.0, -1.08)),
-              ("مّ", "Mīm", "· lips closed", "rest", "closed", 16, REG["shafatan"], (-0.95, 0.255)))
     raised = (f'<path d="{A.cm(A.VELUM["up"])}" fill="none" stroke="{GHOST}" stroke-width="1.1" '
-              f'stroke-dasharray="3 2.4" stroke-opacity=".8"/>')
+              f'stroke-dasharray="3 2.4" stroke-opacity=".8"/>') if whole else ""
     H = 0
-    for i, (letter, name, tag, pose, lips, n, col, at) in enumerate(panels):
-        v = View(GHUNNAH_CROP, i * (pw + gap), ty0, pw)
+    for i, (letter, pname, tag, pose, lips, badges, rings) in enumerate(panels):
+        v = View(crop, i * (pw + gap), ty0, pw)
         nx, ny = A.P(2.2, -3.62)
         under = (f"<defs><clipPath id=\"{fid}-air{i}\"><path d=\"{A.cm(A.AIR)}\"/></clipPath></defs>"
                  f'<g clip-path="url(#{fid}-air{i})"><ellipse cx="{nx}" cy="{ny}" rx="{3.6 * A.S:.0f}" ry="{.75 * A.S:.0f}" '
                  f'fill="url(#{fid}-gl-{teal.strip("#")})"/></g>')
-        gx, gy = A.P(*at)
-        over = raised + f'<circle cx="{gx}" cy="{gy}" r="15" fill="url(#{fid}-gl-{col.strip("#")})"/>'
+        over = raised + "".join(f'<circle cx="{A.P(*at)[0]}" cy="{A.P(*at)[1]}" r="15" fill="url(#{fid}-gl-{col.strip("#")})"/>'
+                                for (_, col, at) in badges)
         body.append(v.wrap(A.section(f"{fid}{i}", "natural", tongue=pose, velum="down", lips=lips, under=under,
                                      over=over), f"{fid}-c{i}", r=9))
-        body.append(airflow(v, NASAL_FLOW, teal, True))
-        mx, my = v(*at)
-        body.append(badge(mx, my, str(n), col, 7.6))
+        body.append(airflow(v, flow_pts, teal, True))
+        for (n, col, at) in badges:
+            mx, my = v(*at)
+            body.append(badge(mx, my, str(n), col, 7.6))
+        for (col, at, label) in rings:
+            rx, ry = v(*at)
+            body.append(ring(rx, ry, col, 8.5))
+            if label:
+                lx, ly = v(1.35, -0.42) if narrow else v(1.9, -0.55)
+                body.append(italic(lx, ly, label[0], 10.5, ON_TONGUE, "start") + italic(lx, ly + 13, label[1], 10.5, ON_TONGUE, "start")
+                            + leader([(lx - 3, ly - 4), (rx + 7, ry + 4)], ON_TONGUE, .7, .8))
         kx, ky = v(0.5, -4.08)
         body.append(badge(kx, ky, "17", teal, 7.6))
-        sx, sy = v(5.55, 0.42)
-        tx, ty = v(6.6, -0.32)
-        body.append(italic(sx, sy, "soft palate", 10.5, ON_TONGUE, "end") + italic(sx, sy + 13, "lowered", 10.5, ON_TONGUE, "end")
-                    + leader([(sx + 3, sy - 4), (tx - 2, ty + 2)], ON_TONGUE, .7, .8))
-        body.append(title(v.bx, letter, name, tag, PETROL, size=28))
+        if whole:
+            sx, sy = v(5.55, 0.42)
+            tx, ty = v(6.6, -0.32)
+            body.append(italic(sx, sy, "soft palate", 10.5, ON_TONGUE, "end") + italic(sx, sy + 13, "lowered", 10.5, ON_TONGUE, "end")
+                        + leader([(sx + 3, sy - 4), (tx - 2, ty + 2)], ON_TONGUE, .7, .8))
+        body.append(name_tag(v.bx + 1, 22, pname, tag) if narrow else title(v.bx, letter, pname, tag, PETROL, size=28))
         H = ty0 + v.bh
     # the key, under the panels
     y = H + 18
     body.append(wave_sample(2, y - 4, teal) + text(34, y, "voice, out through the nose", 11, MUTED))
-    body.append(f'<path d="M232,{y - 4} h22" stroke="{GHOST}" stroke-width="1.1" stroke-dasharray="3 2.4"/>'
-                + text(262, y, "soft palate raised, as for other letters", 11, MUTED))
-    save("ghunnah", svg(2 * pw + gap, round(y + 6), "".join(body), "Ghunnah: nūn and mīm with the soft palate lowered"))
+    kx, y2 = (2, y + 17) if narrow else (232, y)
+    body.append(key[0](kx, y2 - 4) + text(kx + 30, y2, key[1], 11, MUTED))
+    save(name, svg(2 * pw + gap, round(y2 + 6), "".join(body), alt))
+
+
+def _dashed_sample(x, y):
+    return f'<path d="M{x},{y} h22" stroke="{GHOST}" stroke-width="1.1" stroke-dasharray="3 2.4"/>'
+
+
+def _ring_sample(x, y):
+    return ring(x + 11, y, REG["lisan"], 6.5)
+
+
+def fig_ghunnah():
+    nasal_panels(
+        "ghunnah", "Ghunnah: nūn and mīm with the soft palate lowered",
+        (("نّ", "Nūn", "· tip at the gum", "nun", "open", [(10, REG["lisan"], (1.0, -1.08))], []),
+         ("مّ", "Mīm", "· lips closed", "rest", "closed", [(16, REG["shafatan"], (-0.95, 0.255))], [])),
+        (_dashed_sample, "soft palate raised, as for other letters"))
+
+
+IKHFA_CROP = cm_crop(-1.25, -4.5, 3.35, 0.6)        # the front of the mouth and the nose, close enough to see the tip
+IKHFA_FLOW = [(3.3, -3.63), (2.5, -3.63), (1.0, -3.6), (-0.3, -3.55), (-1.12, -3.5)]
+
+
+def fig_ikhfa():
+    """Iẓhār and ikhfāʾ side by side: the voice leaves through the nose in both, but in ikhfāʾ the tip never
+    meets the gum. Cropped to the front of the head, as the figure sits in a column."""
+    nasal_panels(
+        "ikhfa", "Iẓhār and ikhfāʾ: the tip on the gum, or held off it while the ghunnah sounds",
+        (("نْ", "Iẓhār", "· tip on the gum", "nun", "open", [(10, REG["lisan"], (1.0, -1.08))], []),
+         ("نْ", "Ikhfāʾ", "· tip off the gum", "nun_ikhfa", "open", [],
+          [(REG["lisan"], (1.0, -1.08), ("no contact", "at the gum"))])),
+        (_ring_sample, "where the tip would touch the gum"), crop=IKHFA_CROP, flow_pts=IKHFA_FLOW, whole=False,
+        pw=155, gap=20, narrow=True)

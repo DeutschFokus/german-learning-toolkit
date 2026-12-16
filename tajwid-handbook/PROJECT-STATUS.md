@@ -36,10 +36,10 @@ The Teacher Edition is built from the same source, with these additions:
 The Quick Reference has 13 cards.
 
 **Qur'anic text.** All Qur'anic text comes from the Tanzil Uthmani 1.1 text, which agrees with two witnesses in all 6236
-verses. 297, 366 and 48 printed elements are checked at every build: 183 distinct verses from 73 sūrahs. Rule marks are
+verses. 300, 369 and 48 printed elements are checked at every build: 183 distinct verses from 73 sūrahs. Rule marks are
 confirmed by an analyser, or reviewed by hand with reasons.
 
-**Figures.** 29 vector figures, generated from `scripts/figures.py`. The anatomical figures of Part II come from
+**Figures.** 30 vector figures, generated from `scripts/figures.py`. The anatomical figures of Part II come from
 `scripts/figures_makharij.py` and `scripts/figures_pairs.py`. The side views are drawn on one master section of the
 mouth and throat (`scripts/anatomy.py`); the two views from above share one drawing of the upper teeth:
 
@@ -47,6 +47,7 @@ mouth and throat (`scripts/anatomy.py`); the two views from above share one draw
 - the throat from the side, the tongue from above under the upper teeth, and qāf and kāf with the tongue moving;
 - the upper teeth from above with their classical names;
 - ghunnah: nūn and mīm with the soft palate lowered and the voice passing through the nose;
+- iẓhār and ikhfāʾ side by side: the tongue tip on the gum, or held off it while the ghunnah sounds;
 - 9 pairs of letters that are often confused, with the point numbered, heavy and light in the book's brown and blue,
   the light partner's tongue dashed, and breath and voice drawn differently.
 

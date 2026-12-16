@@ -13,8 +13,8 @@ python3 scripts/build.py && python3 scripts/validate.py && python3 scripts/stats
 
 | Book | Pages | Validation | Qur'anic elements | Verses (sūrahs) | Figures | Exercises |
 |---|---|---|---|---|---|---|
-| Student Edition | 88 | 0 errors, 0 warnings | 297 | 173 (72) | 29 | 60 (73 items) |
-| Teacher Edition | 111 | 0 errors, 0 warnings | 366 | 183 (73) | 29 | 60, with 155 answers |
+| Student Edition | 88 | 0 errors, 0 warnings | 300 | 173 (72) | 30 | 60 (73 items) |
+| Teacher Edition | 111 | 0 errors, 0 warnings | 369 | 183 (73) | 30 | 60, with 155 answers |
 | Quick Reference Guide | 14 | 0 errors, 0 warnings | 48 | 44 (32) | 9 | none |
 
 What a machine can prove is proved at every build:
@@ -62,7 +62,7 @@ Its lessons were clear and practical. This edition keeps that approach and exten
 | Area | Original | This edition |
 |---|---|---|
 | Scope | Foundations and connected-recitation rules in 19 lessons. The 17 makhārij appeared as a reference table. | 8 parts and 49 numbered units: 40 lessons (the last two are the progress record and the final assessment), 4 reviews and 5 masterclasses. Topics added or completed: the 17 makhārij taught region by region; all ṣifāt, with a per-letter table generated from the classical groups; qalqalah levels; the full rules of rāʾ; the lām of verbs; idghām kāmil and nāqiṣ; mithlayn, mutajānisayn and mutaqāribayn; madd lāzim in words and in the opening letters; ṣilah; rawm and ishmām; sakt; hamzat al-waṣl in nouns; the special words of Ḥafṣ. After the coverage review (5.4): tartīl, the rulings on laḥn, taṭrīb, idghām ṣaghīr and kabīr, ḥarfī muthaqqal and mukhaffaf, aṣlī and farʿī madd, a Qur'anic example of each kind of stop, the sign of prostration and its places, and a page on the ten readers and their transmitters |
-| Diagrams | None. The PDF contains no images or drawings. | 29 vector figures. The anatomy is drawn on one section of the head and, for the views from above, one arch of teeth: the seventeen points and their regions; the throat from the side; the tongue from above, under the upper teeth; the upper teeth with their classical names; ghunnah through the nasal passage; 9 diagrams of letters often confused, with breath and voice drawn differently. Also sound flow; a heaviness ladder; qalqalah timing; the nūn spectrum; 7 decision trees; a madd timeline and chart; a course map |
+| Diagrams | None. The PDF contains no images or drawings. | 30 vector figures. The anatomy is drawn on one section of the head and, for the views from above, one arch of teeth: the seventeen points and their regions; the throat from the side; the tongue from above, under the upper teeth; the upper teeth with their classical names; ghunnah through the nasal passage; iẓhār and ikhfāʾ compared; 9 diagrams of letters often confused, with breath and voice drawn differently. Also sound flow; a heaviness ladder; qalqalah timing; the nūn spectrum; 7 decision trees; a madd timeline and chart; a course map |
 | Practice | Oral work in every lesson: demonstration, listening, oral check, home practice | The same oral work. Added: 60 written exercises at five levels (recognition 13, understanding 19, guided application 9, independent application 11, mastery 8); 17 constructed drills; 26 common-mistake boxes; 7 end-of-part self-checks; a progress record; a final assessment |
 | Teacher support | Teacher notes in the lessons and a 5-page key | A 111-page edition. It adds 155 printed answers, a lesson cycle with demonstration, a course plan and lesson plans, a placement diagnostic, and 20 diagnostic cards. Each card gives what the teacher hears, the likely cause, the correction, a retry drill and a success indicator. Also added: an assessment rubric, a remediation table, a class tracker, and notes on where teachers differ. |
 | Kinds of ruling | The madd lengths used are marked as "this edition's practice measures"; alternatives appear in teacher notes | One system throughout. A point that is not an obligatory rule is marked Permitted, Convention, Advanced or Teacher. A rule printed without a label is Required. The key is on page 2. |
@@ -82,7 +82,7 @@ Its lessons were clear and practical. This edition keeps that approach and exten
 |---|---|
 | Q1: primary = witness 1, an independent copy of the Tanzil text, compared after removing pause marks and the tatweel option | 0 of 6236 verses differ |
 | Q1: primary = witness 2, the KFGQPC Ḥafṣ text from Qur'anpedia (dump version 2026-09-30), compared by consonant skeleton | 0 of 6236 verses differ |
-| Q2: every printed element equals the excerpt it names | 297 + 366 + 48 elements, 0 differences |
+| Q2: every printed element equals the excerpt it names | 300 + 369 + 48 elements, 0 differences |
 | Q3: hand-set Arabic outside those elements | 0 unverified runs (breakdown below) |
 | D1: Arabic quoted in the documentation, this report included | 0 unverified runs |
 | Words with a rule mark under them | 178 (Student), 243 (Teacher), 19 (Quick Reference). Each mark has a label under the word: the rule's name, or in the masterclasses a number keyed to a note (70 in the Student Edition, 135 in the Teacher Edition). |
@@ -168,6 +168,44 @@ Teaching content:
   - In 113:2 the doubled rāʾ is now described as held on one firm contact, not only as "one tap".
 - **Unvowelled terms.** Arabic terms that were printed without vowels are now vowelled, and Q3 rejects unvowelled words
   unless they are in the approved list.
+
+### 5.2a Found in a full proofread of the Student Edition
+
+After the self-assessment was lowered (section 7), every page of the Student Edition was read again, as text and against
+its figures. Sixteen problems were found and fixed. Because the Teacher Edition is built from the same source, the
+corrections reach it too.
+
+One was a misleading figure:
+
+- **Ikhfāʾ.** The page on how ikhfāʾ is produced reused the ghunnah figure, which shows the tongue tip on the gum: the
+  opposite of ikhfāʾ, where the tip must not touch. It is replaced by a new figure that sets iẓhār (tip on the gum) beside
+  ikhfāʾ (tip held off it), with the voice leaving through the nose in both.
+
+Four were wrong references or captions:
+
+- the rāʾ's "never a roll" pointed to Lesson 3.3; takrīr is taught in 3.2;
+- the qalqalah of bāʾ pointed to Lesson 3.4; qalqalah is 3.3;
+- the full comparison of the four nūn rules pointed to the first page of Lesson 4.1, not the page that holds it;
+- a caption of the tafkhīm ladder described the order of the heavy letters, while the figure shows the degrees by vowel.
+  It now describes the figure and says it is one scheme, as the same figure does in Lesson 5.1.
+
+Six made the rules less exact than they should be:
+
+- the lām of a verb: the one exception in Ḥafṣ, the sakt in 83:14, was missing;
+- its key takeaway named only rāʾ as a letter the lām merges into, not lām;
+- muttaṣil at a stop: six is an added option, not a replacement for four or five;
+- madd al-farq: the box said "three words" and named two, and described the change loosely. It now names all three
+  and says that the hamzat al-waṣl becomes a six-count alif (ibdāl), or is eased (tashīl);
+- iṭbāq: two descriptions did not make clear that the palate closes over the raised tongue;
+- an example of skipping a silent letter after tanwīn showed no silent letter. It now uses 99:7.
+
+Five were editorial:
+
+- a review question called the madd wāw of a word its "ending";
+- the five exercise levels were defined in different words on pages 4 and 7;
+- the rāʾ was "one light tap" on one page and "one firm tap" on two others ("light" could also be read as tarqīq);
+- a mistakes box called a gargle-like ghayn wrong, while the pair figure describes ghayn as "a smooth gargled sound";
+- the checklist of Review II had no line for Lesson 2.5.
 
 ### 5.3 Rulings re-checked in the final review
 
@@ -280,7 +318,7 @@ sīn), the light partner's tongue is dashed in the heavy panel. Heavy letters ar
 marked text. The throat pairs draw breath as a dashed arrow and voice
 as a wavy one, with the folds apart or together, and hamzah as a closure. Ḍād is marked with a dashed ring and a
 note, because its contact is at the sides of the tongue and a mid-line section cannot show it. The descriptions under
-the panels are the verified texts of the earlier figures, unchanged. The introduction of Lesson 2.6 now explains these
+the panels are the verified texts of the earlier figures; only the ṭāʾ text was later reworded for clarity (5.2a). The introduction of Lesson 2.6 now explains these
 conventions, and the ghunnah caption names the closures (points 10 and 16) and the nasal passage (17).
 
 Two layouts changed with it. On page 20 the ghunnah figure runs across the full width under the table, with the
@@ -321,13 +359,14 @@ These scores are set as an outside reviewer would set them, taking nothing on th
 this section gave 93, then 94. The scores were lowered because three errors came to light late, in books already
 marked finished: the tongue map gave the tip four points instead of five (5.2), the letter pairs of the throat figure
 touched the Arabic names below them (section 6), and the colours of the letter pairs let two heavy letters read as
-light (5.2). Other errors may remain, and no one trained in tajwīd has yet read the books.
+light (5.2). A full proofread of the Student Edition then found sixteen more, one of them a misleading figure (5.2a);
+all are fixed. Other errors may remain, and no one trained in tajwīd has yet read the books.
 
 | Criterion | Weight | Evidence | Score |
 |---|---|---|---|
 | Scholarly and Qur'anic accuracy | 35 | All Qur'anic text verified by machine against two witnesses at every build (section 4): the strongest part of the project. The rulings are the established position for Ḥafṣ by al-Shāṭibiyyah, with differences of opinion labelled and corrections logged (section 5). No invented quotation, reference or verse number. **But the rulings were checked mostly against secondary sources and summaries published online, not against the classical works themselves, and no qualified teacher has reviewed them.** | 31 |
 | Educational methodology | 25 | A stated objective for each lesson. A sequence from sound to letter to rule to verse. Worked verse examples. 60 exercises at five levels. Reviews with self-checks and 26 mistake boxes. Masterclasses on six sūrahs. A final assessment with a progress record. For the teacher: plans, a placement diagnostic and a rubric. **Tajwīd is learned by ear, and there is no audio, so on its own, for self-study, the book is weak. It works as a classroom book with a teacher, as it says, but it has not been tried with learners.** | 21 |
-| Visual teaching quality | 20 | 29 figures, all vector, in one style: the anatomy on one section of the head and one arch of teeth, the letter pairs in one visual key with heavy and light in the colours of the marked text, and seven decision trees. **The diagrams are drawn by code, not by a professional anatomical illustrator. Some details of the throat panels are small at print size, the key (a wave for voice, arrowheads for narrowing) has to be learned, and no learner has tested the figures.** | 16 |
+| Visual teaching quality | 20 | 30 figures, all vector, in one style: the anatomy on one section of the head and one arch of teeth, the letter pairs in one visual key with heavy and light in the colours of the marked text, and seven decision trees. **The diagrams are drawn by code, not by a professional anatomical illustrator. Some details of the throat panels are small at print size, the key (a wave for voice, arrowheads for narrowing) has to be learned, and no learner has tested the figures.** | 16 |
 | Typography and design | 15 | One design system (petrol, emerald, ivory, muted gold, charcoal). Amiri Quran for the Qur'an, with optical sizes for the English text. No overflow, no fallback fonts, vector only, clickable navigation. **No printed proof yet. Some captions are about 7 pt, and a few pages end with a quarter of the page blank.** | 13 |
 | Technical quality and maintainability | 5 | A reproducible build, 15 publication checks at every build, documented editing rules, and provenance and checksums for all data. | 5 |
 | **Total** | 100 | | **86** |

@@ -20,7 +20,7 @@
 </div>
 <div>
 {% call m.box("info", "Look at the next letter") %}
-<p class="small">Long vowels and silent letters do not count. In <span class="ar">قُوَّةٍ عِندَ</span> the letter after the tanwīn is <span class="ar">ع</span>. A hamzat al-waṣl that is not pronounced is skipped too — you look at what you actually say next.</p>
+<p class="small">Silent letters do not count. In {{ qinline("99:7/w5-6") }} (99:7) the alif written after the tanwīn is silent: the next letter you say is <span class="ar">ي</span>. A hamzat al-waṣl that is not pronounced is skipped too — you look at what you actually say next.</p>
 {% endcall %}
 {{ R.nun_table() }}
 <p class="small muted">6 + 6 + 1 + 15 = 28 letters. Alif is not counted: it never follows a nūn sākinah directly.</p>
@@ -29,7 +29,7 @@
 {{ fig("tree-nun", "<b>Decision tree.</b> Ask the questions in order; the first “yes” gives the rule.", width="150mm") }}
 {% endcall %}
 
-{% call m.page("Nūn sākinah and tanwīn", P) %}
+{% call m.page("Nūn sākinah and tanwīn", P, id="nun-compare") %}
 <div class="h3 mt0">What remains of the nūn?</div>
 <p>Each rule removes a different part of the nūn. The tongue contact may stay or go, the nasal sound may be held or dropped, and the nūn may or may not join the next letter.</p>
 {{ fig("nun-spectrum", "<b>The four outcomes compared.</b> Every example is taken from the Qur'an: 78:38, 113:2, 86:7, 99:7, 78:36.") }}
@@ -367,7 +367,7 @@
 <div class="cols-2">
 <div>
 <p>In verbs such as <span class="ar">قُلْ</span> and particles such as <span class="ar">بَلْ</span>, the lām sākinah is read <b>clearly</b> before almost every letter — including nūn: {{ qinline("37:18/w1-2") }}.</p>
-<p>The exceptions are <b>lām</b> and <b>rāʾ</b>. Before a lām the two merge into one doubled lām, as in {{ qinline("6:50/w1-2") }}; before rāʾ the lām merges completely into the rāʾ, which is doubled (Lesson 4.9).</p>
+<p>The exceptions are <b>lām</b> and <b>rāʾ</b>. Before a lām the two merge into one doubled lām, as in {{ qinline("6:50/w1-2") }}; before rāʾ the lām merges completely into the rāʾ, which is doubled (Lesson 4.9). The one exception in Ḥafṣ is {{ qinline("83:14/w2-3") }} (83:14), where a sakt keeps the two apart (Lesson 7.5).</p>
 {{ qv("17:24/w7-8", "7:mutaqaribayn=Lām into rāʾ", size="sm") }}
 </div>
 <div>
@@ -380,7 +380,7 @@
 {% endcall %}
 </div>
 </div>
-{{ m.takeaway("Moon letters: say the lām. Sun letters: drop it and double the next letter. The lām of a verb is clear — except before rāʾ.") }}
+{{ m.takeaway("Moon letters: say the lām. Sun letters: drop it and double the next letter. The lām of a verb is clear — except before lām and rāʾ, where it merges.") }}
 {% endcall %}
 
 {# ------------------------------------------------------------ 4.9 #}

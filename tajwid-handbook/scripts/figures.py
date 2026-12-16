@@ -440,6 +440,7 @@ def main():
     M.fig_qaf_kaf()
     import figures_pairs as PR
     PR.fig_ghunnah()
+    PR.fig_ikhfa()
     PR.fig_pairs()
     M.fig_teeth_arch()
     fig_qalqalah()
