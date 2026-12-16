@@ -12,6 +12,9 @@ Two looks share the same geometry:
   natural  tissue colours, for figures that show how a letter is made;
   map      neutral anatomy with the five regions in their colours (Lesson 2.1).
 
+The tongue poses of the heavy (covered) letters and of ḥāʾ and ʿayn, and the turned-back epiglottis that goes with
+them, follow imaging studies of Arabic speakers: see docs/figure-evidence.md.
+
 No SVG filters or <pattern> fills are used: Chromium's PDF backend would rasterise them.
 Gradients, clip paths and opacity stay vector.
 """
@@ -142,8 +145,33 @@ VERMILION = {"open": (
      (-1.43, 0.95), (-1.34, 0.52)],
 )}
 
+# a hair's gap between the lips: the closed lips with their meeting edges moved 0.07 cm apart (the slight gap some
+# teachers keep in iqlāb and ikhfāʾ shafawī)
+def _shift(points, dy, cond):
+    return [(x, round(y + dy, 3)) if cond(y) else (x, y) for x, y in points]
+
+
+LIPS["gap"] = (_shift(LIPS["closed"][0], -0.07, lambda y: y > 0.1), _shift(LIPS["closed"][1], 0.07, lambda y: y < 0.4))
+VERMILION["gap"] = (_shift(VERMILION["closed"][0], -0.07, lambda y: y > 0.1),
+                    _shift(VERMILION["closed"][1], 0.07, lambda y: y < 0.4))
+LIP_FRONT["gap"], LIP_STROKE["gap"] = LIP_FRONT["closed"], LIP_STROKE["closed"]
+
 EPIGLOTTIS = [(5.75, 4.3), (5.85, 3.7), (6.1, 3.0), (6.45, 2.35), (6.75, 1.95), (6.82, 2.08), (6.62, 2.6),
               (6.36, 3.3), (6.16, 3.95), (6.06, 4.42)]
+def _turn(points, origin, deg):
+    """Points turned about origin by deg (positive: the top moves towards the back of the throat)."""
+    import math
+    c, s_ = math.cos(math.radians(deg)), math.sin(math.radians(deg))
+    ox, oy = origin
+    return [(round(ox + (x - ox) * c - (y - oy) * s_, 3), round(oy + (x - ox) * s_ + (y - oy) * c, 3)) for x, y in points]
+
+
+EPI_BASE = (5.9, 4.36)
+EPI_POSES = {  # the epiglottis tips back with the tongue root: a little for the heavy letters, more for ḥāʾ and ʿayn
+    "rest": EPIGLOTTIS,
+    "back": _turn(EPIGLOTTIS, EPI_BASE, 4),
+    "deep": _turn(EPIGLOTTIS, EPI_BASE, 9),
+}
 FOLDS = ([(5.66, 5.42), (6.08, 5.5), (5.66, 5.6)], [(6.56, 5.42), (6.14, 5.5), (6.56, 5.6)])
 FOLD_POSES = {  # a teaching convention: the folds drawn as two flaps that meet in the middle
     "rest": FOLDS,
@@ -177,8 +205,11 @@ TONGUE = {
 # The poses below share the root and floor of the tongue from (5.8, 3.3); only the tip, blade and body move.
 _FLOOR = [(5.8, 3.3), (5.45, 3.72), (4.9, 3.9), (4.1, 3.62), (3.2, 3.12), (2.35, 2.5), (1.65, 1.82), (1.2, 1.22)]
 _LOW = [(4.95, -1.25), (5.6, -1.02), (6.1, -0.56), (6.38, 0.15), (6.48, 1.0), (6.35, 1.9), (6.08, 2.7)]
-_RAISED = [(2.35, -1.74), (2.9, -1.93), (3.5, -2.02), (4.2, -1.95), (4.9, -1.8), (5.5, -1.56), (6.0, -1.15),
-           (6.3, -0.5), (6.45, 0.35), (6.45, 1.2), (6.3, 2.0), (6.05, 2.75)]   # iṭbāq: the body close under the palate
+# The heavy (muṭbaq) letters, after imaging studies of Arabic speakers (docs/figure-evidence.md): against the light
+# partner the middle of the tongue sits lower, the back rises and draws back towards the soft palate and the
+# uvula, and the root draws back, narrowing the upper throat. The tongue is hollowed like a spoon under the palate.
+_SPOON_BACK = [(4.8, -1.3), (5.4, -1.36), (5.95, -1.2), (6.4, -0.88), (6.82, -0.2), (7.08, 0.3), (7.12, 0.9),
+               (6.88, 1.62), (6.42, 2.35), (6.12, 2.95)]   # the narrowest point: the upper throat, below the uvula
 TONGUE.update({
     # nūn: the tip against the gum behind the upper incisors (point 10); the body stays low
     "nun": [(0.84, -0.86), (0.9, -1.0), (1.1, -1.12), (1.45, -1.25), (1.9, -1.3), (2.6, -1.35), (3.4, -1.38),
@@ -189,26 +220,31 @@ TONGUE.update({
     # tāʾ: the tip against the roots of the upper incisors (point 12); body low and flat
     "ta": [(0.74, -0.74), (0.8, -0.9), (0.98, -1.02), (1.35, -1.12), (1.9, -1.2), (2.6, -1.27), (3.4, -1.32),
            (4.2, -1.33)] + _LOW + _FLOOR + [(1.25, 0.75), (1.16, 0.3), (1.0, -0.1), (0.82, -0.42)],
-    # ṭāʾ: the same tip, with the middle and back raised towards the palate
-    "ta_heavy": [(0.74, -0.74), (0.8, -0.9), (0.98, -1.03), (1.35, -1.2), (1.85, -1.47)] + _RAISED + _FLOOR
-                + [(1.25, 0.75), (1.16, 0.3), (1.0, -0.1), (0.82, -0.42)],
+    # ṭāʾ: the same tip; the middle lower, the back raised and drawn back (iṭbāq)
+    "ta_heavy": [(0.74, -0.74), (0.8, -0.9), (0.98, -1.03), (1.35, -1.12), (1.9, -1.03), (2.6, -0.93), (3.4, -0.95),
+                 (4.15, -1.12)] + _SPOON_BACK + _FLOOR + [(1.25, 0.75), (1.16, 0.3), (1.0, -0.1), (0.82, -0.42)],
     # sīn and zāy: the tip close to the lower incisors (point 13), the blade near the gum leaving a narrow channel
     "sin": [(0.66, 0.2), (0.7, -0.1), (0.84, -0.52), (1.06, -0.88), (1.4, -1.1), (1.95, -1.2), (2.6, -1.27),
             (3.4, -1.32), (4.2, -1.33)] + _LOW + _FLOOR + [(0.96, 0.72)],
-    # ṣād: the tip and channel of sīn, with the body raised
-    "sad": [(0.66, 0.2), (0.7, -0.1), (0.84, -0.52), (1.06, -0.9), (1.4, -1.16), (1.85, -1.47)] + _RAISED + _FLOOR
-           + [(0.96, 0.72)],
+    # ṣād: the tip and channel of sīn; the middle lower, the back raised and drawn back (iṭbāq)
+    "sad": [(0.66, 0.2), (0.7, -0.1), (0.84, -0.52), (1.06, -0.88), (1.4, -1.1), (1.95, -1.02), (2.6, -0.93),
+            (3.4, -0.95), (4.15, -1.12)] + _SPOON_BACK + _FLOOR + [(0.96, 0.72)],
     # thāʾ and dhāl: the tip against the edges of the upper incisors (point 14), the body low
     "tha": [(0.16, 0.08), (0.3, -0.12), (0.55, -0.42), (0.95, -0.74), (1.5, -0.98), (2.2, -1.14), (3.0, -1.25),
             (3.8, -1.31), (4.6, -1.3), (5.3, -1.15), (5.85, -0.86), (6.2, -0.4), (6.4, 0.2), (6.48, 1.0), (6.35, 1.9),
             (6.08, 2.7)] + _FLOOR + [(0.96, 0.64), (0.76, 0.26), (0.5, 0.15), (0.28, 0.15)],
-    # ẓāʾ: the tip of thāʾ, with the body raised
-    "zha": [(0.16, 0.08), (0.3, -0.12), (0.55, -0.42), (0.95, -0.8), (1.4, -1.12), (1.85, -1.47)] + _RAISED + _FLOOR
-           + [(0.96, 0.64), (0.76, 0.26), (0.5, 0.15), (0.28, 0.15)],
-    # ḍād: the sides press the upper molars (off the mid-line); the body raised, the tip low behind the teeth
-    "dad": [(0.76, 0.42), (0.9, 0.06), (1.2, -0.42), (1.6, -0.98), (2.1, -1.5), (2.6, -1.82), (3.2, -1.98),
-            (3.9, -2.0), (4.6, -1.9), (5.2, -1.72), (5.7, -1.45), (6.1, -1.0), (6.35, -0.4), (6.45, 0.35), (6.45, 1.2),
-            (6.3, 2.0), (6.05, 2.75)] + _FLOOR + [(0.95, 0.8)],
+    # ẓāʾ: the tip of thāʾ; the middle lower, the back raised and drawn back (iṭbāq)
+    "zha": [(0.16, 0.08), (0.3, -0.12), (0.55, -0.42), (0.95, -0.74), (1.5, -0.93), (2.2, -0.92), (3.0, -0.9),
+            (3.8, -1.0)] + _SPOON_BACK + _FLOOR + [(0.96, 0.64), (0.76, 0.26), (0.5, 0.15), (0.28, 0.15)],
+    # ḍād: the edges of the tongue meet the upper molars, off the mid-line (see the palate figure); in the mid-line
+    # the tongue is hollowed as for the other heavy letters. The classical description gives the tip no place.
+    "dad": [(0.76, 0.42), (0.9, 0.06), (1.2, -0.36), (1.7, -0.78), (2.3, -0.93), (3.0, -0.96), (3.7, -1.02),
+            (4.3, -1.18)] + _SPOON_BACK + _FLOOR + [(0.95, 0.8)],
+    # ḥāʾ and ʿayn: the body low, the root drawn back low in the throat, where the epiglottis tips back towards
+    # the back wall (with EPI_POSES["deep"])
+    "pharyngeal": [(0.76, 0.42), (0.95, 0.08), (1.45, -0.32), (2.2, -0.74), (3.1, -1.04), (4.05, -1.14), (4.9, -1.04),
+                   (5.55, -0.74), (6.0, -0.24), (6.3, 0.42), (6.55, 1.12), (6.72, 1.75), (6.56, 2.42), (6.2, 3.0)]
+                  + _FLOOR + [(0.95, 0.8)],
     # khāʾ and ghayn: the back of the tongue raised close under the uvula, leaving a narrow gap
     "kha": [(0.76, 0.45), (0.92, 0.1), (1.3, -0.28), (1.85, -0.62), (2.55, -0.92), (3.35, -1.12), (4.2, -1.27),
             (5.0, -1.37), (5.6, -1.43), (6.1, -1.32), (6.48, -1.02), (6.7, -0.52), (6.8, 0.1), (6.72, 0.9), (6.45, 1.9),
@@ -264,8 +300,11 @@ def frame_path(lips="open", r=10):
             f"V{y1 - r} A{r},{r} 0 0 1 {x1 - r},{y1} H{x0 + r} A{r},{r} 0 0 1 {x0},{y1 - r} V{bot[1]}")
 
 
+EPI_FOR = {"ta_heavy": "back", "sad": "back", "zha": "back", "dad": "back", "pharyngeal": "deep"}
+
+
 def section(idp, look="natural", tongue="rest", velum="up", lips="open", under="", over="", frame=True,
-            tongue_style=None, folds="rest"):
+            tongue_style=None, folds="rest", epi=None):
     """The section as an SVG group in the 360 x 400 drawing space.
 
     idp    a prefix that keeps this drawing's gradient and clip ids unique in the book's one HTML file
@@ -308,7 +347,7 @@ def section(idp, look="natural", tongue="rest", velum="up", lips="open", under="
     tp = TONGUE[tongue]
     free_end = next(i for i, q in enumerate(tp) if q == (5.8, 3.3))
     g.append(f'<path d="{arc(tp, len(tp) - 1, free_end)}" fill="none" stroke="{L["tongue_line"]}" stroke-width="1.3" stroke-linecap="round"/>')
-    g.append(f'<path d="{cm(EPIGLOTTIS)}" fill="{L["epi"]}" stroke="{L["epi_line"]}" stroke-width="1"/>')
+    g.append(f'<path d="{cm(EPI_POSES[epi or EPI_FOR.get(tongue, "rest")])}" fill="{L["epi"]}" stroke="{L["epi_line"]}" stroke-width="1"/>')
     for f in FOLD_POSES[folds]:
         g.append(f'<path d="M{" L".join(f"{a},{b}" for a, b in pts(f))} Z" fill="{L["fold"]}" stroke="{L["epi_line"]}" stroke-width=".7"/>')
     # hard palate with the front of the upper jaw, its bone, and the lining of the roof of the mouth

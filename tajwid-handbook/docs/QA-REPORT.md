@@ -13,8 +13,8 @@ python3 scripts/build.py && python3 scripts/validate.py && python3 scripts/stats
 
 | Book | Pages | Validation | Qur'anic elements | Verses (sūrahs) | Figures | Exercises |
 |---|---|---|---|---|---|---|
-| Student Edition | 88 | 0 errors, 0 warnings | 300 | 173 (72) | 30 | 60 (73 items) |
-| Teacher Edition | 111 | 0 errors, 0 warnings | 369 | 183 (73) | 30 | 60, with 155 answers |
+| Student Edition | 90 | 0 errors, 0 warnings | 299 | 173 (72) | 34 | 60 (73 items) |
+| Teacher Edition | 113 | 0 errors, 0 warnings | 368 | 183 (73) | 34 | 60, with 155 answers |
 | Quick Reference Guide | 14 | 0 errors, 0 warnings | 48 | 44 (32) | 9 | none |
 
 What a machine can prove is proved at every build:
@@ -32,7 +32,7 @@ What a machine cannot prove are the rulings and how they are taught.
   coverage review against a second handbook (5.4).
 - **Section 8** lists the points a qualified teacher should confirm before the books are used in class.
 
-The self-assessment (section 7) is **86 / 100**, set as an outside reviewer would set it, below the target of 95. The
+The self-assessment (section 7) is **87 / 100**, set as an outside reviewer would set it, below the target of 95. The
 missing points depend on a review by a qualified teacher, audio, a classroom trial and a printed proof. None of these
 can be done inside this project.
 
@@ -40,8 +40,8 @@ can be done inside this project.
 
 | Deliverable | Location | Status |
 |---|---|---|
-| Student Edition, 60–85 pages or more if beneficial | `release/Tajwid-Master-Handbook-Student-Edition.pdf`, 88 pages | Done. 73 pages are teaching pages: lessons, reviews, masterclasses, the progress record and the final assessment. The other 15 are the cover, 3 pages of front matter, 8 part openers and 3 reference pages (the ten readers, the glossary, transliteration and sources). |
-| Teacher Edition | `release/Tajwid-Master-Handbook-Teacher-Edition.pdf`, 111 pages | Done. It contains the full student text with answers, plus: a 12-page companion (pp. 6–17: methodology, lesson cycle, course plan, lesson plans, placement diagnostic and 20 diagnostic cards), and 10 pages of appendices A1–A6 (pp. 99–108: assessment, remediation, class tracker, advanced notes, verse analyses and points for review). |
+| Student Edition, 60–85 pages or more if beneficial | `release/Tajwid-Master-Handbook-Student-Edition.pdf`, 90 pages | Done. 75 pages are teaching pages: lessons, reviews, masterclasses, the progress record and the final assessment. The other 15 are the cover, 3 pages of front matter, 8 part openers and 3 reference pages (the ten readers, the glossary, transliteration and sources). |
+| Teacher Edition | `release/Tajwid-Master-Handbook-Teacher-Edition.pdf`, 113 pages | Done. It contains the full student text with answers, plus: a 12-page companion (pp. 6–17: methodology, lesson cycle, course plan, lesson plans, placement diagnostic and 20 diagnostic cards), and 10 pages of appendices A1–A6 (pp. 101–110: assessment, remediation, class tracker, advanced notes, verse analyses and points for review). |
 | Quick Reference Guide | `release/Tajwid-Quick-Reference-Guide.pdf`, 14 pages | Done: a title page and 13 cards |
 | Editable source project | this directory; see `README.md` | Done. It holds the text, templates, styles, figure code and SVGs, fonts with their licences, the Qur'anic data with provenance, the build, the validator and the proofing tools. |
 | QA report | this file and `docs/verified-references.md` | Done |
@@ -62,15 +62,15 @@ Its lessons were clear and practical. This edition keeps that approach and exten
 | Area | Original | This edition |
 |---|---|---|
 | Scope | Foundations and connected-recitation rules in 19 lessons. The 17 makhārij appeared as a reference table. | 8 parts and 49 numbered units: 40 lessons (the last two are the progress record and the final assessment), 4 reviews and 5 masterclasses. Topics added or completed: the 17 makhārij taught region by region; all ṣifāt, with a per-letter table generated from the classical groups; qalqalah levels; the full rules of rāʾ; the lām of verbs; idghām kāmil and nāqiṣ; mithlayn, mutajānisayn and mutaqāribayn; madd lāzim in words and in the opening letters; ṣilah; rawm and ishmām; sakt; hamzat al-waṣl in nouns; the special words of Ḥafṣ. After the coverage review (5.4): tartīl, the rulings on laḥn, taṭrīb, idghām ṣaghīr and kabīr, ḥarfī muthaqqal and mukhaffaf, aṣlī and farʿī madd, a Qur'anic example of each kind of stop, the sign of prostration and its places, and a page on the ten readers and their transmitters |
-| Diagrams | None. The PDF contains no images or drawings. | 30 vector figures. The anatomy is drawn on one section of the head and, for the views from above, one arch of teeth: the seventeen points and their regions; the throat from the side; the tongue from above, under the upper teeth; the upper teeth with their classical names; ghunnah through the nasal passage; iẓhār and ikhfāʾ compared; 9 diagrams of letters often confused, with breath and voice drawn differently. Also sound flow; a heaviness ladder; qalqalah timing; the nūn spectrum; 7 decision trees; a madd timeline and chart; a course map |
+| Diagrams | None. The PDF contains no images or drawings. | 34 vector figures. The anatomy is drawn on one section of the head and, for the views from above, one arch of teeth, and the tongue shapes of the heavy letters and of ḥāʾ and ʿayn follow imaging studies (5.2d): the seventeen points and their regions; the throat from the side; the tongue from above, under the upper teeth; the upper teeth with their classical names; ghunnah through the nasal passage; iẓhār and ikhfāʾ compared; the two lip positions taught in iqlāb and ikhfāʾ shafawī; where the tongue touches the palate for each makhraj; light, raised and covered letters compared; 9 diagrams of letters often confused, with breath and voice drawn differently. Also sound flow; a heaviness ladder; qalqalah timing; the nūn spectrum; 7 decision trees; a madd timeline and chart; a course map |
 | Practice | Oral work in every lesson: demonstration, listening, oral check, home practice | The same oral work. Added: 60 written exercises at five levels (recognition 13, understanding 19, guided application 9, independent application 11, mastery 8); 17 constructed drills; 26 common-mistake boxes; 7 end-of-part self-checks; a progress record; a final assessment |
-| Teacher support | Teacher notes in the lessons and a 5-page key | A 111-page edition. It adds 155 printed answers, a lesson cycle with demonstration, a course plan and lesson plans, a placement diagnostic, and 20 diagnostic cards. Each card gives what the teacher hears, the likely cause, the correction, a retry drill and a success indicator. Also added: an assessment rubric, a remediation table, a class tracker, and notes on where teachers differ. |
+| Teacher support | Teacher notes in the lessons and a 5-page key | A 113-page edition. It adds 155 printed answers, a lesson cycle with demonstration, a course plan and lesson plans, a placement diagnostic, and 20 diagnostic cards. Each card gives what the teacher hears, the likely cause, the correction, a retry drill and a success indicator. Also added: an assessment rubric, a remediation table, a class tracker, and notes on where teachers differ. |
 | Kinds of ruling | The madd lengths used are marked as "this edition's practice measures"; alternatives appear in teacher notes | One system throughout. A point that is not an obligatory rule is marked Permitted, Convention, Advanced or Teacher. A rule printed without a label is Required. The key is on page 2. |
 | Madd lengths | One practice length per type in the lessons, with alternatives in teacher notes ("Five for both is another taught measure"; "two, four or six are transmitted") | A chart in the student text of the lengths permitted for each type in Ḥafṣ by al-Shāṭibiyyah. The book's 4 counts is labelled Convention, with the rule of keeping lengths consistent. Muttaṣil 6 at a stop is shown. Shortening the munfaṣil is marked as coming from outside al-Shāṭibiyyah. |
 | Qur'anic examples | 56 distinct references in 87 captions | 173 verses from 72 sūrahs (Student), 183 from 73 (Teacher). Every printed element is checked at every build (section 4). |
 | Fonts | Times New Roman embedded beside the four design fonts, probably as a fallback | No fallback: every Arabic text node is checked to be set in Amiri or Amiri Quran (F2). No Type 3 fonts. |
-| Navigation | Linked contents, 12 bookmarks, 55 links | Bookmarks for every part and lesson (71, 86 and 14), with 66, 72 and 13 internal links |
-| Sources | Line ranges of two poems with no edition named; web articles without URLs | Classical works named without unverifiable line numbers (section 5.1) |
+| Navigation | Linked contents, 12 bookmarks, 55 links | Bookmarks for every part and lesson (72, 87 and 14), with 66, 72 and 13 internal links |
+| Sources | Line ranges of two poems with no edition named; web articles without URLs | Classical works named without unverifiable line numbers (section 5.1); the imaging studies behind the figures cited by author, year and venue (5.2d) |
 
 ## 4. Verified Qur'anic text
 
@@ -82,7 +82,7 @@ Its lessons were clear and practical. This edition keeps that approach and exten
 |---|---|
 | Q1: primary = witness 1, an independent copy of the Tanzil text, compared after removing pause marks and the tatweel option | 0 of 6236 verses differ |
 | Q1: primary = witness 2, the KFGQPC Ḥafṣ text from Qur'anpedia (dump version 2026-09-30), compared by consonant skeleton | 0 of 6236 verses differ |
-| Q2: every printed element equals the excerpt it names | 300 + 369 + 48 elements, 0 differences |
+| Q2: every printed element equals the excerpt it names | 299 + 368 + 48 elements, 0 differences |
 | Q3: hand-set Arabic outside those elements | 0 unverified runs (breakdown below) |
 | D1: Arabic quoted in the documentation, this report included | 0 unverified runs |
 | Words with a rule mark under them | 178 (Student), 243 (Teacher), 19 (Quick Reference). Each mark has a label under the word: the rule's name, or in the masterclasses a number keyed to a note (70 in the Student Edition, 135 in the Teacher Edition). |
@@ -244,6 +244,37 @@ Every label in every figure was measured at its printed size. Several were too s
 What remains under 6 pt is the bold figure inside the round point markers (about 5 pt), the subtitles of the course
 map and the count ticks of the madd chart.
 
+### 5.2d The articulation figures checked against imaging studies
+
+Until this point the tongue shapes were drawn from the classical descriptions alone. They were then checked against
+four imaging studies of Arabic speakers: two with real-time MRI, one with ultrasound of eight speakers, one with
+endoscopy and X-ray video of seven. The sources, their findings and every change are recorded in
+`docs/figure-evidence.md`.
+
+One drawing was wrong in a way that matters:
+
+- **The covered letters (ṣād, ḍād, ṭāʾ, ẓāʾ).** The figures raised the middle of the tongue to the hard palate, and
+  Lesson 3.1 said that the middle "rises and presses up against the palate". The studies agree on a different shape:
+  the middle of the tongue sits lower than for the light partner, while the back rises and draws back towards the
+  uvula and the root narrows the upper throat. The drawings, the definition of iṭbāq, the line on Card 2 of the Quick
+  Reference and the captions now show this; the classical "covering" is kept and explained as the palate closing over
+  a hollowed tongue. The three heavy pairs of Lesson 2.6 are now drawn on the whole tongue and the upper throat.
+
+One was incomplete:
+
+- **Ḥāʾ and ʿayn.** The throat was shown narrowing but the epiglottis did not move. The studies place the narrowing low
+  in the throat, with the epiglottis drawn back towards the back wall; the figure now shows it, with the breath and
+  the voice passing through the slit behind it.
+
+Three figures were added: a page of palate diagrams showing where the tongue touches for each makhraj of the middle and
+front of the tongue (after Lesson 2.4); light, raised and covered letters compared, with the four studies cited
+(Lesson 5.1); and the two lip positions taught in iqlāb and ikhfāʾ shafawī (Lesson 4.6). The palate diagrams follow
+the classical descriptions and are labelled schematic. For ḍād only the classical description (the edge of the tongue
+at the molars) is drawn; the front of the tongue, on which teachers differ, carries a Teacher note.
+
+Limits: the studies recorded everyday speech in spoken dialects, from one to eight speakers; no imaging study of
+recitation in the reading of Ḥafṣ was found. The drawings show the pattern the studies share, not measurements.
+
 ### 5.3 Rulings re-checked in the final review
 
 The following were checked against the established position for Ḥafṣ by al-Shāṭibiyyah. All were found to be stated
@@ -315,10 +346,10 @@ and no ruling of fiqh.
 | F2: Arabic text nodes set in a fallback font (checked in Chromium) | 0 | 0 | 0 |
 | V1: raster images | 0 | 0 | 0 |
 | N1: numbered marks without a note | 0 | 0 | 0 |
-| B1: bookmarks / B2: titles equal to heading texts | 71, all match | 86, all match | 14, all match |
+| B1: bookmarks / B2: titles equal to heading texts | 72, all match | 87, all match | 14, all match |
 | Internal links | 66 | 72 | 13 |
 | Tagged PDF, language set, opens with bookmarks, shows document title | yes | yes | yes |
-| File size | 3.7 MB | 4.6 MB | 0.7 MB |
+| File size | 3.8 MB | 4.7 MB | 0.8 MB |
 
 **Visual review.** During production, every page of all three books was rendered with PDFium and reviewed on contact
 sheets for layout, Arabic shaping and mark position. Sample pages were also rendered with Poppler, as a check that
@@ -398,16 +429,18 @@ marked finished: the tongue map gave the tip four points instead of five (5.2), 
 touched the Arabic names below them (section 6), and the colours of the letter pairs let two heavy letters read as
 light (5.2). A full proofread of the Student Edition then found sixteen more, one of them a misleading figure (5.2a),
 and a check of every answer, the teacher's pages and the Quick Reference found fourteen small ones (5.2b); all are
-fixed. Other errors may remain, and no one trained in tajwīd has yet read the books.
+fixed. The figures were then made legible at print size (5.2c) and checked against imaging studies, which corrected
+the shape of the tongue in the covered letters (5.2d). Other errors may remain, and no one trained in tajwīd has yet
+read the books.
 
 | Criterion | Weight | Evidence | Score |
 |---|---|---|---|
 | Scholarly and Qur'anic accuracy | 35 | All Qur'anic text verified by machine against two witnesses at every build (section 4): the strongest part of the project. The rulings are the established position for Ḥafṣ by al-Shāṭibiyyah, with differences of opinion labelled and corrections logged (section 5). No invented quotation, reference or verse number. **But the rulings were checked mostly against secondary sources and summaries published online, not against the classical works themselves, and no qualified teacher has reviewed them.** | 31 |
 | Educational methodology | 25 | A stated objective for each lesson. A sequence from sound to letter to rule to verse. Worked verse examples. 60 exercises at five levels. Reviews with self-checks and 26 mistake boxes. Masterclasses on six sūrahs. A final assessment with a progress record. For the teacher: plans, a placement diagnostic and a rubric. **Tajwīd is learned by ear, and there is no audio, so on its own, for self-study, the book is weak. It works as a classroom book with a teacher, as it says, but it has not been tried with learners.** | 21 |
-| Visual teaching quality | 20 | 30 figures, all vector, in one style: the anatomy on one section of the head and one arch of teeth, the letter pairs in one visual key with heavy and light in the colours of the marked text, and seven decision trees. **The diagrams are drawn by code, not by a professional anatomical illustrator. Some details of the throat panels are small at print size, the key (a wave for voice, arrowheads for narrowing) has to be learned, and no learner has tested the figures.** | 16 |
+| Visual teaching quality | 20 | 34 figures, all vector, in one style: the anatomy on one section of the head and one arch of teeth, the letter pairs in one visual key with heavy and light in the colours of the marked text, palate diagrams for each makhraj of the tongue, and seven decision trees. The tongue shapes of the heavy letters and of ḥāʾ and ʿayn follow imaging studies (5.2d), and every label prints at 6 pt or more except the figures in the round markers. **The diagrams are drawn by code, not by a professional anatomical illustrator; the studies behind them recorded everyday speech, not recitation; the key (a wave for voice, arrowheads for narrowing) has to be learned; and no learner has tested the figures.** | 17 |
 | Typography and design | 15 | One design system (petrol, emerald, ivory, muted gold, charcoal). Amiri Quran for the Qur'an, with optical sizes for the English text. No overflow, no fallback fonts, vector only, clickable navigation. **No printed proof yet. Every figure label was measured at print size and the small ones enlarged (5.2c); captions are about 7 pt, and a few pages end with a quarter of the page blank.** | 13 |
 | Technical quality and maintainability | 5 | A reproducible build, 15 publication checks at every build, documented editing rules, and provenance and checksums for all data. | 5 |
-| **Total** | 100 | | **86** |
+| **Total** | 100 | | **87** |
 
 What would bring the score to 95 or more:
 

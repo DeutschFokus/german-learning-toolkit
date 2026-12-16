@@ -10,8 +10,8 @@ a qualified teacher and a printed proof. See "Remaining tasks" below and section
 
 | Deliverable (§19) | State | Where |
 |---|---|---|
-| 1. Student Edition | Done, 88 pages | `release/Tajwid-Master-Handbook-Student-Edition.pdf` |
-| 2. Teacher Edition | Done, 111 pages | `release/Tajwid-Master-Handbook-Teacher-Edition.pdf` |
+| 1. Student Edition | Done, 90 pages | `release/Tajwid-Master-Handbook-Student-Edition.pdf` |
+| 2. Teacher Edition | Done, 113 pages | `release/Tajwid-Master-Handbook-Teacher-Edition.pdf` |
 | 3. Quick Reference Guide | Done, 14 pages | `release/Tajwid-Quick-Reference-Guide.pdf` |
 | 4. Editable source project | Done | this directory; how to build and edit it is in `README.md` |
 | 5. QA report | Done | `docs/QA-REPORT.md`, `docs/verified-references.md` |
@@ -36,11 +36,12 @@ The Teacher Edition is built from the same source, with these additions:
 The Quick Reference has 13 cards.
 
 **Qur'anic text.** All Qur'anic text comes from the Tanzil Uthmani 1.1 text, which agrees with two witnesses in all 6236
-verses. 300, 369 and 48 printed elements are checked at every build: 183 distinct verses from 73 sūrahs. Rule marks are
+verses. 299, 368 and 48 printed elements are checked at every build: 183 distinct verses from 73 sūrahs. Rule marks are
 confirmed by an analyser, or reviewed by hand with reasons.
 
-**Figures.** 30 vector figures, generated from `scripts/figures.py`. The anatomical figures of Part II come from
-`scripts/figures_makharij.py` and `scripts/figures_pairs.py`. The side views are drawn on one master section of the
+**Figures.** 34 vector figures, generated from `scripts/figures.py`. The anatomical figures come from
+`scripts/figures_makharij.py`, `scripts/figures_pairs.py` and `scripts/figures_palate.py`; the tongue shapes of the heavy
+letters and of ḥāʾ and ʿayn follow imaging studies of Arabic speakers (`docs/figure-evidence.md`). The side views are drawn on one master section of the
 mouth and throat (`scripts/anatomy.py`); the two views from above share one drawing of the upper teeth:
 
 - the five regions and the seventeen points, with the front of the mouth enlarged;
@@ -48,6 +49,8 @@ mouth and throat (`scripts/anatomy.py`); the two views from above share one draw
 - the upper teeth from above with their classical names;
 - ghunnah: nūn and mīm with the soft palate lowered and the voice passing through the nose;
 - iẓhār and ikhfāʾ side by side: the tongue tip on the gum, or held off it while the ghunnah sounds;
+- where the tongue touches the palate for each makhraj of the middle and front of the tongue;
+- light, raised and covered letters compared (sīn, khāʾ, ṣād), and the two lip positions taught in iqlāb;
 - 9 pairs of letters that are often confused, with the point numbered, heavy and light in the book's brown and blue,
   the light partner's tongue dashed, and breath and voice drawn differently.
 
@@ -78,6 +81,11 @@ The other figures:
 
 **Proofreading.** Every page of the three books has been read again as text and against its figures, and all 155 printed answers checked against their questions and verses. Thirty problems were found and fixed, one of them a misleading figure; none was a wrong answer (QA report, 5.2a and 5.2b).
 
+**Figures checked against evidence.** Every label was measured at print size and the small ones enlarged. The tongue
+shapes were then checked against four imaging studies of Arabic speakers (MRI, ultrasound, endoscopy): the covered
+letters were redrawn with the middle of the tongue lowered and the back raised and drawn back, ḥāʾ and ʿayn with the
+epiglottis drawn back, and palate diagrams were added (QA report, 5.2c and 5.2d; `docs/figure-evidence.md`).
+
 ## Important decisions
 
 | Decision | Reason |
@@ -90,10 +98,10 @@ The other figures:
 | Rule marks sit under the word, in colour and always with a label: a rule name, or a number keyed to a note | They never touch the Qur'anic letters, and they stay readable in greyscale and for colour-blind readers |
 | Answers print only in the Teacher Edition, from the same source file | Students practise without the key, and the two editions cannot drift apart |
 | Pages are set explicitly, and an overflowing page is a validation error (L1) | Every page is designed, rather than flowed text that might break badly |
-| The Student Edition has 88 pages, above the 60–85 guide | The brief's required scope needs 73 teaching pages. The other 15 are the cover, front matter, part openers and reference pages. Nothing was added to fill space. |
+| The Student Edition has 90 pages, above the 60–85 guide | The brief's required scope needs 75 teaching pages. The other 15 are the cover, front matter, part openers and reference pages. Nothing was added to fill space. |
 | Static font instances, named Handbook Serif | Chromium embeds variable fonts as Type 3. The Source Serif 4 binaries reserve the name "Source" (`fonts/README.md`). |
 | The output is vector only | Sharp at any print resolution, with smaller files |
-| Classical works are cited without line, page or ḥadīth numbers; no web articles are cited | No reference is given that cannot be checked against a named edition (the brief forbids fabricated references) |
+| Classical works are cited without line, page or ḥadīth numbers; the imaging studies behind the figures are cited by author, year and venue; no web articles are cited in the books | No reference is given that cannot be checked against a named edition (the brief forbids fabricated references) |
 | Anatomical figures are sections of the mouth and throat seen through a window, drawn from landmarks with adult proportions. No face, head outline or figure of a person is drawn. | Required by the brief. One master drawing keeps the figures consistent with each other. |
 | tanzil.net was not reached directly, and network access was not requested | The text agrees with two independent witnesses. A direct checksum comparison is listed as a review step. |
 | The book text is licensed under the repository's MIT licence until the owner decides otherwise | The licence of the book text is the owner's decision |
@@ -115,7 +123,7 @@ These need a person. The details are in section 8 of `docs/QA-REPORT.md`.
 4. **Licence.** Decide the licence of the book text.
 5. **Audio and a classroom trial.** Audio models recorded by a qualified reciter, and a short trial with real
    learners. With tasks 1 and 3, these are what the books need to reach the brief's target of 95; the self-assessment,
-   set as an outside reviewer would set it, is 86 (QA report, section 7).
+   set as an outside reviewer would set it, is 87 (QA report, section 7).
 6. **Optional work:**
    - a pass by a professional illustrator over the anatomical figures;
    - validation against PDF/UA, if the books must meet an accessibility standard.

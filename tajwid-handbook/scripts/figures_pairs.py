@@ -3,16 +3,19 @@
 
   ghunnah   nūn and mīm with the soft palate lowered: the voice passes through the nose (2.5)
   pair-*    eight of the nine letter pairs of Lesson 2.6; qāf and kāf is drawn in figures_makharij.py
+  heaviness sīn, khāʾ and ṣād: light, raised, raised and covered (5.1)
+  lips-ikhfa the two lip positions taught in iqlāb and ikhfāʾ shafawī (4.6)
 
 What the panels show, the same way in every pair:
   a numbered badge     the point of articulation, numbered as on the map of Lesson 2.1
   brown and blue       a heavy and a light letter, the colours of the marked text throughout the book
-  a dashed tongue      the tongue of the light partner, where raising the body (iṭbāq) is the difference
+  a dashed tongue      the tongue of the light partner, where the shape of the whole tongue (iṭbāq) is the difference
   a dashed arrow       breath without voice; a wavy arrow: voice
   the vocal folds      drawn apart for breath, together for voice and for the catch of hamzah
 
-The descriptions under the panels are the verified texts of the earlier pair figures; the ṭāʾ text
-was reworded in the proofread (QA report 5.2a) to say that the palate closes over the raised tongue.
+The heavy pairs show the whole tongue and the upper throat, because that is where heavy and light differ:
+the tongue shapes follow imaging studies of Arabic speakers (docs/figure-evidence.md), and their texts were
+rewritten to match. The other descriptions are the verified texts of the earlier pair figures.
 Called from figures.main(). Arabic is set from Unicode text in Amiri; nothing is drawn as artwork.
 """
 from __future__ import annotations
@@ -137,34 +140,51 @@ def folds(pose, col):
 
 # ------------------------------------------------------------------ 2.6 the tongue pairs
 TONGUE_CROP = cm_crop(-0.9, -2.4, 4.4, 1.05)    # the front of the mouth, close enough to read the tip
+WHOLE_CROP = cm_crop(-1.05, -2.75, 7.9, 2.75)   # the whole tongue and the upper throat: heavy against light
+
+
+def throat_note(v, label, at):
+    """An italic label on the tongue root, with a leader to the upper throat at `at` (cm)."""
+    tx, ty = v(6.45, 1.75)
+    ax, ay = v(*at)
+    return (italic(tx, ty, label, 10.5, ON_TONGUE, "end")
+            + leader([(tx + 2, ty - 4), (ax - 1, ay + 2)], ON_TONGUE, .8, .9)
+            + f'<circle cx="{ax}" cy="{ay}" r="1.6" fill="{ON_TONGUE}"/>')
 
 
 def tongue_pair(name, alt, left, right):
     """Two panels: the first letter of the pair on the right, as Arabic reads.
 
     Each side: letter, name, n (point), col, pose, at (cm of the badge) and desc; optionally ghost (a pose),
-    ghost_label, low (label the low body), raised (label the raised body), side (ḍād: ring and note)."""
+    ghost_label, light / heavy (label the shape of the whole tongue; either one shows the whole tongue and the
+    upper throat), side (ḍād: ring and note)."""
     fid = name.replace("pair-", "p").replace("-", "")
     pw, gap, ty0 = 245, 30, 46   # room under the title for the tails of the letters
+    crop = WHOLE_CROP if any(p.get("heavy") or p.get("light") for p in (left, right)) else TONGUE_CROP
     body = [f"<defs>{glow_defs(fid, sorted({glow_tone(left['col']), glow_tone(right['col'])}))}</defs>"]
     bottom = 0
     for i, p in enumerate((left, right)):
-        v = View(TONGUE_CROP, i * (pw + gap), ty0, pw)
+        v = View(crop, i * (pw + gap), ty0, pw)
         over = ghost_tongue(p["ghost"]) if p.get("ghost") else ""
         gx, gy = A.P(*p["at"])
         over += f'<circle cx="{gx}" cy="{gy}" r="15" fill="url(#{fid}-gl-{glow_tone(p["col"]).strip("#")})"/>'
         body.append(v.wrap(A.section(f"{fid}{i}", "natural", tongue=p["pose"], over=over), f"{fid}-c{i}", r=8))
-        if p.get("raised"):
-            x, y = v(2.95, -0.62)
-            body.append(italic(x, y, "body raised (iṭbāq)", 10.5, ON_TONGUE, "middle"))
-        if p.get("low"):
-            x, y = v(2.95, -0.62)
-            body.append(italic(x, y, "body low and flat", 10.5, ON_TONGUE, "middle"))
+        if p.get("heavy"):      # the three differences the imaging studies agree on
+            if not p.get("side"):
+                x, y = v(2.75, -0.42)
+                body.append(italic(x, y, "middle low", 10.5, ON_TONGUE, "middle"))
+            x, y = v(5.2, -0.8)
+            body.append(italic(x, y, "back raised", 10.5, ON_TONGUE, "middle"))
+            body.append(throat_note(v, "throat narrowed", (7.3, 0.62)))
+        if p.get("light"):
+            x, y = v(5.2, -0.55)
+            body.append(italic(x, y, "back low", 10.5, ON_TONGUE, "middle"))
+            body.append(throat_note(v, "throat open", (7.0, 0.62)))
         if p.get("side"):
             rx, ry = v(3.3, -1.62)
             body.append(ring(rx, ry, p["col"], 9) + text(rx, ry + 3.3, str(p["n"]), 8.8, p["col"], "middle", 700))
-            x, y = v(3.05, -0.92)
-            body.append(italic(x, y, "sides press", 10.5, ON_TONGUE, "middle")
+            x, y = v(2.75, -0.62)
+            body.append(italic(x, y, "edges at", 10.5, ON_TONGUE, "middle")
                         + italic(x, y + 13, "the upper molars", 10.5, ON_TONGUE, "middle"))
         else:
             mx, my = v(*p["at"])                        # the contact point itself stays visible:
@@ -188,13 +208,15 @@ LEVEL = {2: (6.11, 5.5), 3: (7.06, 2.2), 4: (6.86, -0.3)}          # centre of e
 BADGE_AT = {2: (7.05, 5.5), 3: (7.78, 2.2), 4: (7.9, -0.3)}       # the badge, in the tissue behind the airway
 WALL_AT = {2: 6.62, 3: 7.42, 4: 7.64}                              # the back of the airway at each depth (cm)
 FLOW_LOW = [(6.11, 6.03), (6.11, 5.5), (6.28, 4.85), (6.6, 4.15), (6.85, 3.3), (7.06, 2.2), (7.08, 1.5)]
+FLOW_DEEP = [(6.11, 6.03), (6.11, 5.5), (6.28, 4.85), (6.62, 4.15), (6.95, 3.35), (7.15, 2.75), (7.27, 2.2),
+             (7.2, 1.5)]   # ḥāʾ and ʿayn: through the slit between the tipped-back epiglottis and the back wall
 FLOW_HIGH = [(7.16, 2.08), (7.15, 1.0), (7.08, 0.2), (6.9, -0.32), (6.66, -0.9), (6.2, -1.36), (5.6, -1.6),
              (4.95, -1.72), (4.5, -1.77)]
 
 
-def squeeze(v, y, col):
+def squeeze(v, y, col, front=6.84, back=7.34):
     """The middle of the throat narrowing at depth y (cm): two heads pointing in from the walls."""
-    (fx, fy), (bx, by) = v(6.84, y), v(7.34, y)
+    (fx, fy), (bx, by) = v(front, y), v(back, y)
     return head(fx + 7, fy, 0, col, 7) + head(bx - 7, by, math.pi, col, 7)
 
 
@@ -224,10 +246,11 @@ def throat_pair(name, alt, left, right):
             body.append(f'<path d="M{x},{y0} V{y1 + 1.5}" stroke="{col}" stroke-width="1.3" stroke-dasharray="4 3"/>'
                         f'<path d="M{x - 7},{y1} h14" stroke="{col}" stroke-width="2.4" stroke-linecap="round"/>')
         else:
-            pts_ = FLOW_LOW if p["crop"] == THROAT_LOW else FLOW_HIGH
+            deep = p.get("tongue") == "pharyngeal"
+            pts_ = (FLOW_DEEP if deep else FLOW_LOW) if p["crop"] == THROAT_LOW else FLOW_HIGH
             body.append(airflow(v, pts_, col, p["flow"] == "voice"))
-        if p.get("squeeze"):
-            body.append(squeeze(v, LEVEL[n][1], col))
+        if p.get("squeeze"):   # with the epiglottis tipped back, the narrowing is the slit behind it
+            body.append(squeeze(v, LEVEL[n][1], col, *((6.87, 7.5) if p.get("tongue") == "pharyngeal" else ())))
         # the depth, numbered as in Lesson 2.2
         wx, wy = v(WALL_AT[n], LEVEL[n][1])
         bx, by = v(*BADGE_AT[n])
@@ -244,25 +267,25 @@ def throat_pair(name, alt, left, right):
 
 def fig_pairs():
     tongue_pair(
-        "pair-ta-taa", "Ṭāʾ and tāʾ: the same tip contact; for ṭāʾ the body of the tongue is raised",
-        {"letter": "ت", "name": "Tāʾ", "n": 12, "col": QUALITY["Tāʾ"], "pose": "ta", "at": (0.82, -0.9), "low": True,
-         "desc": "Tip at the roots of the upper incisors. Tongue body low and flat: light. A little breath follows the release."},
-        {"letter": "ط", "name": "Ṭāʾ", "n": 12, "col": QUALITY["Ṭāʾ"], "pose": "ta_heavy", "at": (0.82, -0.9), "raised": True,
+        "pair-ta-taa", "Ṭāʾ and tāʾ: the same tip contact; for ṭāʾ the middle of the tongue sinks and the back rises and draws back",
+        {"letter": "ت", "name": "Tāʾ", "n": 12, "col": QUALITY["Tāʾ"], "pose": "ta", "at": (0.82, -0.9), "light": True,
+         "desc": "Tip at the roots of the upper incisors. Back of the tongue low, throat open: light. A little breath follows the release."},
+        {"letter": "ط", "name": "Ṭāʾ", "n": 12, "col": QUALITY["Ṭāʾ"], "pose": "ta_heavy", "at": (0.82, -0.9), "heavy": True,
          "ghost": "ta", "ghost_label": "tongue of tāʾ",
-         "desc": "Same tip contact as tāʾ, but the middle and back of the tongue rise and the palate closes over them (iṭbāq): the heaviest letter."})
+         "desc": "Same tip as tāʾ. The middle of the tongue sinks while the back rises and draws back towards the throat (iṭbāq): the heaviest letter."})
     tongue_pair(
-        "pair-sad-sin", "Ṣād and sīn: the same tip and whistle; for ṣād the body of the tongue is raised",
-        {"letter": "س", "name": "Sīn", "n": 13, "col": QUALITY["Sīn"], "pose": "sin", "at": (0.62, 0.06), "low": True,
-         "desc": "Tip close to the lower incisors; air whistles through a narrow channel. Tongue body flat: light, breathy hiss."},
-        {"letter": "ص", "name": "Ṣād", "n": 13, "col": QUALITY["Ṣād"], "pose": "sad", "at": (0.62, 0.06), "raised": True,
+        "pair-sad-sin", "Ṣād and sīn: the same tip and whistle; for ṣād the tongue is hollowed, its back raised and drawn back",
+        {"letter": "س", "name": "Sīn", "n": 13, "col": QUALITY["Sīn"], "pose": "sin", "at": (0.62, 0.06), "light": True,
+         "desc": "Tip close to the lower incisors; air whistles through a narrow channel. Back low, throat open: light, breathy hiss."},
+        {"letter": "ص", "name": "Ṣād", "n": 13, "col": QUALITY["Ṣād"], "pose": "sad", "at": (0.62, 0.06), "heavy": True,
          "ghost": "sin", "ghost_label": "tongue of sīn",
-         "desc": "Same tip and whistle as sīn, but the tongue body rises like a spoon toward the palate: deep, full ṣafīr."})
+         "desc": "Same tip and whistle as sīn, but the tongue is hollowed like a spoon: middle low, back raised and drawn back (iṭbāq). Deep, full ṣafīr."})
     tongue_pair(
         "pair-dad-zha", "Ḍād and ẓāʾ: the sides of the tongue at the upper molars, or the tip at the upper incisors",
-        {"letter": "ظ", "name": "Ẓāʾ", "n": 14, "col": QUALITY["Ẓāʾ"], "pose": "zha", "at": (0.2, 0.02),
-         "desc": "Tip at the edges of the upper incisors (as dhāl) with the tongue body raised: heavy, continuous friction."},
-        {"letter": "ض", "name": "Ḍād", "n": 8, "col": QUALITY["Ḍād"], "pose": "dad", "at": (3.3, -1.66), "side": True,
-         "desc": "Side(s) of the tongue press the upper molars (see tongue map); tip stays behind the teeth. Heavy, with istiṭālah."})
+        {"letter": "ظ", "name": "Ẓāʾ", "n": 14, "col": QUALITY["Ẓāʾ"], "pose": "zha", "at": (0.2, 0.02), "heavy": True,
+         "desc": "Tip at the edges of the upper incisors (as dhāl); middle low, back raised and drawn back: heavy, continuous friction."},
+        {"letter": "ض", "name": "Ḍād", "n": 8, "col": QUALITY["Ḍād"], "pose": "dad", "at": (3.3, -1.66), "side": True, "heavy": True,
+         "desc": "Edge(s) of the tongue at the upper molars, left, right or both (palate figure); back raised and drawn back. Heavy, with istiṭālah."})
     tongue_pair(
         "pair-dhal-zay", "Dhāl and zāy: the tip at the upper incisors, or close to the lower incisors",
         {"letter": "ز", "name": "Zāy", "n": 13, "col": QUALITY["Zāy"], "pose": "sin", "at": (0.62, 0.06),
@@ -281,7 +304,7 @@ def fig_pairs():
          "notes": [(4.55, 5.0, "breath", "start"), (4.55, 5.3, "through open", "start"), (4.55, 5.6, "folds", "start")],
          "desc": "Deepest throat. Breath passes freely through open vocal folds; soft and airy, no squeezing."},
         {"letter": "ح", "name": "Ḥāʾ", "n": 3, "col": QUALITY["Ḥāʾ"], "crop": THROAT_LOW, "folds": "open", "flow": "breath",
-         "squeeze": True, "notes": [(4.55, 5.0, "breath", "start")],
+         "squeeze": True, "tongue": "pharyngeal", "notes": [(4.55, 5.0, "breath", "start")],
          "desc": "Middle throat narrows; strong smooth friction, still voiceless. Never scratchy like khāʾ."})
     throat_pair(
         "pair-ayn-hamzah", "ʿAyn and hamzah: the middle of the throat squeezed with voice, or the folds closed",
@@ -289,7 +312,7 @@ def fig_pairs():
          "notes": [(4.55, 5.0, "folds closed,", "start"), (4.55, 5.3, "then released", "start")],
          "desc": "Vocal folds close fully, then release cleanly: a crisp catch (shiddah). Nothing is squeezed above it."},
         {"letter": "ع", "name": "ʿAyn", "n": 3, "col": QUALITY["ʿAyn"], "crop": THROAT_LOW, "folds": "closed", "flow": "voice",
-         "squeeze": True, "notes": [(4.55, 5.0, "voice", "start")],
+         "squeeze": True, "tongue": "pharyngeal", "notes": [(4.55, 5.0, "voice", "start")],
          "desc": "Middle throat squeezes while the voice continues (tawassuṭ): a tight, voiced sound, not a plain vowel."})
     throat_pair(
         "pair-kha-ghayn", "Khāʾ and ghayn: the same place under the uvula, without voice or with it",
@@ -402,3 +425,83 @@ def fig_ikhfa():
           [(REG["lisan"], (1.0, -1.08), ("no contact", "at the gum"))])),
         (_ring_sample, "where the tip would touch the gum"), crop=IKHFA_CROP, flow_pts=IKHFA_FLOW, whole=False,
         pw=155, gap=20, narrow=True)
+
+
+# ------------------------------------------------------------------ 5.1 light, raised, raised and covered
+def fig_heaviness():
+    """Sīn, khāʾ and ṣād on the whole section: istifāl, istiʿlāʾ, and istiʿlāʾ with iṭbāq.
+
+    Against the light letter, the raised letters lift the back of the tongue towards the soft palate and
+    the uvula; the covered letters also pull the root back, narrowing the upper throat, and lower the middle,
+    so the tongue is hollowed under the palate (imaging studies in docs/figure-evidence.md). Sīn is dashed
+    on the other two panels."""
+    fid = "hv"
+    pw, gap, ty0 = 245, 24, 46
+    panels = [
+        {"letter": "س", "name": "Sīn", "tag": "· light", "col": LIGHT, "pose": "sin", "light": True,
+         "desc": "Light (istifāl): the back of the tongue stays low and the throat open; the sound is thin and clear."},
+        {"letter": "خ", "name": "Khāʾ", "tag": "· raised", "col": HEAVY, "pose": "kha", "ghost": "sin", "raised": True,
+         "desc": "Raised (istiʿlāʾ): the back of the tongue rises high towards the soft palate and the uvula. Qāf and ghayn are raised too."},
+        {"letter": "ص", "name": "Ṣād", "tag": "· raised and covered", "col": HEAVY, "pose": "sad", "ghost": "sin", "heavy": True,
+         "desc": "Raised and covered (iṭbāq): the back rises and draws back, narrowing the upper throat, and the middle sinks under the palate. Also ḍād, ṭāʾ and ẓāʾ: the heaviest letters."},
+    ]
+    body = [f"<defs>{glow_defs(fid, sorted({glow_tone(LIGHT), glow_tone(HEAVY)}))}</defs>"]
+    bottom = 0
+    for i, p in enumerate(panels):
+        v = View(WHOLE_CROP, i * (pw + gap), ty0, pw)
+        over = ghost_tongue(p["ghost"]) if p.get("ghost") else ""
+        body.append(v.wrap(A.section(f"{fid}{i}", "natural", tongue=p["pose"], over=over), f"{fid}-c{i}", r=8))
+        if p.get("light"):
+            x, y = v(5.2, -0.55)
+            body.append(italic(x, y, "back low", 10.5, ON_TONGUE, "middle"))
+            body.append(throat_note(v, "throat open", (7.0, 0.62)))
+        if p.get("raised"):
+            x, y = v(5.0, -0.9)
+            body.append(italic(x, y, "back raised", 10.5, ON_TONGUE, "middle"))
+        if p.get("heavy"):
+            x, y = v(2.75, -0.42)
+            body.append(italic(x, y, "middle low", 10.5, ON_TONGUE, "middle"))
+            x, y = v(5.2, -0.8)
+            body.append(italic(x, y, "back raised", 10.5, ON_TONGUE, "middle"))
+            body.append(throat_note(v, "throat narrowed", (7.3, 0.62)))
+        body.append(title(v.bx, p["letter"], p["name"], p["tag"], p["col"]))
+        txt, last = describe(v.bx, ty0 + v.bh + 20, p["desc"], pw - 4)
+        body.append(txt)
+        bottom = max(bottom, last + 8)
+    body.append(legend(2 * pw + gap, 24, "tongue of sīn"))     # beside the short middle title
+    save("heaviness", svg(3 * pw + 2 * gap, round(bottom), "".join(body),
+                          "Light, raised, and raised and covered: sīn, khāʾ and ṣād on the whole section"))
+
+
+# ------------------------------------------------------------------ 4.6 the lips in iqlāb and ikhfāʾ shafawī
+LIPS_CROP = cm_crop(-1.6, -1.55, 2.35, 1.65)     # the lips and the front teeth
+
+
+def fig_lips():
+    """The two ways the lips are taught for iqlāb and ikhfāʾ shafawī: closed lightly, or a hair's gap.
+    The soft palate is lowered in both (the ghunnah sounds through the nose); only the lips differ."""
+    fid = "lp"
+    pw, gap, ty0 = 155, 20, 32
+    panels = [("Closed lightly", "closed", "lips touch", (-0.4, 0.255)),
+              ("A hair's gap", "gap", "hair's gap", (-0.4, 0.255))]
+    body = []
+    bottom = 0
+    for i, (name, lips, note, at) in enumerate(panels):
+        v = View(LIPS_CROP, i * (pw + gap), ty0, pw)
+        slit = ""
+        if lips == "gap":    # the air between the lips, drawn white so the gap reads at print size
+            slit = (f'<path d="{A.cm([(-1.22, 0.245), (-1.0, 0.215), (-0.5, 0.235), (-0.14, 0.2), (-0.14, 0.31), (-0.5, 0.318), (-1.0, 0.312), (-1.22, 0.3)], k=.6)}" '
+                    f'fill="#FFFFFF"/>')
+        body.append(v.wrap(A.section(f"{fid}{i}", "natural", tongue="rest", velum="down", lips=lips, over=slit),
+                           f"{fid}-c{i}", r=8))
+        mx, my = v(*at)
+        tx, ty = v(0.35, 1.4)
+        body.append(leader([(mx + 1, my + 1.5), (tx - 2, ty - 9)], ON_TONGUE, .8, .9)
+                    + f'<circle cx="{mx}" cy="{my}" r="1.6" fill="{ON_TONGUE}"/>'
+                    + italic(tx, ty, note, 10.5, ON_TONGUE, "middle"))
+        body.append(name_tag(v.bx + 1, 20, name, ""))
+        bottom = max(bottom, ty0 + v.bh)
+    y = bottom + 16
+    body.append(wave_sample(2, y - 4, REG["khayshum"]) + text(34, y, "in both: the ghunnah, through the nose", 11, MUTED))
+    save("lips-ikhfa", svg(2 * pw + gap, round(y + 6), "".join(body),
+                           "Iqlāb and ikhfāʾ shafawī: the lips closed lightly, or with a hair's gap"))

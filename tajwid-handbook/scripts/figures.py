@@ -447,6 +447,10 @@ def main():
     PR.fig_ikhfa()
     PR.fig_ghunnah_col()
     PR.fig_pairs()
+    PR.fig_heaviness()
+    PR.fig_lips()
+    import figures_palate as PL
+    PL.fig_palate()
     M.fig_teeth_arch()
     fig_qalqalah()
     fig_madd_timeline()
