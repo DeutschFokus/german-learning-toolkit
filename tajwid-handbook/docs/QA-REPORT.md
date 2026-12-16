@@ -32,8 +32,9 @@ What a machine cannot prove are the rulings and how they are taught.
   coverage review against a second handbook (5.4).
 - **Section 8** lists the points a qualified teacher should confirm before the books are used in class.
 
-The self-assessment (section 7) is **94 / 100**, below the target of 95. The missing points depend on that review, a
-classroom trial and a printed proof. None of these can be done inside this project.
+The self-assessment (section 7) is **86 / 100**, set as an outside reviewer would set it, below the target of 95. The
+missing points depend on a review by a qualified teacher, audio, a classroom trial and a printed proof. None of these
+can be done inside this project.
 
 ## 2. Deliverables (brief §19)
 
@@ -316,17 +317,30 @@ use gradients and clipping but no patterns or filters.
 
 ## 7. Self-assessment (brief §18)
 
+These scores are set as an outside reviewer would set them, taking nothing on the author's word. Earlier versions of
+this section gave 93, then 94. The scores were lowered because three errors came to light late, in books already
+marked finished: the tongue map gave the tip four points instead of five (5.2), the letter pairs of the throat figure
+touched the Arabic names below them (section 6), and the colours of the letter pairs let two heavy letters read as
+light (5.2). Other errors may remain, and no one trained in tajwīd has yet read the books.
+
 | Criterion | Weight | Evidence | Score |
 |---|---|---|---|
-| Scholarly and Qur'anic accuracy | 35 | All Qur'anic text verified by machine against two witnesses (section 4). Rulings checked against the classical position, with corrections logged (section 5). Coverage checked against a second handbook and completed (5.4). Differences of opinion labelled. No invented quotation, reference or verse number. **Not yet reviewed by a qualified teacher.** | 33 |
-| Educational methodology | 25 | A stated objective for each lesson. A sequence from sound to letter to rule to verse. Worked verse examples. 60 exercises at five levels. Reviews with self-checks and 26 mistake boxes. Masterclasses on six sūrahs. A final assessment with a progress record. For the teacher: plans, a placement diagnostic and a rubric. **No audio, and not yet tried in class.** | 23 |
-| Visual teaching quality | 20 | 29 figures, all vector. All anatomical figures share one section of the head and one arch of teeth, and the letter pairs show place, heaviness, breath and voice in one visual key, with heavy and light in the same colours as the marked text. One colour code for rules, always with a label under the word: a rule name, or a number keyed to a note. Seven decision trees for the rules with several outcomes. **The anatomy is simplified for teaching, and the figures have not yet been tested with learners.** | 19 |
-| Typography and design | 15 | One design system (petrol, emerald, ivory, muted gold, charcoal). Amiri Quran for the Qur'an, with optical sizes for the English text. No overflow, no fallback fonts, vector only, clickable navigation. **No printed proof yet.** | 14 |
-| Technical quality and maintainability | 5 | A reproducible build, 15 publication checks, documented editing rules, and provenance and checksums for all data | 5 |
-| **Total** | 100 | | **94** |
+| Scholarly and Qur'anic accuracy | 35 | All Qur'anic text verified by machine against two witnesses at every build (section 4): the strongest part of the project. The rulings are the established position for Ḥafṣ by al-Shāṭibiyyah, with differences of opinion labelled and corrections logged (section 5). No invented quotation, reference or verse number. **But the rulings were checked mostly against secondary sources and summaries published online, not against the classical works themselves, and no qualified teacher has reviewed them.** | 31 |
+| Educational methodology | 25 | A stated objective for each lesson. A sequence from sound to letter to rule to verse. Worked verse examples. 60 exercises at five levels. Reviews with self-checks and 26 mistake boxes. Masterclasses on six sūrahs. A final assessment with a progress record. For the teacher: plans, a placement diagnostic and a rubric. **Tajwīd is learned by ear, and there is no audio, so on its own, for self-study, the book is weak. It works as a classroom book with a teacher, as it says, but it has not been tried with learners.** | 21 |
+| Visual teaching quality | 20 | 29 figures, all vector, in one style: the anatomy on one section of the head and one arch of teeth, the letter pairs in one visual key with heavy and light in the colours of the marked text, and seven decision trees. **The diagrams are drawn by code, not by a professional anatomical illustrator. Some details of the throat panels are small at print size, the key (a wave for voice, arrowheads for narrowing) has to be learned, and no learner has tested the figures.** | 16 |
+| Typography and design | 15 | One design system (petrol, emerald, ivory, muted gold, charcoal). Amiri Quran for the Qur'an, with optical sizes for the English text. No overflow, no fallback fonts, vector only, clickable navigation. **No printed proof yet. Some captions are about 7 pt, and a few pages end with a quarter of the page blank.** | 13 |
+| Technical quality and maintainability | 5 | A reproducible build, 15 publication checks at every build, documented editing rules, and provenance and checksums for all data. | 5 |
+| **Total** | 100 | | **86** |
 
-The target of 95 is within reach once two things have been done: a qualified teacher has reviewed the points in
-section 8, and a printed proof has been checked. Neither can be done inside this project.
+What would bring the score to 95 or more:
+
+- a qualified teacher, ideally one with an ijāzah, reading every lesson, not only the points in section 8;
+- audio recorded by a qualified reciter, to go with the lessons;
+- a short trial with real learners, and the revisions it brings;
+- a printed proof;
+- a pass by a professional illustrator over the anatomical figures.
+
+None of these can be done inside this project.
 
 ## 8. Matters requiring human review
 

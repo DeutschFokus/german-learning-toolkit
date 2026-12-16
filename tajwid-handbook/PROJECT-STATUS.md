@@ -1,6 +1,6 @@
 # Project status
 
-**Tajwīd Master Handbook, Edition 1.0** · status on 15 December 2026: **complete, awaiting human review**
+**Tajwīd Master Handbook, Edition 1.0** · status on 16 December 2026: **complete, awaiting human review**
 
 All six deliverables of the brief (§19) are built, validated and committed on the branch `claude/exciting-tesla-x4cjo6`.
 The current build has 0 errors and 0 warnings in all three books. Before publication, the books still need a review by
@@ -100,8 +100,8 @@ The other figures:
 
 These need a person. The details are in section 8 of `docs/QA-REPORT.md`.
 
-1. **Review by a qualified teacher.** A teacher of Ḥafṣ, ideally with an ijāzah, should review the 18 points listed in
-   the QA report. These include the degrees of tafkhīm, lip closure, the ḍād, the qalqalah levels, the special words,
+1. **Review by a qualified teacher.** A teacher of Ḥafṣ, ideally with an ijāzah, should read every lesson, and in
+   particular the 18 points listed in the QA report. These include the degrees of tafkhīm, lip closure, the ḍād, the qalqalah levels, the special words,
    the madd conventions, the constructed drills, the rulings on laḥn, the prostration of recitation and the table of
    the ten readers. Then adjust the text and the labels where the teacher decides
    differently.
@@ -110,10 +110,12 @@ These need a person. The details are in section 8 of `docs/QA-REPORT.md`.
 3. **Printed proof.** Check the colours, the hairline lattice of the openers, the legibility of the mark colours and
    the size of the Arabic on the chosen paper.
 4. **Licence.** Decide the licence of the book text.
-5. **Optional work:**
-   - validation against PDF/UA, if the books must meet an accessibility standard;
-   - a classroom trial with learners;
-   - audio models recorded by a qualified reciter, to go with the lessons.
+5. **Audio and a classroom trial.** Audio models recorded by a qualified reciter, and a short trial with real
+   learners. With tasks 1 and 3, these are what the books need to reach the brief's target of 95; the self-assessment,
+   set as an outside reviewer would set it, is 86 (QA report, section 7).
+6. **Optional work:**
+   - a pass by a professional illustrator over the anatomical figures;
+   - validation against PDF/UA, if the books must meet an accessibility standard.
 
 ## Resuming work
 
