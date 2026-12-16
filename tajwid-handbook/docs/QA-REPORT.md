@@ -32,7 +32,7 @@ What a machine cannot prove are the rulings and how they are taught.
   coverage review against a second handbook (5.4).
 - **Section 8** lists the points a qualified teacher should confirm before the books are used in class.
 
-The self-assessment (section 7) is **93 / 100**, below the target of 95. The missing points depend on that review, a
+The self-assessment (section 7) is **94 / 100**, below the target of 95. The missing points depend on that review, a
 classroom trial and a printed proof. None of these can be done inside this project.
 
 ## 2. Deliverables (brief §19)
@@ -137,6 +137,10 @@ Teaching content:
 - **Nūn-spectrum figure.** It said that ikhfāʾ and iqlāb "merge". It now shows what remains of the nūn in each rule.
 - **Tongue map.** Its label for the tip read "eleven letters, four points". The tip serves five points (10–14), and the
   redrawn map says so. The old map also coloured the ḍād band in the colour of the lips; the bands now use their own colours.
+- **Colours of the letter pairs.** Red and blue only told the two letters of a pair apart. As the heavy letter was red
+  in several pairs, a learner could read red as heavy, and then ẓāʾ and ghayn, which are heavy, stood in blue, and dhāl,
+  thāʾ, ḥāʾ and ʿayn, which are light, in red. The pairs, and qāf and kāf in Lesson 2.3, now use the book's colours for
+  heavy (brown) and light (blue), and the introduction of Lesson 2.6 says so.
 - **Decision trees.** Lesson 4.8 used the wrong tree. A duplicated hamzat al-waṣl tree was removed.
 - **Idghām kāmil and nāqiṣ.** Nāqiṣ with ي و; kāmil with ghunnah with ن م; kāmil without ghunnah with ل ر.
 - **Lām of a verb.** It also merges into a following lām, as in قُل لَّآ (6:50).
@@ -271,7 +275,8 @@ After the owner approved the look, the rest of Part II was redrawn on the same s
 ghunnah (2.5) and the eight remaining letter pairs (2.6). New poses were added to the section and checked against
 its landmarks: the tongue for nūn, tāʾ, ṭāʾ, sīn, ṣād, thāʾ, ẓāʾ, ḍād and khāʾ, closed lips, and the vocal folds open
 and closed. Each pair shows its point numbered as on the map. Where iṭbāq is the difference (ṭāʾ and tāʾ, ṣād and
-sīn), the light partner's tongue is dashed in the heavy panel. The throat pairs draw breath as a dashed arrow and voice
+sīn), the light partner's tongue is dashed in the heavy panel. Heavy letters are brown and light ones blue, as in the
+marked text. The throat pairs draw breath as a dashed arrow and voice
 as a wavy one, with the folds apart or together, and hamzah as a closure. Ḍād is marked with a dashed ring and a
 note, because its contact is at the sides of the tongue and a mid-line section cannot show it. The descriptions under
 the panels are the verified texts of the earlier figures, unchanged. The introduction of Lesson 2.6 now explains these
@@ -315,10 +320,10 @@ use gradients and clipping but no patterns or filters.
 |---|---|---|---|
 | Scholarly and Qur'anic accuracy | 35 | All Qur'anic text verified by machine against two witnesses (section 4). Rulings checked against the classical position, with corrections logged (section 5). Coverage checked against a second handbook and completed (5.4). Differences of opinion labelled. No invented quotation, reference or verse number. **Not yet reviewed by a qualified teacher.** | 33 |
 | Educational methodology | 25 | A stated objective for each lesson. A sequence from sound to letter to rule to verse. Worked verse examples. 60 exercises at five levels. Reviews with self-checks and 26 mistake boxes. Masterclasses on six sūrahs. A final assessment with a progress record. For the teacher: plans, a placement diagnostic and a rubric. **No audio, and not yet tried in class.** | 23 |
-| Visual teaching quality | 20 | 29 figures, all vector. All anatomical figures share one section of the head and one arch of teeth, and the letter pairs show place, heaviness, breath and voice in one visual key. One colour code for rules, always with a label under the word: a rule name, or a number keyed to a note. Seven decision trees for the rules with several outcomes. **The anatomy is simplified for teaching, and the figures have not yet been tested with learners.** | 18 |
+| Visual teaching quality | 20 | 29 figures, all vector. All anatomical figures share one section of the head and one arch of teeth, and the letter pairs show place, heaviness, breath and voice in one visual key, with heavy and light in the same colours as the marked text. One colour code for rules, always with a label under the word: a rule name, or a number keyed to a note. Seven decision trees for the rules with several outcomes. **The anatomy is simplified for teaching, and the figures have not yet been tested with learners.** | 19 |
 | Typography and design | 15 | One design system (petrol, emerald, ivory, muted gold, charcoal). Amiri Quran for the Qur'an, with optical sizes for the English text. No overflow, no fallback fonts, vector only, clickable navigation. **No printed proof yet.** | 14 |
 | Technical quality and maintainability | 5 | A reproducible build, 15 publication checks, documented editing rules, and provenance and checksums for all data | 5 |
-| **Total** | 100 | | **93** |
+| **Total** | 100 | | **94** |
 
 The target of 95 is within reach once two things have been done: a qualified teacher has reviewed the points in
 section 8, and a printed proof has been checked. Neither can be done inside this project.

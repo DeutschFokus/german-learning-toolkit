@@ -153,7 +153,8 @@ share one drawing of the upper teeth, `upper_arch()` in `figures_makharij.py`. A
 every gradient and clip-path id carries a prefix of its figure.
 
 The letter-pair panels follow one visual key, explained in the introduction of Lesson 2.6: a numbered badge is the
-point of articulation as numbered on the map, a dashed tongue is the light partner, a dashed arrow is breath and a
+point of articulation as numbered on the map, brown and blue are a heavy and a light letter (the colours of the
+marked text, `C["heavy"]` and `C["light"]`), a dashed tongue is the light partner, a dashed arrow is breath and a
 wavy arrow is voice. The descriptions under the panels are verified texts; change them only with a review.
 
 **Fonts.** Change weights or optical sizes in `FAMILIES` in `scripts/fonts.py`. Read `fonts/README.md` first:

@@ -14,7 +14,7 @@ from __future__ import annotations
 import math
 
 import anatomy as A
-from figures import INK, MUTED, PETROL, SERIF, artext, label_caps, save, svg, text
+from figures import C, INK, MUTED, PETROL, SERIF, artext, label_caps, save, svg, text
 
 REG = {"jawf": "#A6823F", "halq": "#2F67B1", "lisan": "#1C5A4B", "shafatan": "#C2185B", "khayshum": "#0E8790"}
 TINT = {"jawf": "#F4EBD6", "khayshum": "#D3ECEC", "halq": "#2F67B1"}
@@ -80,6 +80,11 @@ def glow_defs(fid, cols):
         f'<radialGradient id="{fid}-gl-{c.strip("#")}"><stop offset="0" stop-color="{c}" stop-opacity=".55"/>'
         f'<stop offset=".55" stop-color="{c}" stop-opacity=".22"/><stop offset="1" stop-color="{c}" stop-opacity="0"/></radialGradient>'
         for c in cols)
+
+
+def glow_tone(col):
+    """The colour of a contact glow: the dark brown of heavy letters turns muddy on the tongue, so it glows warmer."""
+    return {C["heavy"]: "#B07A45"}.get(col, col)
 
 
 def glow(fid, x, y, col, r):
@@ -534,9 +539,9 @@ def fig_teeth_arch():
 
 # ------------------------------------------------------------------ 2.3 qāf and kāf
 QAF_KAF = {  # contact centre (cm), point, colour, letter, name, description (kept from the verified pair figure)
-    "kaf": ((4.95, -2.0), 6, "#2F67B1", "ك", "Kāf",
+    "kaf": ((4.95, -2.0), 6, C["light"], "ك", "Kāf",
             "Contact a little further forward, where hard and soft palate meet. Lighter, with a slight breath (hams) on release."),
-    "qaf": ((6.38, -1.38), 5, "#B0313F", "ق", "Qāf",
+    "qaf": ((6.38, -1.38), 5, C["heavy"], "ق", "Qāf",
             "The deepest part of the tongue meets the soft palate. Back of tongue raised: full (heavy), no breath escapes."),
 }
 
@@ -561,13 +566,13 @@ def fig_qaf_kaf():
     free_end = next(i for i, q in enumerate(rest) if q == (5.8, 3.3))
     ghost = (f'<path d="{A.arc(rest, len(rest) - 1, free_end)}" fill="none" stroke="#5C656E" stroke-width="1.1" '
              f'stroke-dasharray="3 2.4" stroke-opacity=".75"/>')
-    body = [f'<defs>{glow_defs(fid, [QAF_KAF[k][2] for k in QAF_KAF])}</defs>']
+    body = [f'<defs>{glow_defs(fid, [glow_tone(QAF_KAF[k][2]) for k in QAF_KAF])}</defs>']
     H = 0
     for i, key in enumerate(("kaf", "qaf")):  # Arabic order: qāf, the first of the pair, on the right
         (gx, gy), n, col, letter, name, desc = QAF_KAF[key]
         v = View(cm_crop(2.4, -3.0, 8.2, 1.4), i * (pw + gap), ty0, pw)
         gcx, gcy = A.P(gx, gy)
-        over = ghost + f'<circle cx="{gcx}" cy="{gcy}" r="17" fill="url(#{fid}-gl-{col.strip("#")})"/>'
+        over = ghost + f'<circle cx="{gcx}" cy="{gcy}" r="17" fill="url(#{fid}-gl-{glow_tone(col).strip("#")})"/>'
         body.append(v.wrap(A.section(f"{fid}{key}", "natural", tongue=key, over=over), f"{fid}-c{key}", r=9))
         mx, my = v(gx, gy)
         body.append(badge(mx, my, n, col, 8))

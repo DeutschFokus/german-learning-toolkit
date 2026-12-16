@@ -6,6 +6,7 @@
 
 What the panels show, the same way in every pair:
   a numbered badge     the point of articulation, numbered as on the map of Lesson 2.1
+  brown and blue       a heavy and a light letter, the colours of the marked text throughout the book
   a dashed tongue      the tongue of the light partner, where raising the body (iṭbāq) is the difference
   a dashed arrow       breath without voice; a wavy arrow: voice
   the vocal folds      drawn apart for breath, together for voice and for the catch of hamzah
@@ -23,10 +24,13 @@ from pathlib import Path
 from fontTools.ttLib import TTFont
 
 import anatomy as A
-from figures import INK, MUTED, PETROL, SANS, SERIF, artext, esc, save, svg, text
-from figures_makharij import REG, View, badge, cm_crop, glow_defs, head, italic, leader, ring, wrap_words
+from figures import C, INK, MUTED, PETROL, SANS, SERIF, artext, esc, save, svg, text
+from figures_makharij import REG, View, badge, cm_crop, glow_defs, glow_tone, head, italic, leader, ring, wrap_words
 
-RED, BLUE = "#B0313F", "#2F67B1"   # the first and the second letter of a pair, as in the qāf and kāf panels
+HEAVY, LIGHT = C["heavy"], C["light"]   # the book's colours for heavy and light letters, as in the marked text
+QUALITY = {"Ṭāʾ": HEAVY, "Ṣād": HEAVY, "Ḍād": HEAVY, "Ẓāʾ": HEAVY, "Khāʾ": HEAVY, "Ghayn": HEAVY,
+           "Tāʾ": LIGHT, "Sīn": LIGHT, "Zāy": LIGHT, "Dhāl": LIGHT, "Thāʾ": LIGHT, "Hāʾ": LIGHT, "Ḥāʾ": LIGHT,
+           "Hamzah": LIGHT, "ʿAyn": LIGHT}
 GHOST = "#5C656E"
 ON_TONGUE = "#8E4F41"              # labels set on the tongue
 FOLD_HI = "#7E4A3E"                # vocal folds when they are the point
@@ -141,13 +145,13 @@ def tongue_pair(name, alt, left, right):
     ghost_label, low (label the low body), raised (label the raised body), side (ḍād: ring and note)."""
     fid = name.replace("pair-", "p").replace("-", "")
     pw, gap, ty0 = 245, 30, 46   # room under the title for the tails of the letters
-    body = [f"<defs>{glow_defs(fid, [left['col'], right['col']])}</defs>"]
+    body = [f"<defs>{glow_defs(fid, sorted({glow_tone(left['col']), glow_tone(right['col'])}))}</defs>"]
     bottom = 0
     for i, p in enumerate((left, right)):
         v = View(TONGUE_CROP, i * (pw + gap), ty0, pw)
         over = ghost_tongue(p["ghost"]) if p.get("ghost") else ""
         gx, gy = A.P(*p["at"])
-        over += f'<circle cx="{gx}" cy="{gy}" r="15" fill="url(#{fid}-gl-{p["col"].strip("#")})"/>'
+        over += f'<circle cx="{gx}" cy="{gy}" r="15" fill="url(#{fid}-gl-{glow_tone(p["col"]).strip("#")})"/>'
         body.append(v.wrap(A.section(f"{fid}{i}", "natural", tongue=p["pose"], over=over), f"{fid}-c{i}", r=8))
         if p.get("raised"):
             x, y = v(2.95, -0.62)
@@ -195,7 +199,7 @@ def throat_pair(name, alt, left, right):
     'stop'), squeeze (bool), tongue (pose), and notes [(x cm, y cm, text, anchor)]."""
     fid = name.replace("pair-", "p").replace("-", "")
     pw, gap, ty0 = 177, 30, 46
-    body = [f"<defs>{glow_defs(fid, [left['col'], right['col']])}</defs>"]
+    body = [f"<defs>{glow_defs(fid, sorted({glow_tone(left['col']), glow_tone(right['col'])}))}</defs>"]
     bottom = 0
     for i, p in enumerate((left, right)):
         v = View(p["crop"], i * (pw + gap), ty0, pw)
@@ -203,7 +207,7 @@ def throat_pair(name, alt, left, right):
         cx, cy = A.P(*LEVEL[n])
         under = (f"<defs><clipPath id=\"{fid}-air{i}\"><path d=\"{A.cm(A.AIR)}\"/></clipPath></defs>"
                  f'<g clip-path="url(#{fid}-air{i})">'
-                 f'<ellipse cx="{cx}" cy="{cy}" rx="34" ry="26" fill="url(#{fid}-gl-{col.strip("#")})"/></g>')
+                 f'<ellipse cx="{cx}" cy="{cy}" rx="34" ry="26" fill="url(#{fid}-gl-{glow_tone(col).strip("#")})"/></g>')
         over = ""
         if n == 2:
             over += folds(p["folds"], FOLD_HI)
@@ -237,58 +241,58 @@ def throat_pair(name, alt, left, right):
 def fig_pairs():
     tongue_pair(
         "pair-ta-taa", "Ṭāʾ and tāʾ: the same tip contact; for ṭāʾ the body of the tongue is raised",
-        {"letter": "ت", "name": "Tāʾ", "n": 12, "col": BLUE, "pose": "ta", "at": (0.82, -0.9), "low": True,
+        {"letter": "ت", "name": "Tāʾ", "n": 12, "col": QUALITY["Tāʾ"], "pose": "ta", "at": (0.82, -0.9), "low": True,
          "desc": "Tip at the roots of the upper incisors. Tongue body low and flat: light. A little breath follows the release."},
-        {"letter": "ط", "name": "Ṭāʾ", "n": 12, "col": RED, "pose": "ta_heavy", "at": (0.82, -0.9), "raised": True,
+        {"letter": "ط", "name": "Ṭāʾ", "n": 12, "col": QUALITY["Ṭāʾ"], "pose": "ta_heavy", "at": (0.82, -0.9), "raised": True,
          "ghost": "ta", "ghost_label": "tongue of tāʾ",
          "desc": "Same tip contact as tāʾ, but the back and middle rise and cover the tongue (iṭbāq): the heaviest letter."})
     tongue_pair(
         "pair-sad-sin", "Ṣād and sīn: the same tip and whistle; for ṣād the body of the tongue is raised",
-        {"letter": "س", "name": "Sīn", "n": 13, "col": BLUE, "pose": "sin", "at": (0.62, 0.06), "low": True,
+        {"letter": "س", "name": "Sīn", "n": 13, "col": QUALITY["Sīn"], "pose": "sin", "at": (0.62, 0.06), "low": True,
          "desc": "Tip close to the lower incisors; air whistles through a narrow channel. Tongue body flat: light, breathy hiss."},
-        {"letter": "ص", "name": "Ṣād", "n": 13, "col": RED, "pose": "sad", "at": (0.62, 0.06), "raised": True,
+        {"letter": "ص", "name": "Ṣād", "n": 13, "col": QUALITY["Ṣād"], "pose": "sad", "at": (0.62, 0.06), "raised": True,
          "ghost": "sin", "ghost_label": "tongue of sīn",
          "desc": "Same tip and whistle as sīn, but the tongue body rises like a spoon toward the palate: deep, full ṣafīr."})
     tongue_pair(
         "pair-dad-zha", "Ḍād and ẓāʾ: the sides of the tongue at the upper molars, or the tip at the upper incisors",
-        {"letter": "ظ", "name": "Ẓāʾ", "n": 14, "col": BLUE, "pose": "zha", "at": (0.2, 0.02),
+        {"letter": "ظ", "name": "Ẓāʾ", "n": 14, "col": QUALITY["Ẓāʾ"], "pose": "zha", "at": (0.2, 0.02),
          "desc": "Tip at the edges of the upper incisors (as dhāl) with the tongue body raised: heavy, continuous friction."},
-        {"letter": "ض", "name": "Ḍād", "n": 8, "col": RED, "pose": "dad", "at": (3.3, -1.66), "side": True,
+        {"letter": "ض", "name": "Ḍād", "n": 8, "col": QUALITY["Ḍād"], "pose": "dad", "at": (3.3, -1.66), "side": True,
          "desc": "Side(s) of the tongue press the upper molars (see tongue map); tip stays behind the teeth. Heavy, with istiṭālah."})
     tongue_pair(
         "pair-dhal-zay", "Dhāl and zāy: the tip at the upper incisors, or close to the lower incisors",
-        {"letter": "ز", "name": "Zāy", "n": 13, "col": BLUE, "pose": "sin", "at": (0.62, 0.06),
+        {"letter": "ز", "name": "Zāy", "n": 13, "col": QUALITY["Zāy"], "pose": "sin", "at": (0.62, 0.06),
          "desc": "Tip near the lower incisors (as sīn), voiced: a buzzing whistle (ṣafīr). The tip stays behind the teeth."},
-        {"letter": "ذ", "name": "Dhāl", "n": 14, "col": RED, "pose": "tha", "at": (0.2, 0.02),
+        {"letter": "ذ", "name": "Dhāl", "n": 14, "col": QUALITY["Dhāl"], "pose": "tha", "at": (0.2, 0.02),
          "desc": "Tip touches the edges of the upper incisors, slightly visible. Voiced, soft friction, no whistle."})
     tongue_pair(
         "pair-tha-sin", "Thāʾ and sīn: the tip at the upper incisors, or behind the lower incisors",
-        {"letter": "س", "name": "Sīn", "n": 13, "col": BLUE, "pose": "sin", "at": (0.62, 0.06),
+        {"letter": "س", "name": "Sīn", "n": 13, "col": QUALITY["Sīn"], "pose": "sin", "at": (0.62, 0.06),
          "desc": "Tip behind the lower incisors; air is focused into a sharp whistle. Teeth close together."},
-        {"letter": "ث", "name": "Thāʾ", "n": 14, "col": RED, "pose": "tha", "at": (0.2, 0.02),
+        {"letter": "ث", "name": "Thāʾ", "n": 14, "col": QUALITY["Thāʾ"], "pose": "tha", "at": (0.2, 0.02),
          "desc": "Tip at the edges of the upper incisors; soft breathy friction across the tip, never a whistle."})
     throat_pair(
         "pair-ha-haa", "Ḥāʾ and hāʾ: the middle of the throat narrowed, or the deepest point open",
-        {"letter": "ه", "name": "Hāʾ", "n": 2, "col": BLUE, "crop": THROAT_LOW, "folds": "open", "flow": "breath",
+        {"letter": "ه", "name": "Hāʾ", "n": 2, "col": QUALITY["Hāʾ"], "crop": THROAT_LOW, "folds": "open", "flow": "breath",
          "notes": [(4.55, 5.0, "breath", "start"), (4.55, 5.3, "through open", "start"), (4.55, 5.6, "folds", "start")],
          "desc": "Deepest throat. Breath passes freely through open vocal folds; soft and airy, no squeezing."},
-        {"letter": "ح", "name": "Ḥāʾ", "n": 3, "col": RED, "crop": THROAT_LOW, "folds": "open", "flow": "breath",
+        {"letter": "ح", "name": "Ḥāʾ", "n": 3, "col": QUALITY["Ḥāʾ"], "crop": THROAT_LOW, "folds": "open", "flow": "breath",
          "squeeze": True, "notes": [(4.55, 5.0, "breath", "start")],
          "desc": "Middle throat narrows; strong smooth friction, still voiceless. Never scratchy like khāʾ."})
     throat_pair(
         "pair-ayn-hamzah", "ʿAyn and hamzah: the middle of the throat squeezed with voice, or the folds closed",
-        {"letter": "ء", "name": "Hamzah", "n": 2, "col": BLUE, "crop": THROAT_LOW, "folds": "closed", "flow": "stop",
+        {"letter": "ء", "name": "Hamzah", "n": 2, "col": QUALITY["Hamzah"], "crop": THROAT_LOW, "folds": "closed", "flow": "stop",
          "notes": [(4.55, 5.0, "folds closed,", "start"), (4.55, 5.3, "then released", "start")],
          "desc": "Vocal folds close fully, then release cleanly: a crisp catch (shiddah). Nothing is squeezed above it."},
-        {"letter": "ع", "name": "ʿAyn", "n": 3, "col": RED, "crop": THROAT_LOW, "folds": "closed", "flow": "voice",
+        {"letter": "ع", "name": "ʿAyn", "n": 3, "col": QUALITY["ʿAyn"], "crop": THROAT_LOW, "folds": "closed", "flow": "voice",
          "squeeze": True, "notes": [(4.55, 5.0, "voice", "start")],
          "desc": "Middle throat squeezes while the voice continues (tawassuṭ): a tight, voiced sound, not a plain vowel."})
     throat_pair(
         "pair-kha-ghayn", "Khāʾ and ghayn: the same place under the uvula, without voice or with it",
-        {"letter": "غ", "name": "Ghayn", "n": 4, "col": BLUE, "crop": THROAT_HIGH, "tongue": "kha", "folds": "closed",
+        {"letter": "غ", "name": "Ghayn", "n": 4, "col": QUALITY["Ghayn"], "crop": THROAT_HIGH, "tongue": "kha", "folds": "closed",
          "flow": "voice", "notes": [(4.55, 1.85, "voice", "start")],
          "desc": "Same place as khāʾ, near the uvula, with voice: a smooth gargled sound. Back of tongue raised: heavy."},
-        {"letter": "خ", "name": "Khāʾ", "n": 4, "col": RED, "crop": THROAT_HIGH, "tongue": "kha", "folds": "open",
+        {"letter": "خ", "name": "Khāʾ", "n": 4, "col": QUALITY["Khāʾ"], "crop": THROAT_HIGH, "tongue": "kha", "folds": "open",
          "flow": "breath", "notes": [(4.55, 1.85, "breath", "start")],
          "desc": "Nearest part of the throat; voiceless rasping friction (hams). Back of tongue raised: heavy."})
 

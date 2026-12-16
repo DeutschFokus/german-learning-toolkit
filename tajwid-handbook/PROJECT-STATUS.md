@@ -47,8 +47,8 @@ mouth and throat (`scripts/anatomy.py`); the two views from above share one draw
 - the throat from the side, the tongue from above under the upper teeth, and qāf and kāf with the tongue moving;
 - the upper teeth from above with their classical names;
 - ghunnah: nūn and mīm with the soft palate lowered and the voice passing through the nose;
-- 9 pairs of letters that are often confused, with the point numbered, the light partner's tongue dashed, and breath
-  and voice drawn differently.
+- 9 pairs of letters that are often confused, with the point numbered, heavy and light in the book's brown and blue,
+  the light partner's tongue dashed, and breath and voice drawn differently.
 
 The other figures:
 
