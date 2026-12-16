@@ -39,14 +39,19 @@ The Quick Reference has 13 cards.
 verses. 297, 366 and 48 printed elements are checked at every build: 183 distinct verses from 73 sūrahs. Rule marks are
 confirmed by an analyser, or reviewed by hand with reasons.
 
-**Figures.** 29 vector figures, generated from `scripts/figures.py`. The five figures of Lessons 2.1–2.3 come from
-`scripts/figures_makharij.py` and are drawn on one master section of the mouth and throat (`scripts/anatomy.py`):
+**Figures.** 29 vector figures, generated from `scripts/figures.py`. The anatomical figures of Part II come from
+`scripts/figures_makharij.py` and `scripts/figures_pairs.py`. The side views are drawn on one master section of the
+mouth and throat (`scripts/anatomy.py`); the two views from above share one drawing of the upper teeth:
 
 - the five regions and the seventeen points, with the front of the mouth enlarged;
 - the throat from the side, the tongue from above under the upper teeth, and qāf and kāf with the tongue moving;
-- the teeth;
-- ghunnah;
-- 9 pairs of letters that are often confused;
+- the upper teeth from above with their classical names;
+- ghunnah: nūn and mīm with the soft palate lowered and the voice passing through the nose;
+- 9 pairs of letters that are often confused, with the point numbered, the light partner's tongue dashed, and breath
+  and voice drawn differently.
+
+The other figures:
+
 - sound flow, a heaviness ladder, qalqalah timing and the nūn spectrum;
 - 7 decision trees;
 - a madd timeline and chart;
@@ -105,10 +110,7 @@ These need a person. The details are in section 8 of `docs/QA-REPORT.md`.
 3. **Printed proof.** Check the colours, the hairline lattice of the openers, the legibility of the mark colours and
    the size of the Arabic on the chosen paper.
 4. **Licence.** Decide the licence of the book text.
-5. **Redraw of the remaining anatomy, after approval.** Pages 14–18 (Lessons 2.1–2.3) are redrawn on the master
-   section. The comparison panels of Lesson 2.6 (pages 20–23) and the ghunnah figure still use the older schematic.
-   They are to be redrawn the same way once the owner approves the new look.
-6. **Optional work:**
+5. **Optional work:**
    - validation against PDF/UA, if the books must meet an accessibility standard;
    - a classroom trial with learners;
    - audio models recorded by a qualified reciter, to go with the lessons.

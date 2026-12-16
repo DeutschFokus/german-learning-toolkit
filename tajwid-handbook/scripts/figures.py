@@ -23,11 +23,6 @@ PETROL, PETROL2, PETROL3 = "#0E3B45", "#175260", "#2C6B78"
 EMERALD, GOLD, GOLD2, GOLDSOFT = "#1C5A4B", "#A6823F", "#C9AE76", "#EADFC6"
 INK, MUTED, LINE = "#22272C", "#5C656E", "#D9D2C3"
 IVORY, IVORY2 = "#F6F1E6", "#FBF8F2"
-TISSUE, TISSUE_LINE = "#EFE3D3", "#B99C83"
-AIR = "#FFFFFF"
-TONGUE, TONGUE_LINE = "#E4B4A3", "#9B5A49"
-LIP, LIP_LINE = "#DDA898", "#9B5A49"
-TOOTH_LINE = "#9AA3A8"
 C = {"izhar": "#2F67B1", "idgham_g": "#2C8A55", "idgham_ng": "#737A83", "iqlab": "#0E8790", "ikhfa": "#8A4BAF",
      "ghunnah": "#C2185B", "qalqalah": "#D4761F", "madd": "#B0313F", "heavy": "#6B4226", "light": "#3E86B8"}
 
@@ -87,95 +82,6 @@ def save(name, content, fscale=1.0):
     (OUT / f"{name}.svg").write_text(content, encoding="utf-8")
 
 
-# =====================================================================
-#  VOCAL TRACT (mid-sagittal teaching schematic, facing left)
-# =====================================================================
-AIR_PATH = ("M18,112 C70,92 170,80 252,86 C296,90 326,112 330,150 L332,372 L292,372 "
-            "C290,340 284,318 276,300 C262,262 232,248 180,246 C140,244 110,236 92,228 L60,224 L18,220 Z")
-NASAL_FLOOR = ("M18,142 C110,136 200,136 246,146 ")
-PALATE_HARD = ("M18,140 C110,134 196,134 244,146 L246,160 C204,151 150,148 112,163 "
-               "C100,168 92,174 85,180 L62,180 L18,178 Z")
-VELUM_UP = ("M240,145 C268,146 292,156 300,176 C303,186 300,196 293,198 C286,199 283,192 281,186 "
-            "C272,170 256,162 238,160 Z")
-VELUM_DOWN = ("M240,145 C262,150 278,166 282,190 C284,204 280,214 273,215 C266,215 264,208 263,201 "
-              "C259,184 252,170 238,160 Z")
-UPPER_LIP = "M18,176 L62,179 C66,190 62,200 52,204 C40,206 26,202 18,199 Z"
-LOWER_LIP = "M18,214 C28,209 44,208 54,210 C62,213 64,224 60,236 C50,244 30,244 18,242 Z"
-UPPER_TOOTH = "M65,177 L77,176 C81,187 81,199 75,208 L69,208 C65,198 63,187 65,177 Z"
-LOWER_TOOTH = "M68,236 L72,212 C75,209 80,209 81,213 L80,238 Z"
-EPIGLOTTIS = "M262,286 C266,272 274,262 284,258 C282,268 276,280 270,292 Z"
-FOLD_L = "M270,330 L298,334 L270,338 Z"
-FOLD_R = "M332,330 L306,334 L332,338 Z"
-JAW = "M18,242 C60,250 90,268 150,284 C200,296 240,300 262,300 L262,380 L18,380 Z"
-
-TONGUES = {
-    # each: tip -> upper surface -> back -> root -> underside
-    "neutral": ("M84,218 C92,206 120,188 168,180 C214,174 250,184 266,206 C276,226 276,252 270,276 "
-                "L262,300 C236,286 186,268 136,258 C108,252 90,240 84,230 Z"),
-    "qaf": ("M84,218 C92,208 120,194 166,186 C206,178 236,170 258,170 C272,176 278,196 276,220 "
-            "C276,250 272,264 268,280 L262,300 C236,286 186,268 136,258 C108,252 90,240 84,230 Z"),
-    "kaf": ("M84,218 C92,206 122,186 168,172 C200,162 226,156 246,158 C266,166 274,190 274,214 "
-            "C276,246 272,264 268,280 L262,300 C236,286 186,268 136,258 C108,252 90,240 84,230 Z"),
-    "jim": ("M84,214 C96,196 122,166 160,152 C196,146 228,156 252,174 C270,192 276,226 272,262 "
-            "L262,300 C236,286 186,268 136,258 C108,252 90,240 84,226 Z"),
-    "ta": ("M86,184 C94,182 112,190 140,192 C190,190 240,186 264,206 C276,226 276,252 270,276 "
-           "L262,300 C236,286 186,268 136,258 C108,252 92,230 84,208 C82,196 82,188 86,184 Z"),
-    "ta_heavy": ("M86,184 C96,182 114,186 136,178 C170,166 220,154 252,166 C272,184 276,226 272,262 "
-                 "L262,300 C236,286 186,268 136,258 C108,252 92,230 84,208 C82,196 82,188 86,184 Z"),
-    "sin": ("M82,212 C92,204 118,194 160,188 C206,182 248,188 266,208 C276,228 276,252 270,276 "
-            "L262,300 C236,286 186,268 136,258 C108,252 90,236 82,222 Z"),
-    "sad": ("M82,212 C92,204 116,186 146,172 C180,158 226,152 254,166 C272,186 276,226 272,262 "
-            "L262,300 C236,286 186,268 136,258 C108,252 90,236 82,222 Z"),
-    "tha": ("M68,203 C74,198 96,196 130,192 C190,186 246,188 266,208 C276,228 276,252 270,276 "
-            "L262,300 C236,286 186,268 136,258 C108,252 88,236 76,218 C70,212 66,207 68,203 Z"),
-    "zha": ("M68,203 C76,198 98,190 130,178 C170,162 224,154 252,168 C272,186 276,226 272,262 "
-            "L262,300 C236,286 186,268 136,258 C108,252 88,236 76,218 C70,212 66,207 68,203 Z"),
-    "nun": ("M88,180 C96,178 112,186 138,190 C190,190 240,186 264,206 C276,226 276,252 270,276 "
-            "L262,300 C236,286 186,268 136,258 C108,252 92,230 86,206 C84,194 84,184 88,180 Z"),
-}
-
-
-def tract(tongue="neutral", velum="up", lips="open", tint=None, marks=(), arrows=(), extra="", clip=None,
-          show_jaw=True):
-    """Return SVG group for the vocal tract.  marks: list of (x,y,colour,num_or_None,ring)"""
-    g = []
-    g.append(f'<rect x="0" y="60" width="350" height="320" fill="{TISSUE}"/>')
-    g.append(f'<path d="{AIR_PATH}" fill="{AIR}"/>')
-    if tint:
-        g.append(tint)
-    if show_jaw:
-        g.append(f'<path d="{JAW}" fill="{TISSUE}"/>')
-    g.append(f'<path d="{PALATE_HARD}" fill="{TISSUE}" stroke="{TISSUE_LINE}" stroke-width="1"/>')
-    g.append(f'<path d="{VELUM_UP if velum == "up" else VELUM_DOWN}" fill="#E8D3C3" stroke="{TISSUE_LINE}" stroke-width="1"/>')
-    g.append(f'<path d="{TONGUES[tongue]}" fill="{TONGUE}" stroke="{TONGUE_LINE}" stroke-width="1.1"/>')
-    g.append(f'<path d="{EPIGLOTTIS}" fill="#E8D3C3" stroke="{TISSUE_LINE}" stroke-width=".9"/>')
-    g.append(f'<path d="{FOLD_L}" fill="#D9B8A6" stroke="{TISSUE_LINE}" stroke-width=".8"/>')
-    g.append(f'<path d="{FOLD_R}" fill="#D9B8A6" stroke="{TISSUE_LINE}" stroke-width=".8"/>')
-    g.append(f'<path d="{UPPER_TOOTH}" fill="#FFFFFF" stroke="{TOOTH_LINE}" stroke-width="1"/>')
-    g.append(f'<path d="{LOWER_TOOTH}" fill="#FFFFFF" stroke="{TOOTH_LINE}" stroke-width="1"/>')
-    if lips == "closed":
-        g.append(f'<path d="M18,176 L62,179 C68,192 66,204 56,208 C40,210 26,208 18,206 Z" fill="{LIP}" stroke="{LIP_LINE}" stroke-width="1"/>')
-        g.append(f'<path d="M18,207 C28,207 44,208 56,209 C64,214 64,226 60,236 C50,244 30,244 18,242 Z" fill="{LIP}" stroke="{LIP_LINE}" stroke-width="1"/>')
-    elif lips == "fa":
-        g.append(f'<path d="{UPPER_LIP}" fill="{LIP}" stroke="{LIP_LINE}" stroke-width="1"/>')
-        g.append(f'<path d="M18,212 C30,206 52,204 68,207 C72,214 66,226 60,236 C50,244 30,244 18,242 Z" fill="{LIP}" stroke="{LIP_LINE}" stroke-width="1"/>')
-    else:
-        g.append(f'<path d="{UPPER_LIP}" fill="{LIP}" stroke="{LIP_LINE}" stroke-width="1"/>')
-        g.append(f'<path d="{LOWER_LIP}" fill="{LIP}" stroke="{LIP_LINE}" stroke-width="1"/>')
-    # soft outline of the posterior pharyngeal wall and nasal roof
-    g.append(f'<path d="M18,112 C70,92 170,80 252,86 C296,90 326,112 330,150 L332,372" fill="none" stroke="{TISSUE_LINE}" stroke-width="1"/>')
-    g.append(extra)
-    for a in arrows:
-        g.append(a)
-    for (x, y, col, num, ring) in marks:
-        if ring:
-            g.append(f'<circle cx="{x}" cy="{y}" r="9" fill="none" stroke="{col}" stroke-width="1.4" stroke-dasharray="2.4 2"/>')
-        g.append(f'<circle cx="{x}" cy="{y}" r="5.4" fill="{col}" stroke="#fff" stroke-width="1.1"/>')
-        if num is not None:
-            g.append(text(x, y + 2.3, num, 6.3, "#fff", "middle", 700))
-    return "".join(g)
-
-
 def arrow_path(d, col, width=2, head=True, dash=None):
     mid = f'marker-end="url(#ah-{col.strip("#")})"' if head else ""
     da = f'stroke-dasharray="{dash}"' if dash else ""
@@ -188,158 +94,8 @@ def marker_defs(*cols):
         f'<path d="M0,0 L10,5 L0,10 z" fill="{c}"/></marker>' for c in cols) + "</defs>"
 
 
-# The figures of Lessons 2.1-2.3 (regions, the seventeen points, throat, tongue, qāf and kāf) are drawn on the
-# master section in figures_makharij.py and anatomy.py; tract() below still serves the comparison panels.
-
-
-def fig_teeth():
-    """Upper dental arch with the classical names used in the makharij."""
-    import math
-    body = []
-    cx, cy, rx, ry = 220, 236, 132, 196
-    names = [("الثَّنَايَا", "Thanāyā", "central incisors", "#2F67B1"),
-             ("الرَّبَاعِيَات", "Rubāʿiyyāt", "lateral incisors", "#2C8A55"),
-             ("الأَنْيَاب", "Anyāb", "canines", "#8A4BAF"),
-             ("الضَّوَاحِك", "Ḍawāḥik", "first premolars", "#D4761F"),
-             ("الطَّوَاحِن", "Ṭawāḥin", "grinding teeth (3 each side)", "#B0313F"),
-             ("النَّوَاجِذ", "Nawājidh", "back molars", "#6B4226")]
-    seq = [0, 1, 2, 3, 4, 4, 4, 5]
-    widths = [30, 24, 24, 24, 28, 28, 28, 26]
-    for side in (-1, 1):
-        a = -90.0 + side * 1.5
-        for k, t in enumerate(seq):
-            w = widths[k]
-            da = w / (rx * 0.0174533) * 0.98
-            mid = a + side * da / 2
-            x = cx + rx * math.cos(math.radians(mid))
-            y = cy + ry * math.sin(math.radians(mid))
-            col = names[t][3]
-            rot = mid + 90
-            body.append(f'<g transform="translate({x:.1f},{y:.1f}) rotate({rot:.1f})">'
-                        f'<rect x="{-w / 2 + 1:.1f}" y="-15" width="{w - 2:.1f}" height="30" rx="6" fill="{col}" fill-opacity=".22" stroke="{col}" stroke-width="1.1"/></g>')
-            a += side * da
-    body.append(text(cx, cy - 40, "palate", 11, MUTED, "middle"))
-    body.append(label_caps(cx, 20, "front of the mouth", 9.5, MUTED, "middle"))
-    for i, (ar, tr, en, col) in enumerate(names):
-        y = 80 + i * 40
-        body.append(f'<rect x="440" y="{y - 12}" width="10" height="14" rx="2" fill="{col}" fill-opacity=".22" stroke="{col}"/>')
-        body.append(artext(460, y + 1, ar, 17, col, "start"))
-        body.append(text(560, y - 3, tr, 11.5, PETROL, "start", 650))
-        body.append(text(560, y + 11, en, 10, MUTED))
-    save("teeth-arch", svg(700, 360, "".join(body), "The upper teeth and their classical names"))
-
-
-# ---------------- letter comparison panels -----------------------------------
-def mini(tongue, marks, note_top, letter, en, col, velum="up", lips="open", extra="", crop=(30, 120, 300, 230)):
-    x0, y0, w, h = crop
-    g = tract(tongue=tongue, velum=velum, lips=lips, marks=marks, extra=extra)
-    return (f'<svg x="0" y="0" width="{w}" height="{h}" viewBox="{x0} {y0} {w} {h}">{g}</svg>')
-
-
-def _wrap(t, width, fs):
-    """Greedy wrap by estimated glyph width (Inter ~0.53 em)."""
-    maxc = max(8, int(width / (fs * 0.53)))
-    lines, line = [], ""
-    for w in t.split():
-        if line and len(line) + 1 + len(w) > maxc:
-            lines.append(line); line = w
-        else:
-            line = (line + " " + w).strip()
-    lines.append(line)
-    return lines
-
-
-def pair_figure(name, title, left, right, crop=(30, 120, 300, 200)):
-    """left/right: dict(tongue, marks, letter, name, desc, col, velum, lips, extra)"""
-    x0, y0, w, h = crop
-    k = 0.78  # display scale of the anatomical panels
-    dw, dh = w * k, h * k
-    W = 2 * dw + 30
-    body = []
-    for i, p in enumerate((right, left)):  # Arabic order: first letter on the right
-        ox = 0 if i == 1 else dw + 30
-        g = tract(tongue=p.get("tongue", "neutral"), velum=p.get("velum", "up"), lips=p.get("lips", "open"),
-                  marks=p.get("marks", ()), extra=p.get("extra", ""))
-        body.append(f'<g transform="translate({ox},30)"><svg width="{dw}" height="{dh}" viewBox="{x0} {y0} {w} {h}">{g}</svg>'
-                    f'<rect x="0" y="0" width="{dw}" height="{dh}" fill="none" stroke="{LINE}"/></g>')
-        body.append(artext(ox + 4, 24, p["letter"], 26, p["col"], "start"))
-        body.append(text(ox + 44, 20, p["name"], 13, PETROL, "start", 700))
-        lines = _wrap(" ".join(p["desc"]), dw, 10.4)
-        p["_lines"] = lines
-        for j, l in enumerate(lines):
-            body.append(text(ox, 30 + dh + 16 + j * 13.5, l, 10.4, INK if j == 0 else MUTED, "start", 600 if j == 0 else 400))
-    H = 30 + dh + 16 + 13.5 * max(len(left["_lines"]), len(right["_lines"])) + 2
-    save(name, svg(W, H, "".join(body), title))
-
-
-def fig_pairs():
-    R, B = "#B0313F", "#2F67B1"
-    pair_figure("pair-ta-taa", "Ṭāʾ and tāʾ",
-                {"tongue": "ta", "marks": [(87, 184, B, None, False)], "letter": "ت", "name": "Tāʾ", "col": B,
-                 "desc": ["Tip at the roots of the upper incisors.", "Tongue body low and flat: light.", "A little breath follows the release."]},
-                {"tongue": "ta_heavy", "marks": [(87, 184, R, None, False), (200, 160, R, None, True)], "letter": "ط", "name": "Ṭāʾ", "col": R,
-                 "desc": ["Same tip contact as tāʾ, but the back", "and middle rise and cover the tongue", "(iṭbāq): the heaviest letter."]})
-    pair_figure("pair-sad-sin", "Ṣād and sīn",
-                {"tongue": "sin", "marks": [(82, 214, B, None, False)], "letter": "س", "name": "Sīn", "col": B,
-                 "desc": ["Tip close to the lower incisors; air", "whistles through a narrow channel.", "Tongue body flat: light, breathy hiss."]},
-                {"tongue": "sad", "marks": [(82, 214, R, None, False), (200, 158, R, None, True)], "letter": "ص", "name": "Ṣād", "col": R,
-                 "desc": ["Same tip and whistle as sīn, but the", "tongue body rises like a spoon toward", "the palate: deep, full ṣafīr."]})
-    pair_figure("pair-dhal-zay", "Dhāl and zāy",
-                {"tongue": "sin", "marks": [(82, 214, B, None, False)], "letter": "ز", "name": "Zāy", "col": B,
-                 "desc": ["Tip near the lower incisors (as sīn),", "voiced: a buzzing whistle (ṣafīr).", "The tip stays behind the teeth."]},
-                {"tongue": "tha", "marks": [(72, 203, R, None, False)], "letter": "ذ", "name": "Dhāl", "col": R,
-                 "desc": ["Tip touches the edges of the upper", "incisors, slightly visible. Voiced,", "soft friction, no whistle."]})
-    pair_figure("pair-tha-sin", "Thāʾ and sīn",
-                {"tongue": "sin", "marks": [(82, 214, B, None, False)], "letter": "س", "name": "Sīn", "col": B,
-                 "desc": ["Tip behind the lower incisors; air", "is focused into a sharp whistle.", "Teeth close together."]},
-                {"tongue": "tha", "marks": [(72, 203, R, None, False)], "letter": "ث", "name": "Thāʾ", "col": R,
-                 "desc": ["Tip at the edges of the upper incisors;", "soft breathy friction across the tip,", "never a whistle."]})
-    pair_figure("pair-dad-zha", "Ḍād and ẓāʾ",
-                {"tongue": "zha", "marks": [(72, 203, B, None, False), (200, 160, B, None, True)], "letter": "ظ", "name": "Ẓāʾ", "col": B,
-                 "desc": ["Tip at the edges of the upper incisors", "(as dhāl) with the tongue body raised:", "heavy, continuous friction."]},
-                {"tongue": "sad", "marks": [(142, 178, R, None, True), (200, 158, R, None, True)], "letter": "ض", "name": "Ḍād", "col": R,
-                 "desc": ["Side(s) of the tongue press the upper", "molars (see tongue map); tip stays", "behind the teeth. Heavy, with istiṭālah."]})
-    # throat pairs
-    def throat_mark(y, col, kind):
-        if kind == "closure":
-            return f'<line x1="282" y1="{y}" x2="326" y2="{y}" stroke="{col}" stroke-width="5"/>'
-        if kind == "narrow":
-            return (f'<path d="M276,{y - 12} C292,{y} 292,{y} 276,{y + 12}" fill="none" stroke="{col}" stroke-width="3.4"/>'
-                    f'<path d="M332,{y - 12} C314,{y} 314,{y} 332,{y + 12}" fill="none" stroke="{col}" stroke-width="3.4"/>')
-        return (f'<path d="M300,{y + 24} L300,{y - 16}" stroke="{col}" stroke-width="2" stroke-dasharray="3 2" marker-end="url(#ah-{col.strip("#")})" fill="none"/>')
-    crop_t = (160, 150, 200, 220)
-    defs = marker_defs(R, B)
-    pair_figure("pair-ha-haa", "Ḥāʾ and hāʾ",
-                {"marks": [], "extra": defs + throat_mark(334, B, "open"), "letter": "ه", "name": "Hāʾ", "col": B,
-                 "desc": ["Deepest throat. Breath passes freely", "through open vocal folds; soft and", "airy, no squeezing."]},
-                {"marks": [], "extra": defs + throat_mark(262, R, "narrow"), "letter": "ح", "name": "Ḥāʾ", "col": R,
-                 "desc": ["Middle throat narrows; strong", "smooth friction, still voiceless.", "Never scratchy like khāʾ."]}, crop_t)
-    pair_figure("pair-ayn-hamzah", "ʿAyn and hamzah",
-                {"marks": [], "extra": defs + throat_mark(334, B, "closure"), "letter": "ء", "name": "Hamzah", "col": B,
-                 "desc": ["Vocal folds close fully, then release", "cleanly: a crisp catch (shiddah).", "Nothing is squeezed above it."]},
-                {"marks": [], "extra": defs + throat_mark(262, R, "narrow"), "letter": "ع", "name": "ʿAyn", "col": R,
-                 "desc": ["Middle throat squeezes while the", "voice continues (tawassuṭ): a tight,", "voiced sound, not a plain vowel."]}, crop_t)
-    pair_figure("pair-kha-ghayn", "Khāʾ and ghayn",
-                {"marks": [], "extra": defs + throat_mark(212, B, "narrow"), "letter": "غ", "name": "Ghayn", "col": B,
-                 "desc": ["Same place as khāʾ, near the uvula,", "with voice: a smooth gargled sound.", "Back of tongue raised: heavy."]},
-                {"marks": [], "extra": defs + throat_mark(212, R, "narrow"), "letter": "خ", "name": "Khāʾ", "col": R,
-                 "desc": ["Nearest part of the throat; voiceless", "rasping friction (hams). Back of", "tongue raised: heavy."]}, crop_t)
-
-
-def fig_ghunnah():
-    col = "#C2185B"
-    defs = marker_defs(col, "#0E8790")
-    air = arrow_path("M306,360 L306,200 C306,150 280,124 230,112 L70,110 L22,124", col, 2.2, True, "5 3")
-    nun = f'<g transform="translate(0,0)">{tract(tongue="nun", velum="down", marks=[(92,180,"#0E8790",None,False)], arrows=[air], extra=defs)}</g>'
-    mim = f'<g>{tract(tongue="neutral", velum="down", lips="closed", marks=[(30,207,"#0E8790",None,False)], arrows=[air], extra=defs)}</g>'
-    body = [f'<svg x="0" y="20" width="330" height="290" viewBox="10 80 330 290">{nun}</svg>',
-            f'<svg x="350" y="20" width="330" height="290" viewBox="10 80 330 290">{mim}</svg>',
-            artext(4, 15, "نّ", 24, PETROL, "start"), text(34, 13, "Nūn: tip at the gums", 17, PETROL, "start", 700),
-            artext(354, 15, "مّ", 24, PETROL, "start"), text(384, 13, "Mīm: lips closed", 17, PETROL, "start", 700),
-            f'<rect x="0" y="20" width="330" height="290" fill="none" stroke="{LINE}"/>',
-            f'<rect x="350" y="20" width="330" height="290" fill="none" stroke="{LINE}"/>',
-            ]
-    save("ghunnah", svg(680, 314, "".join(body), "Ghunnah: nasal resonance with an oral closure"))
+# The anatomical figures of Part II are drawn on one master section (anatomy.py): figures_makharij.py
+# has Lessons 2.1-2.4, figures_pairs.py the ghunnah figure and the letter pairs of 2.5-2.6.
 
 
 # =====================================================================
@@ -682,9 +438,10 @@ def main():
     M.fig_throat()
     M.fig_tongue_map()
     M.fig_qaf_kaf()
-    fig_teeth()
-    fig_pairs()
-    fig_ghunnah()
+    import figures_pairs as PR
+    PR.fig_ghunnah()
+    PR.fig_pairs()
+    M.fig_teeth_arch()
     fig_qalqalah()
     fig_madd_timeline()
     fig_madd_chart()

@@ -145,7 +145,7 @@
 {% call m.page("The tip of the tongue", P, id="lisan-tip") %}
 {{ m.lesson("Lesson 2.4", "The tip of the tongue", "طَرَفُ اللِّسَانِ", "ṭaraf al-lisān", "the tip of the tongue",
    "place the tongue precisely for the twelve letters of the front of the mouth, in six groups.", "Core") }}
-{{ fig("teeth-arch", "<b>The upper teeth</b> with their classical names — the reference points for the tip of the tongue.", width="110mm") }}
+{{ fig("teeth-arch", "<b>The upper teeth</b> from above, with their classical names — the reference points for the tip of the tongue.") }}
 <div class="cols-21">
 <div>
 <table>
@@ -195,6 +195,11 @@
 <tr><td class="letters">و</td><td>Non-madd wāw: lips rounded forward but <b>not</b> closed.</td></tr>
 <tr><td>17</td><td>ghunnah</td><td>The nasal passage: the sound of nūn and mīm resonates here. Pinch the nose — a true ghunnah stops.</td></tr>
 </table>
+</div>
+<div>
+{% call m.box("rule", "Ghunnah is a quality of nūn and mīm") %}
+<p class="small">Every nūn and mīm carries some ghunnah. It is held for <b>two counts</b> when the letter is doubled (shaddah), hidden (ikhfāʾ), merged with ghunnah (idghām) or turned into mīm (iqlāb) — Part IV.</p>
+{% endcall %}
 {% call m.box("mistake", "Common mistakes") %}
 <ul class="dash small">
 <li><span class="ar">ف</span> said with both lips (like a “p” or “v” without teeth).</li>
@@ -203,13 +208,8 @@
 </ul>
 {% endcall %}
 </div>
-<div>
-{{ fig("ghunnah", "<b>The khayshūm.</b> With the soft palate lowered, the sound of nūn and mīm resonates in the nasal passage.") }}
-{% call m.box("rule", "Ghunnah is a quality of nūn and mīm") %}
-<p class="small">Every nūn and mīm carries some ghunnah. It is held for <b>two counts</b> when the letter is doubled (shaddah), hidden (ikhfāʾ), merged with ghunnah (idghām) or turned into mīm (iqlāb) — Part IV.</p>
-{% endcall %}
 </div>
-</div>
+{{ fig("ghunnah", "<b>The khayshūm.</b> With the soft palate lowered, the sound of nūn and mīm resonates in the nasal passage. The mouth is closed at point 10 for nūn and at point 16 for mīm, so the voice leaves through the nose (point 17).") }}
 <div class="cols-3">
 <div>{{ qv("113:1/w4", "4:note=fāʾ", size="md") }}</div>
 <div>{{ qv("112:3/w3-4", "3:note=mīm · wāw", size="md") }}</div>
@@ -222,16 +222,16 @@
 {% call m.page("Letters often confused", P, id="pairs-1") %}
 {{ m.lesson("Lesson 2.6", "Letters often confused", "الحُرُوفُ المُتَشَابِهَةُ", "al-ḥurūf al-mutashābihah", "similar letters",
    "hear, feel and produce the difference in nine pairs of letters that learners most often confuse.", "Core") }}
-<p class="small">Each panel compares two letters. Look for the <b>place</b> (where the tongue or lips meet) and the <b>quality</b> (heavy or light, voiced or breathy). Then practise the pair with the drill.</p>
-<div class="pairrow"><div>{{ fig("pair-ha-haa", cls="narrow") }}</div><div>{{ m.drill(["حَا هَا", "أَحْ أَهْ"], "Drill", sm=True) }}</div></div>
-<div class="pairrow"><div>{{ fig("pair-ayn-hamzah", cls="narrow") }}</div><div>{{ m.drill(["عَا أَا", "أَعْ أَءْ"], "Drill", sm=True) }}</div></div>
+<p class="small">Each panel compares two letters. Look for the <b>place</b> (where the tongue or lips meet, numbered as on the map in Lesson 2.1) and the <b>quality</b> (heavy or light, voiced or breathy). A dashed tongue is the light partner, for comparison; a dashed arrow is breath, a wavy arrow is voice. Then practise the pair with the drill.</p>
+<div class="pairrow nr"><div>{{ fig("pair-ha-haa") }}</div><div>{{ m.drill(["حَا هَا", "أَحْ أَهْ"], "Drill", sm=True) }}</div></div>
+<div class="pairrow nr"><div>{{ fig("pair-ayn-hamzah") }}</div><div>{{ m.drill(["عَا أَا", "أَعْ أَءْ"], "Drill", sm=True) }}</div></div>
 {% call m.box("tip", "Minimal-pair practice") %}
 <p class="small">Ask a partner to say one syllable of a pair at random while you look away. Name the letter you hear. Then swap. Ten correct in a row means the contrast is secure.</p>
 {% endcall %}
 {% endcall %}
 
 {% call m.page("Letters often confused", P, id="pairs-2") %}
-<div class="pairrow"><div>{{ fig("pair-kha-ghayn", cls="narrow") }}</div><div>{{ m.drill(["خَا غَا", "أَخْ أَغْ"], "Drill", sm=True) }}</div></div>
+<div class="pairrow nr"><div>{{ fig("pair-kha-ghayn") }}</div><div>{{ m.drill(["خَا غَا", "أَخْ أَغْ"], "Drill", sm=True) }}</div></div>
 <div class="pairrow"><div>{{ fig("pair-sad-sin") }}</div><div>{{ m.drill(["صَا سَا", "أَصْ أَسْ"], "Drill", sm=True) }}</div></div>
 <div class="pairrow"><div>{{ fig("pair-ta-taa") }}</div><div>{{ m.drill(["طَا تَا", "أَطْ أَتْ"], "Drill", sm=True) }}</div></div>
 {% endcall %}

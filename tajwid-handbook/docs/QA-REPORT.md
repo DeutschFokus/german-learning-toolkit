@@ -61,7 +61,7 @@ Its lessons were clear and practical. This edition keeps that approach and exten
 | Area | Original | This edition |
 |---|---|---|
 | Scope | Foundations and connected-recitation rules in 19 lessons. The 17 makhārij appeared as a reference table. | 8 parts and 49 numbered units: 40 lessons (the last two are the progress record and the final assessment), 4 reviews and 5 masterclasses. Topics added or completed: the 17 makhārij taught region by region; all ṣifāt, with a per-letter table generated from the classical groups; qalqalah levels; the full rules of rāʾ; the lām of verbs; idghām kāmil and nāqiṣ; mithlayn, mutajānisayn and mutaqāribayn; madd lāzim in words and in the opening letters; ṣilah; rawm and ishmām; sakt; hamzat al-waṣl in nouns; the special words of Ḥafṣ. After the coverage review (5.4): tartīl, the rulings on laḥn, taṭrīb, idghām ṣaghīr and kabīr, ḥarfī muthaqqal and mukhaffaf, aṣlī and farʿī madd, a Qur'anic example of each kind of stop, the sign of prostration and its places, and a page on the ten readers and their transmitters |
-| Diagrams | None. The PDF contains no images or drawings. | 29 vector figures: the seventeen points and their regions on one section of the head; the throat from the side; the tongue from above, under the upper teeth; the teeth; ghunnah through the nasal passage; 9 diagrams of letters often confused; sound flow; a heaviness ladder; qalqalah timing; the nūn spectrum; 7 decision trees; a madd timeline and chart; a course map |
+| Diagrams | None. The PDF contains no images or drawings. | 29 vector figures. The anatomy is drawn on one section of the head and, for the views from above, one arch of teeth: the seventeen points and their regions; the throat from the side; the tongue from above, under the upper teeth; the upper teeth with their classical names; ghunnah through the nasal passage; 9 diagrams of letters often confused, with breath and voice drawn differently. Also sound flow; a heaviness ladder; qalqalah timing; the nūn spectrum; 7 decision trees; a madd timeline and chart; a course map |
 | Practice | Oral work in every lesson: demonstration, listening, oral check, home practice | The same oral work. Added: 60 written exercises at five levels (recognition 13, understanding 19, guided application 9, independent application 11, mastery 8); 17 constructed drills; 26 common-mistake boxes; 7 end-of-part self-checks; a progress record; a final assessment |
 | Teacher support | Teacher notes in the lessons and a 5-page key | A 111-page edition. It adds 155 printed answers, a lesson cycle with demonstration, a course plan and lesson plans, a placement diagnostic, and 20 diagnostic cards. Each card gives what the teacher hears, the likely cause, the correction, a retry drill and a success indicator. Also added: an assessment rubric, a remediation table, a class tracker, and notes on where teachers differ. |
 | Kinds of ruling | The madd lengths used are marked as "this edition's practice measures"; alternatives appear in teacher notes | One system throughout. A point that is not an obligatory rule is marked Permitted, Convention, Advanced or Teacher. A rule printed without a label is Required. The key is on page 2. |
@@ -238,7 +238,7 @@ and no ruling of fiqh.
 | B1: bookmarks / B2: titles equal to heading texts | 71, all match | 86, all match | 14, all match |
 | Internal links | 66 | 72 | 13 |
 | Tagged PDF, language set, opens with bookmarks, shows document title | yes | yes | yes |
-| File size | 3.4 MB | 4.2 MB | 0.7 MB |
+| File size | 3.7 MB | 4.6 MB | 0.7 MB |
 
 **Visual review.** During production, every page of all three books was rendered with PDFium and reviewed on contact
 sheets for layout, Arabic shaping and mark position. Sample pages were also rendered with Poppler, as a check that
@@ -265,7 +265,23 @@ names of the depths below them, and the three lines of each label are now spaced
 region of the regions figure in a stronger blue, enlarged the tongue map by about a third so that its page is full,
 narrowed the zoom box of the map so that it no longer crowds point 1, and added the viewing direction to the caption
 of the qāf and kāf panels. The changed pages were rendered and checked: Student 14–19, Teacher 27–31 and Quick
-Reference 2. V1 is still 0, as the figures use gradients and clipping but no patterns or filters.
+Reference 2.
+
+After the owner approved the look, the rest of Part II was redrawn on the same section: the upper teeth (Lesson 2.4),
+ghunnah (2.5) and the eight remaining letter pairs (2.6). New poses were added to the section and checked against
+its landmarks: the tongue for nūn, tāʾ, ṭāʾ, sīn, ṣād, thāʾ, ẓāʾ, ḍād and khāʾ, closed lips, and the vocal folds open
+and closed. Each pair shows its point numbered as on the map. Where iṭbāq is the difference (ṭāʾ and tāʾ, ṣād and
+sīn), the light partner's tongue is dashed in the heavy panel. The throat pairs draw breath as a dashed arrow and voice
+as a wavy one, with the folds apart or together, and hamzah as a closure. Ḍād is marked with a dashed ring and a
+note, because its contact is at the sides of the tongue and a mid-line section cannot show it. The descriptions under
+the panels are the verified texts of the earlier figures, unchanged. The introduction of Lesson 2.6 now explains these
+conventions, and the ghunnah caption names the closures (points 10 and 16) and the nasal passage (17).
+
+Two layouts changed with it. On page 20 the ghunnah figure runs across the full width under the table, with the
+rule and mistakes boxes beside the table. The letter pairs are set wider, and a pair row that starts a page no longer
+draws a second rule under the running head. The changed pages were rendered and checked: Student 19–23 and
+Teacher 32–36. No page overflows, the page counts are unchanged (88, 111 and 14), and V1 is still 0, as the figures
+use gradients and clipping but no patterns or filters.
 
 **Technical defects found and fixed during production.** The validator gained a check for each new class of defect.
 
@@ -299,7 +315,7 @@ Reference 2. V1 is still 0, as the figures use gradients and clipping but no pat
 |---|---|---|---|
 | Scholarly and Qur'anic accuracy | 35 | All Qur'anic text verified by machine against two witnesses (section 4). Rulings checked against the classical position, with corrections logged (section 5). Coverage checked against a second handbook and completed (5.4). Differences of opinion labelled. No invented quotation, reference or verse number. **Not yet reviewed by a qualified teacher.** | 33 |
 | Educational methodology | 25 | A stated objective for each lesson. A sequence from sound to letter to rule to verse. Worked verse examples. 60 exercises at five levels. Reviews with self-checks and 26 mistake boxes. Masterclasses on six sūrahs. A final assessment with a progress record. For the teacher: plans, a placement diagnostic and a rubric. **No audio, and not yet tried in class.** | 23 |
-| Visual teaching quality | 20 | 29 figures, all vector. The figures of Lessons 2.1–2.3 share one anatomical section; the panels of Lesson 2.6 and the ghunnah figure still use the older schematic. One colour code for rules, always with a label under the word: a rule name, or a number keyed to a note. Seven decision trees for the rules with several outcomes. **The anatomy is simplified for teaching, and the figures have not yet been tested with learners.** | 18 |
+| Visual teaching quality | 20 | 29 figures, all vector. All anatomical figures share one section of the head and one arch of teeth, and the letter pairs show place, heaviness, breath and voice in one visual key. One colour code for rules, always with a label under the word: a rule name, or a number keyed to a note. Seven decision trees for the rules with several outcomes. **The anatomy is simplified for teaching, and the figures have not yet been tested with learners.** | 18 |
 | Typography and design | 15 | One design system (petrol, emerald, ivory, muted gold, charcoal). Amiri Quran for the Qur'an, with optical sizes for the English text. No overflow, no fallback fonts, vector only, clickable navigation. **No printed proof yet.** | 14 |
 | Technical quality and maintainability | 5 | A reproducible build, 15 publication checks, documented editing rules, and provenance and checksums for all data | 5 |
 | **Total** | 100 | | **93** |

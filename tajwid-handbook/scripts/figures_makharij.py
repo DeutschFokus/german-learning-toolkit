@@ -345,16 +345,17 @@ def ellipse_pt(cx, cy, a, b, deg):
     return cx + a * math.cos(t), cy + b * math.sin(t)
 
 
-def upper_arch(cx, top, a, b, gap=1.5, s=1.0):
+def upper_arch(cx, top, a, b, gap=1.5, s=1.0, teeth=None, paint=None):
     """The upper teeth from above, as light outlines, their sizes multiplied by s.
 
+    teeth  the teeth from the midline back (default UPPER_TEETH); paint(i) gives (fill, fill opacity, stroke)
     Returns the shapes, each tooth's centre by (side, index), and the points just inside the arch on the
     right side, which the edge of the tongue follows."""
     cy = top + b
     shapes, centre, inner = [], {}, []
     for side in (-1, 1):
         deg = -90.0
-        for i, (_, w, d, r) in enumerate(UPPER_TEETH):
+        for i, (_, w, d, r) in enumerate(teeth or UPPER_TEETH):
             w, d, r = w * s, d * s, r * s
             start, run = deg, 0.0
             while run < w:
@@ -365,9 +366,10 @@ def upper_arch(cx, top, a, b, gap=1.5, s=1.0):
             x, y = ellipse_pt(cx, cy, a, b, mid)
             t = math.radians(mid)
             rot = math.degrees(math.atan2(b * math.cos(t), -a * math.sin(t)))
+            paint_ = (f'fill="{paint(i)[0]}" fill-opacity="{paint(i)[1]}" stroke="{paint(i)[2]}" stroke-width="1.1"' if paint
+                      else 'fill="#FFFFFF" stroke="#A9B2B8" stroke-width="1"')
             shapes.append(f'<g transform="translate({x:.1f},{y:.1f}) rotate({rot:.1f})"><rect x="{-w / 2 + 1.3:.1f}" '
-                          f'y="{-d / 2:.1f}" width="{w - 2.6:.1f}" height="{d:.1f}" rx="{r:.1f}" fill="#FFFFFF" '
-                          f'stroke="#A9B2B8" stroke-width="1"/></g>')
+                          f'y="{-d / 2:.1f}" width="{w - 2.6:.1f}" height="{d:.1f}" rx="{r:.1f}" {paint_}/></g>')
             centre[(side, i)] = (x, y)
             if side == 1:
                 nx, ny = b * math.cos(t), a * math.sin(t)
@@ -487,6 +489,47 @@ def fig_tongue_map():
     H = max(yb + 20 * S + 26, ly["qaf"] + 52)
     body.append(label_caps(cx, yb + 20 * S + 18, "towards the throat", 9.5, MUTED, "middle"))
     save("tongue-map", svg(W, round(H), "".join(body), "The tongue seen from above under the upper teeth, with the parts that make each letter"))
+
+
+# ------------------------------------------------------------------ 2.4 the upper teeth and their names
+ARCH_TEETH = UPPER_TEETH + [("third molar", 30, 34, 10)]
+TEETH_GROUPS = [  # classical name, transliteration, English, colour, teeth from the midline
+    ("الثَّنَايَا", "Thanāyā", "central incisors", "#2F67B1", (0,)),
+    ("الرَّبَاعِيَات", "Rubāʿiyyāt", "lateral incisors", "#2C8A55", (1,)),
+    ("الأَنْيَاب", "Anyāb", "canines", "#8A4BAF", (2,)),
+    ("الضَّوَاحِك", "Ḍawāḥik", "first premolars", "#D4761F", (3,)),
+    ("الطَّوَاحِن", "Ṭawāḥin", "grinding teeth (3 each side)", "#B0313F", (4, 5, 6)),
+    ("النَّوَاجِذ", "Nawājidh", "back molars", "#6B4226", (7,)),
+]
+
+
+def fig_teeth_arch():
+    """The upper teeth from above, drawn as on the tongue map, each group in its colour, with a key.
+
+    A key rather than leaders: lines to the front teeth would have to cross the canines."""
+    W, cx, top, a, b = 760, 236, 30, 112, 184
+    group = {i: g for g in TEETH_GROUPS for i in g[4]}
+    teeth, centre, inner = upper_arch(cx, top, a, b, teeth=ARCH_TEETH,
+                                      paint=lambda i: (group[i][3], .2, group[i][3]))
+    body = [label_caps(cx, 12, "front of the mouth", 9.5, MUTED, "middle")]
+    # the palate, inside the teeth
+    half = [(0, inner[0][1] - 2)] + [(x - cx, y) for x, y in inner] + [(inner[-1][0] - cx - 8, inner[-1][1] + 22)]
+    right = [(cx + x, y) for x, y in half]
+    left = [(cx - x, y) for x, y in reversed(half[1:])]
+    yb = half[-1][1]
+    body.append(f'<path d="{A.smooth(right + [(cx, yb + 12)] + left, closed=True, k=.95)}" fill="#F6EEE9"/>')
+    body.append(text(cx, top + b * .55, "palate", 11, MUTED, "middle"))
+    body += teeth
+    # the key, from the front teeth back
+    x0, y0, step = 452, 26, 36
+    for k, (ar, tr, en, col, idx) in enumerate(TEETH_GROUPS):
+        y = y0 + k * step
+        body.append(f'<rect x="{x0}" y="{y - 9}" width="15" height="18" rx="4" fill="{col}" fill-opacity=".2" '
+                    f'stroke="{col}" stroke-width="1.1"/>')
+        body.append(artext(x0 + 124, y + 6, ar, 18, col, "end"))
+        body.append(text(x0 + 140, y - 1, tr, 12.5, PETROL, "start", 650, SERIF) + text(x0 + 140, y + 12, en, 10.5, MUTED))
+    H = max(yb + 18, y0 + 5 * step + 20)
+    save("teeth-arch", svg(W, round(H), "".join(body), "The upper teeth and their classical names"))
 
 
 # ------------------------------------------------------------------ 2.3 qāf and kāf
