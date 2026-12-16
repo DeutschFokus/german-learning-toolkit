@@ -76,6 +76,8 @@ The other figures:
 - rule marks, and the notes of the numbered marks;
 - answers.
 
+**Proofreading.** Every page of the three books has been read again as text and against its figures, and all 155 printed answers checked against their questions and verses. Thirty problems were found and fixed, one of them a misleading figure; none was a wrong answer (QA report, 5.2a and 5.2b).
+
 ## Important decisions
 
 | Decision | Reason |

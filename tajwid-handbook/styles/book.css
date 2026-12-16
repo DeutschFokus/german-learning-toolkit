@@ -335,6 +335,8 @@ td.letters, .letters { white-space: nowrap; }
 .sifa .sh .vs { font: 600 6.6pt/1 var(--f-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .sifa .letters { color: var(--emerald); }
 .sifat-table td { padding: .75mm 1.6mm; font-size: 8.2pt; }
+table.mimtbl td { vertical-align: middle; }
+table.mimtbl td.letters { text-align: left; font-size: 15pt; line-height: 1.15; }
 .sifat-table td.letters { font-size: 14pt; line-height: 1.2; text-align: center; width: 12mm; }
 /* waqf signs shown on a tatweel carrier */
 .ar.wsign { font-size: 18pt; line-height: 1.7; display: inline-block; padding-top: 1.5mm; color: var(--petrol); white-space: nowrap; }
@@ -396,6 +398,7 @@ table.tracker .nm { width: 40mm; text-align: left; padding-left: 1.6mm; }
 .answer .qinline { font-size: 1.4em; line-height: 1.2; }
 table.diag td .ar, table.lplan td .ar, table.plan td .ar, table.remed td .ar, table.review td .ar, .adv .ar, ol.tight .ar, ul.dash .ar { font-size: 1.32em; line-height: 1.1; }
 .ar.nw { white-space: nowrap; }
+i.nw { white-space: nowrap; }
 .skill-key div { padding-left: 5mm; text-indent: -5mm; }
 .tn.tw { min-width: 13mm; }
 /* end-of-part self-check */

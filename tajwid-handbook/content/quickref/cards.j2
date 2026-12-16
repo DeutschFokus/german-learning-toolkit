@@ -19,7 +19,7 @@
  ("qr-checklist", "Revision checklist", "8.6"),
 ] %}
 {% macro head(n, title, lessons) -%}
-<div class="kicker">Card {{ n }} · {{ "Lessons " ~ lessons if lessons not in ("—", "all") else ("All parts" if lessons == "all" else "Reference") }}</div>
+<div class="kicker">Card {{ n }} · {{ "All parts" if lessons == "all" else ("Reference" if lessons == "—" else (("Lessons " if ("–" in lessons or "," in lessons) else "Lesson ") ~ lessons)) }}</div>
 <h2 class="qr-h2">{{ title }}</h2>
 {%- endmacro %}
 
@@ -66,7 +66,7 @@
 {{ head(2, "The qualities of every letter", "3.1–3.4") }}
 <div class="qr-key small">
 <span><b>Hams</b> breath flows on with the letter · <b>Jahr</b> breath held back</span>
-<span><b>Shiddah</b> sound fully blocked · <b>Tawassuṭ</b> partly blocked · <b>Rikhwah</b> sound flows</span>
+<span><b>Shiddah</b> sound fully blocked · <b>Tawassuṭ</b> partly blocked · <b>Rakhāwah</b> sound flows</span>
 <span><b>Istiʿlāʾ</b> back of the tongue raised: always heavy · <b>Istifāl</b> tongue low</span>
 <span><b>Iṭbāq</b> tongue covers the palate · <b>Infitāḥ</b> open</span>
 <span><b>Idhlāq</b> made easily at the lips or tongue edge · <b>Iṣmāt</b> all the others</span>
@@ -159,13 +159,13 @@
 <div>{{ qv("104:8/w2-3", "2:idgham_shafawi=Idghām shafawī", size="sm") }}</div>
 <div>{{ qv("105:2/w3-4", "3:izhar_shafawi=Iẓhār shafawī", size="sm") }}</div>
 </div>
-{{ fig("tree-mim", "<b>Mīm sākinah</b> in three questions.", width="165mm") }}
+{{ fig("tree-mim", "<b>Mīm sākinah</b>: two questions, three rules.", width="165mm") }}
 <div class="qr-rule mt2"></div>
 <div class="cols-21">
 <div>
 <div class="h4 mt0">How long is the ghunnah? <span class="small muted">(4.7)</span></div>
 {{ R.ghunnah_table() }}
-<p class="small muted mb0">Every held ghunnah is two counts; how full it sounds follows the letter after it (heavy or light).</p>
+<p class="small muted mb0">Every held ghunnah is two counts. It is heavy only in ikhfāʾ before a heavy letter (4.5); everywhere else it is light.</p>
 </div>
 <div>
 <div class="mt3 qr-pad">{{ qv("78:1/w1", "1:ghunnah=Doubled mīm", size="sm") }}</div>
@@ -246,7 +246,7 @@
 {{ R.lam_allah_table() }}
 </div>
 <div>
-<p class="small mb0">A kasrah added to join a sukūn or tanwīn counts too: joining 112:1 to 112:2 gives <i>aḥaduni-llāhu</i>, with a light lām. The lām is a light letter everywhere else.</p>
+<p class="small mb0">Example of an added kasrah: joining 112:1 to 112:2 gives <i>aḥaduni-llāhu</i>, with a light lām. The lām is a light letter everywhere else.</p>
 </div>
 </div>
 {{ fig("tree-lam", "<b>The lām of Allah</b> — decided by the vowel heard just before it.", width="132mm") }}
@@ -295,7 +295,7 @@
 <div>
 <div class="h4 mt0">Starting on hamzat al-waṣl <span class="small muted">(7.4)</span></div>
 {{ R.wasl_start_table() }}
-<p class="small mb0">When you <b>join</b>, the waṣl hamzah is silent: {{ qinline("64:1/w7-8") }} is <i>fi-l-arḍ</i>.</p>
+<p class="small mb0">When you <b>join</b>, the waṣl hamzah is silent: {{ qinline("64:1/w7-8") }} is <i class="nw">fi-l-arḍ</i>.</p>
 </div>
 <div>
 <div class="h4 mt0">The four sakts <span class="small muted">(7.5)</span></div>

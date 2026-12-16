@@ -294,7 +294,7 @@ def sifat_rows():
         if L in "وي":
             extra.append("Līn (when sākin after fatḥah)")
         rows.append({"l": L, "hams": "Hams" if L in hams else "Jahr",
-                     "shiddah": "Shiddah" if L in shid else ("Tawassuṭ" if L in taw else "Rikhwah"),
+                     "shiddah": "Shiddah" if L in shid else ("Tawassuṭ" if L in taw else "Rakhāwah"),
                      "isti": "Istiʿlāʾ" if L in ist else "Istifāl", "itbaq": "Iṭbāq" if L in itb else "Infitāḥ",
                      "idhlaq": "Idhlāq" if L in idh else "Iṣmāt", "other": ", ".join(extra), "heavy": L in ist})
     return rows

@@ -35,8 +35,10 @@ def esc(s):
     return html.escape(str(s))
 
 
-def svg(w, h, body, title=""):
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(title)}">'
+def svg(w, h, body, title="", pad=0):
+    """pad: margin added round the canvas so strokes on its edge are not clipped."""
+    vb = f"{-pad} {-pad} {w + 2 * pad} {h + 2 * pad}" if pad else f"0 0 {w} {h}"
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}" role="img" aria-label="{esc(title)}">'
             f'<title>{esc(title)}</title>{body}</svg>')
 
 
@@ -231,7 +233,7 @@ def tree(name, title, nodes, edges, W, H):
             first = k == 0
             col = fc if first else (INK if kind != "s" else "#E8EEEC")
             body.append(mixed(x + w / 2, ty - 3.2, ln, 7.6 if first else 6.9, col, "middle", 700 if first else 400))
-    save(name, svg(W, H, "".join(body), title))
+    save(name, svg(W, H, "".join(body), title, pad=2))
 
 
 def fig_trees():
@@ -263,7 +265,7 @@ def fig_trees():
         "n": (390, 136, 170, 38, ["Take special care before", "و  and  ف"], "q"),
     }
     tree("tree-mim", "Decision tree for mīm sākinah", M,
-         [("s", "q1", ""), ("q1", "a1", "yes"), ("q1", "q2", "no"), ("q2", "a2", "yes"), ("q2", "a3", "no"), ("a3", "n", "")], 560, 172)
+         [("s", "q1", ""), ("q1", "a1", "yes"), ("q1", "q2", "no"), ("q2", "a2", "yes"), ("q2", "a3", "no"), ("a3", "n", "")], 560, 176)
     # ---- ra
     W = lambda r: quran.excerpt(r, with_marks=False)  # every Arabic word below comes from the verified text
     RA = {
@@ -374,7 +376,7 @@ def fig_nun_spectrum():
 
 
 def fig_sound_flow():
-    """Shiddah, tawassut, rikhwah: one panel under each of the three columns of Lesson 3.1."""
+    """Shiddah, tawassuṭ, rakhāwah: one panel under each of the three columns of Lesson 3.1."""
     body = []
     panels = [("blocked, then released", "wall"), ("partly blocked, partly flowing", "half"), ("flows freely", "open")]
     pw, gap = 170, 25
@@ -392,7 +394,7 @@ def fig_sound_flow():
         else:
             body.append(f'<path d="M{x + 8},{y + 9} L{x + pw - 6},{y + 9}" stroke="#2F67B1" stroke-width="3" marker-end="url(#ah-2F67B1)"/>')
         body.append(text(x, y + 38, label, 9, MUTED))
-    save("sound-flow", svg(560, 50, marker_defs("#2F67B1") + "".join(body), "Shiddah, tawassuṭ and rikhwah"))
+    save("sound-flow", svg(560, 50, marker_defs("#2F67B1") + "".join(body), "Shiddah, tawassuṭ and rakhāwah"))
 
 
 def fig_tafkhim_ladder():

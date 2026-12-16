@@ -207,6 +207,27 @@ Five were editorial:
 - a mistakes box called a gargle-like ghayn wrong, while the pair figure describes ghayn as "a smooth gargled sound";
 - the checklist of Review II had no line for Lesson 2.5.
 
+### 5.2b Found in a check of the answers, the teacher's pages and the Quick Reference
+
+The rest of the material was then read in the same way. Fourteen more problems were found and fixed. None was a wrong
+ruling or a wrong answer.
+
+- **Answers.** All 155 printed answers of the Teacher Edition were checked against their questions and verses, and all
+  were correct. Two were made more exact: R5.3 asks for every lām of Allah in 110:3, and the answer now says that the
+  verse has none; R6.1 gives six counts at a stop on the hamzah as an addition to four or five, as Lesson 6.2 does.
+- **Teacher's pages** (four). The intensive course of 16 sessions did not add up and left out Part VIII and the final
+  assessment; it is now set out part by part. The plan for Lesson 2.1 named a figure that belongs to Part III; it now
+  names the map of the seventeen points. The plan for Lesson 4.5 asked for "three groups" of letters that the lesson
+  does not make; it now sorts the five heavy letters from the rest. The quality printed beside the Arabic
+  *al-rakhāwah* was spelled *Rikhwah*; it is now *Rakhāwah* in all three books.
+- **Quick Reference** (eight, three of them also in the Student Edition). Two made a rule less exact: the note on the
+  ghunnah said that its heaviness always follows the next letter, which is true only in ikhfāʾ (elsewhere it is light),
+  and common mistake 9 said to look at the letter before the rāʾ, where the rule judges by the vowel. One caption was
+  wrong: the mīm sākinah tree asks two questions, not three. Three were editorial: "Lessons" before a single lesson,
+  *fil-arḍ* beside *fi-l-arḍ*, and a note on the lām of Allah that repeated its table. Two were layout: the letters ب
+  and م sat out of line in the mīm table, and the bottom edge of one box in the mīm tree was cut off. All seven
+  decision trees now have a margin, so that no box can touch the edge.
+
 ### 5.3 Rulings re-checked in the final review
 
 The following were checked against the established position for Ḥafṣ by al-Shāṭibiyyah. All were found to be stated
@@ -359,8 +380,9 @@ These scores are set as an outside reviewer would set them, taking nothing on th
 this section gave 93, then 94. The scores were lowered because three errors came to light late, in books already
 marked finished: the tongue map gave the tip four points instead of five (5.2), the letter pairs of the throat figure
 touched the Arabic names below them (section 6), and the colours of the letter pairs let two heavy letters read as
-light (5.2). A full proofread of the Student Edition then found sixteen more, one of them a misleading figure (5.2a);
-all are fixed. Other errors may remain, and no one trained in tajwīd has yet read the books.
+light (5.2). A full proofread of the Student Edition then found sixteen more, one of them a misleading figure (5.2a),
+and a check of every answer, the teacher's pages and the Quick Reference found fourteen small ones (5.2b); all are
+fixed. Other errors may remain, and no one trained in tajwīd has yet read the books.
 
 | Criterion | Weight | Evidence | Score |
 |---|---|---|---|
