@@ -102,10 +102,10 @@ def region_tints(idp, halq=True):
     g.append(f'<rect x="{x0 - 20}" y="{y0}" width="{w + 40}" height="{h}" fill="{TINT["jawf"]}"/>')
     g.append(f'<path d="M{" L".join(f"{a},{b}" for a, b in A.pts(NOSE))} Z" fill="{TINT["khayshum"]}"/>')
     if halq:
-        g.append(f'<path d="{A.cm(THROAT_BAND, closed=False)}" fill="none" stroke="{REG["halq"]}" stroke-opacity=".42" '
-                 f'stroke-width="20" stroke-linecap="round"/>')
+        g.append(f'<path d="{A.cm(THROAT_BAND, closed=False)}" fill="none" stroke="{REG["halq"]}" stroke-opacity=".6" '
+                 f'stroke-width="24" stroke-linecap="round"/>')
         g.append(f'<path d="{A.cm(A.LARYNX_BACK, closed=False)} M{" L".join(f"{a},{b}" for a, b in A.pts(A.LARYNX_FRONT))}" '
-                 f'fill="none" stroke="{REG["halq"]}" stroke-opacity=".42" stroke-width="14"/>')
+                 f'fill="none" stroke="{REG["halq"]}" stroke-opacity=".6" stroke-width="16"/>')
     g.append("</g>")
     return "".join(g)
 
@@ -180,7 +180,7 @@ FRONT_PTS = [
     (16, "shafatan", "ب م و", -1.12, 0.25),
 ]
 DAD = (3.4, -0.95)
-ZOOM = (-1.55, -2.05, 2.15, 1.15)
+ZOOM = (-1.55, -2.05, 2.0, 1.15)  # stops short of point 1, which sits just behind it
 
 
 def fig_map():
@@ -309,9 +309,10 @@ def fig_throat():
         body.append(leader([(mx + 8, my), (x0, my)], c, .9, .9))
         body.append(badge(mx, my, n, c, 7.4))
         body.append(badge(x0 + 9, my, n, c, 8.6))
+        # three lines with clear air between them: the letters' tails, the name's marks, the English caps
         body.append(artext(x0 + 24, my + 8, letters, 23, c, "start"))
-        body.append(artext(x0, my + 32, ar, 16, PETROL, "start"))
-        body.append(text(x0, my + 57, en, 12.6, PETROL, "start", 650, SERIF))
+        body.append(artext(x0, my + 42, ar, 16, PETROL, "start"))
+        body.append(text(x0, my + 66, en, 12.6, PETROL, "start", 650, SERIF))
     # anatomy, lightly named
     t = v(5.0, 1.2)
     body.append(italic(t[0], t[1], "tongue", 12.5, "#8E4F41", "middle"))
@@ -325,13 +326,14 @@ def fig_throat():
     lb = v(6.1, 6.3)
     H = v.by + v.bh
     body.append(text(lb[0], H + 15, "air from the lungs", 11.5, PETROL, "middle", 600))
-    save("throat-levels", svg(330, round(max(H + 22, v(*THROAT_CENTRE[2])[1] + 62)), "".join(body),
+    save("throat-levels", svg(330, round(max(H + 22, v(*THROAT_CENTRE[2])[1] + 72)), "".join(body),
                               "The three depths of the throat, seen from the side"))
 
 
 # ------------------------------------------------------------------ 2.3 the tongue from above
 PART = {"tip": "#2C6B78", "lam": "#D4761F", "dad": "#8A4BAF", "mid": "#1C5A4B", "kaf": "#9B6A3C", "qaf": "#6B4226"}
 PART_TINT = {"tip": "#D2E5E8", "lam": "#F7D2AE", "dad": "#E0CBEC", "mid": "#CDE4D8", "kaf": "#EEDCC4", "qaf": "#E2CDBD"}
+TONGUE_MAP_SCALE = 1.35  # the tongue map fills the page of Lesson 2.3 at this size
 # upper teeth from the midline back: width along the arch, depth across it, corner radius (about 4 units to the mm)
 UPPER_TEETH = [("central incisor", 32, 19, 5), ("lateral incisor", 25, 18, 5), ("canine", 28, 25, 9),
                ("first premolar", 26, 30, 9), ("second premolar", 25, 30, 9), ("first molar", 37, 38, 10),
@@ -343,8 +345,8 @@ def ellipse_pt(cx, cy, a, b, deg):
     return cx + a * math.cos(t), cy + b * math.sin(t)
 
 
-def upper_arch(cx, top, a, b, gap=1.5):
-    """The upper teeth from above, as light outlines.
+def upper_arch(cx, top, a, b, gap=1.5, s=1.0):
+    """The upper teeth from above, as light outlines, their sizes multiplied by s.
 
     Returns the shapes, each tooth's centre by (side, index), and the points just inside the arch on the
     right side, which the edge of the tongue follows."""
@@ -353,6 +355,7 @@ def upper_arch(cx, top, a, b, gap=1.5):
     for side in (-1, 1):
         deg = -90.0
         for i, (_, w, d, r) in enumerate(UPPER_TEETH):
+            w, d, r = w * s, d * s, r * s
             start, run = deg, 0.0
             while run < w:
                 p0 = ellipse_pt(cx, cy, a, b, deg)
@@ -363,7 +366,7 @@ def upper_arch(cx, top, a, b, gap=1.5):
             t = math.radians(mid)
             rot = math.degrees(math.atan2(b * math.cos(t), -a * math.sin(t)))
             shapes.append(f'<g transform="translate({x:.1f},{y:.1f}) rotate({rot:.1f})"><rect x="{-w / 2 + 1.3:.1f}" '
-                          f'y="{-d / 2:.1f}" width="{w - 2.6:.1f}" height="{d}" rx="{r}" fill="#FFFFFF" '
+                          f'y="{-d / 2:.1f}" width="{w - 2.6:.1f}" height="{d:.1f}" rx="{r:.1f}" fill="#FFFFFF" '
                           f'stroke="#A9B2B8" stroke-width="1"/></g>')
             centre[(side, i)] = (x, y)
             if side == 1:
@@ -375,18 +378,19 @@ def upper_arch(cx, top, a, b, gap=1.5):
 
 def fig_tongue_map():
     fid = "tm"
-    W, cx, top, a, b = 760, 380, 24, 108, 166
-    teeth, centre, inner = upper_arch(cx, top, a, b)
+    S = TONGUE_MAP_SCALE  # the drawing is scaled; the text keeps its size
+    W, cx, top, a, b = 760, 350, 22 + 6 * S, 108 * S, 166 * S
+    teeth, centre, inner = upper_arch(cx, top, a, b, s=S)
     ty = {i: centre[(1, i)][1] for i in range(len(UPPER_TEETH))}
     # the edge of the tongue: just inside the teeth, round at the tip, then on past the last molar towards the throat
     xl, yl = inner[-1][0] - cx, inner[-1][1]
     xi, yi = inner[0][0] - cx, inner[0][1]
     half = ([(0, yi - 1.5), (xi + 2, yi + 1.5)] + [(x - cx, y) for x, y in inner[1:]]
-            + [(xl - 1, yl + 30), (xl - 6, yl + 58), (xl - 15, yl + 84)])
+            + [(xl - 1 * S, yl + 30 * S), (xl - 6 * S, yl + 58 * S), (xl - 15 * S, yl + 84 * S)])
     right = [(cx + x, y) for x, y in half]
     left = [(cx - x, y) for x, y in reversed(half[1:])]
     yb = half[-1][1]
-    tng = A.smooth(right + [(cx + 44, yb + 20), (cx - 44, yb + 20)] + left, closed=True, k=.95)
+    tng = A.smooth(right + [(cx + 44 * S, yb + 20 * S), (cx - 44 * S, yb + 20 * S)] + left, closed=True, k=.95)
     rim = A.smooth([(cx - x, y) for x, y in reversed(half[1:])] + right, closed=False)
 
     def edge(y0, y1, sgn=None):
@@ -397,26 +401,29 @@ def fig_tongue_map():
             pts_ = [(cx + sgn * x, y) for x, y in half if y0 <= y <= y1]
         return A.smooth(pts_, closed=False)
 
-    y_lam_end = ty[3] + 4              # lām: from the first premolar round the tip
-    y_dad0, y_dad1 = ty[3] + 10, ty[6] + 22   # ḍād: the sides from the premolars to the last molar
-    y_mid = (ty[3] + ty[5]) / 2 + 6
-    y_kaf = yl + 26
-    y_qaf = y_kaf + 40
-    body = [f'<defs><linearGradient id="{fid}-t" gradientUnits="userSpaceOnUse" x1="0" y1="{yi}" x2="0" y2="{yb + 20}">'
+    y_lam_end = ty[3] + 4 * S                      # lām: from the first premolar round the tip
+    y_dad0, y_dad1 = ty[3] + 10 * S, ty[6] + 22 * S  # ḍād: the sides from the premolars to the last molar
+    y_mid = (ty[3] + ty[5]) / 2 + 6 * S
+    y_kaf = yl + 26 * S
+    y_qaf = y_kaf + 40 * S
+    body = [f'<defs><linearGradient id="{fid}-t" gradientUnits="userSpaceOnUse" x1="0" y1="{yi}" x2="0" y2="{yb + 20 * S}">'
             f'<stop offset="0" stop-color="#F5D6CC"/><stop offset=".72" stop-color="#EDBBAC"/><stop offset=".88" stop-color="#F4D6CD"/>'
             f'<stop offset="1" stop-color="#FFFFFF"/></linearGradient>'
             f'<clipPath id="{fid}-c"><path d="{tng}"/></clipPath></defs>']
     body.append(label_caps(cx, 10, "front of the mouth", 9.5, MUTED, "middle"))
     body.append(f'<path d="{tng}" fill="url(#{fid}-t)"/>')
     z = [f'<g clip-path="url(#{fid}-c)">']
-    z.append(f'<ellipse cx="{cx}" cy="{yi - 14}" rx="86" ry="{58}" fill="{PART_TINT["tip"]}" stroke="{PART["tip"]}" stroke-width="1.1"/>')
-    z.append(f'<path d="{edge(0, y_lam_end)}" fill="none" stroke="{PART_TINT["lam"]}" stroke-width="17" stroke-linecap="round" stroke-opacity=".92"/>')
+    def ell(cy_, rx, ry, k):
+        return (f'<ellipse cx="{cx}" cy="{cy_:.1f}" rx="{rx * S:.1f}" ry="{ry * S:.1f}" fill="{PART_TINT[k]}" '
+                f'stroke="{PART[k]}" stroke-width="1.1"/>')
+    z.append(ell(yi - 14 * S, 86, 58, "tip"))
+    z.append(f'<path d="{edge(0, y_lam_end)}" fill="none" stroke="{PART_TINT["lam"]}" stroke-width="{17 * S:.1f}" stroke-linecap="round" stroke-opacity=".92"/>')
     for sgn in (-1, 1):
-        z.append(f'<path d="{edge(y_dad0, y_dad1, sgn)}" fill="none" stroke="{PART_TINT["dad"]}" stroke-width="22" stroke-linecap="round"/>')
-    z.append(f'<ellipse cx="{cx}" cy="{y_mid}" rx="44" ry="30" fill="{PART_TINT["mid"]}" stroke="{PART["mid"]}" stroke-width="1.1"/>')
-    z.append(f'<ellipse cx="{cx}" cy="{y_kaf}" rx="60" ry="15" fill="{PART_TINT["kaf"]}" stroke="{PART["kaf"]}" stroke-width="1.1"/>')
-    z.append(f'<ellipse cx="{cx}" cy="{y_qaf}" rx="62" ry="17" fill="{PART_TINT["qaf"]}" stroke="{PART["qaf"]}" stroke-width="1.1"/>')
-    z.append(f'<line x1="{cx}" y1="{yi + 40}" x2="{cx}" y2="{yb - 4}" stroke="#C98C7D" stroke-width="1" stroke-opacity=".55"/>')
+        z.append(f'<path d="{edge(y_dad0, y_dad1, sgn)}" fill="none" stroke="{PART_TINT["dad"]}" stroke-width="{22 * S:.1f}" stroke-linecap="round"/>')
+    z.append(ell(y_mid, 44, 30, "mid"))
+    z.append(ell(y_kaf, 60, 15, "kaf"))
+    z.append(ell(y_qaf, 62, 17, "qaf"))
+    z.append(f'<line x1="{cx}" y1="{yi + 40 * S:.1f}" x2="{cx}" y2="{yb - 4 * S:.1f}" stroke="#C98C7D" stroke-width="1" stroke-opacity=".55"/>')
     z.append("</g>")
     body += z
     body.append(f'<path d="{rim}" fill="none" stroke="#A65F4F" stroke-width="1.2"/>')
@@ -425,7 +432,7 @@ def fig_tongue_map():
         body.append(f'<path d="{edge(y_dad0, y_dad1, sgn)}" fill="none" stroke="{PART["dad"]}" stroke-width="2.3" stroke-linecap="round"/>')
     body += teeth
     # marks on the tongue
-    y_tip = yi + 17
+    y_tip = yi + 17 * S
     body.append(f'<rect x="{cx - 19}" y="{y_tip - 7.5}" width="38" height="15" rx="7.5" fill="{PART["tip"]}" stroke="#FFFFFF" stroke-width="1.2"/>'
                 + text(cx, y_tip + 3.5, "10–14", 9.6, "#FFFFFF", "middle", 700))
 
@@ -435,10 +442,10 @@ def fig_tongue_map():
                 return x0 + (x1 - x0) * (y - y0) / (y1 - y0)
         return half[-1][0]
 
-    y_lam = (ty[1] + ty[2]) / 2 + 4
-    x_lam = cx - rim_x(y_lam) + 9
-    y_dad = (ty[4] + ty[5]) / 2 + 6
-    x_dad = cx - rim_x(y_dad) + 10
+    y_lam = (ty[1] + ty[2]) / 2 + 4 * S
+    x_lam = cx - rim_x(y_lam) + 9 * S
+    y_dad = (ty[4] + ty[5]) / 2 + 6 * S
+    x_dad = cx - rim_x(y_dad) + 10 * S
     for n, (x, y, k) in {7: (cx, y_mid, "mid"), 6: (cx, y_kaf, "kaf"), 5: (cx, y_qaf, "qaf"), 9: (x_lam, y_lam, "lam"),
                          8: (x_dad, y_dad, "dad")}.items():
         body.append(badge(x, y, n, PART[k], 7.6))
@@ -453,7 +460,8 @@ def fig_tongue_map():
             out.append(text(x, y + 57, detail2, 11.4, MUTED, anc))
         return "".join(out)
 
-    R, L = 528, 232
+    reach = max(x for x, _ in centre.values()) - cx + 19 * S + 16  # past the outer edge of the molars
+    R, L = round(cx + reach), round(cx - reach)
     # right column: labels pushed down where they would touch, with elbowed leaders
     want = [("tip", y_tip, 48), ("mid", y_mid, 58), ("kaf", y_kaf, 58), ("qaf", y_qaf, 58)]
     ly, floor = {}, -1e9
@@ -476,8 +484,8 @@ def fig_tongue_map():
     body.append(block(L, y_lam, "left", 9, PART["lam"], "ل", "Front edges", "against the gums", "of the front teeth"))
     body.append(leader([(x_dad - 9, y_dad), (L + 6, y_dad)], PART["dad"], .8))
     body.append(block(L, y_dad, "left", 8, PART["dad"], "ض", "Side(s)", "left, right or both,", "by the upper molars"))
-    H = max(yb + 46, ly["qaf"] + 52)
-    body.append(label_caps(cx, yb + 38, "towards the throat", 9.5, MUTED, "middle"))
+    H = max(yb + 20 * S + 26, ly["qaf"] + 52)
+    body.append(label_caps(cx, yb + 20 * S + 18, "towards the throat", 9.5, MUTED, "middle"))
     save("tongue-map", svg(W, round(H), "".join(body), "The tongue seen from above under the upper teeth, with the parts that make each letter"))
 
 

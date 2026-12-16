@@ -256,9 +256,15 @@ sūrah captions that still used Tanzil's spellings (37, 61, 64) now use the book
 **Redrawn makhārij figures.** The five figures of Lessons 2.1–2.3 (Student pages 14–18) were redrawn on one anatomical
 section of the head (`scripts/anatomy.py`), with landmarks in centimetres and adult proportions, seen through a frame
 so that no face is drawn. The articulation map enlarges the front of the mouth and places point 15 (ف) between the
-upper incisors and the lower lip, the throat is seen from the side with its three depths, the tongue map is seen from above under the upper teeth, and the
-qāf and kāf panel shows the tongue moving against a ghost of its resting position. The numbers in the makhārij table
-carry their region colours. The changed pages were rendered and checked: Student 14–19, Teacher 27–31 and Quick
+upper incisors and the lower lip. The throat is seen from the side with its three depths, the tongue map from above
+under the upper teeth, and the qāf and kāf panel shows the tongue moving against a ghost of its resting position.
+The numbers in the makhārij table carry their region colours.
+
+A second pass on the same pages fixed one typography defect: in the throat figure the letter pairs touched the Arabic
+names of the depths below them, and the three lines of each label are now spaced apart. It also drew the throat
+region of the regions figure in a stronger blue, enlarged the tongue map by about a third so that its page is full,
+narrowed the zoom box of the map so that it no longer crowds point 1, and added the viewing direction to the caption
+of the qāf and kāf panels. The changed pages were rendered and checked: Student 14–19, Teacher 27–31 and Quick
 Reference 2. V1 is still 0, as the figures use gradients and clipping but no patterns or filters.
 
 **Technical defects found and fixed during production.** The validator gained a check for each new class of defect.
